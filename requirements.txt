@@ -1,0 +1,12 @@
+
+streamlit
+pandas
+numpy
+statsbombpy
+scikit-learn
+joblib
+plotly
+matplotlib
+mplsoccer
+requests
+pywebview
