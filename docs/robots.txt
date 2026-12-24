@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Özel domaininizi aldıktan sonra aşağıdaki adresi kendi domaininizle güncelleyin:
-Sitemap: https://tarkancy.github.io/Futbol_Veri_Analizi/sitemap.xml
+Sitemap: https://ftblanaliz.com.tr/sitemap.xml
