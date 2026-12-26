@@ -2,7 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ftblanaliz.com.tr/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ftblanaliz.com.tr/uygulama.html</loc>
+  </url>
+  <url>
+    <loc>https://ftblanaliz.com.tr/modern-futbol.html</loc>
+  </url>
+  <url>
+    <loc>https://ftblanaliz.com.tr/nasil-calisir.html</loc>
+  </url>
+  <url>
+    <loc>https://ftblanaliz.com.tr/iletisim.html</loc>
   </url>
 </urlset>

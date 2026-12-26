@@ -4,23 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sayfa bulunamadı | FC StreamAnalytics Pro</title>
+  <meta name="description" content="Sayfa bulunamadı.">
+  <meta name="author" content="Tarkan Çay">
+  <meta name="theme-color" content="#162447">
   <base href="/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="ust-baslik">
-    <div class="kapsayici baslik-ici"><a class="logo" href="/">FC StreamAnalytics Pro</a></div>
-  </header>
-  <main class="kapsayici">
-    <div class="hata-sayfa">
-      <h1>Top dışarıda.</h1>
-      <p>Aradığınız sayfa bulunamadı (404). Taşınmış veya silinmiş olabilir.</p>
-      <a href="/" class="dugme">Ana sayfaya dön</a>
+    <div class="kapsayici baslik-ici">
+      <a class="logo" href="./">FC StreamAnalytics Pro</a>
+      <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menü</button>
+      <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+        <a href="uygulama.html">Uygulama</a>
+        <a href="modern-futbol.html">Modern futbol</a>
+        <a href="nasil-calisir.html">Nasıl çalışır</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
     </div>
+  </header>
+
+  <main>
+    <section class="koyu sayfa-bas">
+      <div class="kapsayici">
+        <h1>Top dışarıda.</h1>
+        <p>Aradığınız sayfa bulunamadı (404).</p>
+        <a href="/" class="dugme">Ana sayfaya dönün</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici">
+      <p>Tarkan Çay, Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği</p>
+      <p>Maç verileri: StatsBomb · <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=4"></script>
 </body>
 </html>

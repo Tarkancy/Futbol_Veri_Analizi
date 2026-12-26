@@ -3,381 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FC StreamAnalytics Pro | Futbolda Veri Analizi Projesi</title>
-  <meta name="description" content="Tarkan Çay'ın futbol veri analizi projesi. Sahada bir noktaya tıklayın, şutun gol olma olasılığını (xG) görün.">
+  <title>FC StreamAnalytics Pro | Futbol veri analizi</title>
+  <meta name="description" content="Maçları, oyuncuları, takımları ve taktikleri StatsBomb verileriyle inceleyen futbol analiz uygulaması. Tarkan Çay’ın projesi.">
   <meta name="author" content="Tarkan Çay">
   <meta name="theme-color" content="#162447">
-
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="FC StreamAnalytics Pro - Futbolda Veri Analizi">
-  <meta property="og:description" content="Sahada bir noktaya tıklayın, şutun gol olma olasılığını (xG) görün.">
+  <meta property="og:title" content="FC StreamAnalytics Pro | Futbol veri analizi">
+  <meta property="og:description" content="Maçları, oyuncuları, takımları ve taktikleri StatsBomb verileriyle inceleyen futbol analiz uygulaması. Tarkan Çay’ın projesi.">
   <meta property="og:url" content="https://ftblanaliz.com.tr/">
-  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=3">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=4">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ftblanaliz.com.tr/">
-
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-
-  <header class="ust-baslik" id="ust">
+  <header class="ust-baslik">
     <div class="kapsayici baslik-ici">
-      <a class="logo" href="#ust">FC StreamAnalytics Pro</a>
+      <a class="logo" href="./">FC StreamAnalytics Pro</a>
       <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menü</button>
       <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
-        <a href="#xg-hesapla">xG hesapla</a>
-        <a href="#moduller">Modüller</a>
-        <a href="#turnuvalar">Turnuvalar</a>
-        <a href="#hakkinda">Proje</a>
-        <a href="#iletisim">İletişim</a>
+        <a href="uygulama.html">Uygulama</a>
+        <a href="modern-futbol.html">Modern futbol</a>
+        <a href="nasil-calisir.html">Nasıl çalışır</a>
+        <a href="iletisim.html">İletişim</a>
       </nav>
     </div>
   </header>
 
-  <main class="kapsayici">
-
-    <!-- Giriş -->
-    <section class="giris-bolumu" id="giris">
-      <div class="giris-metin">
-        <h1>Her şut aynı değerde değil.</h1>
-        <p>
-          FC StreamAnalytics Pro, StatsBomb maç verilerinden her şutun gol olma olasılığını (xG)
-          hesaplayan ve maçları, oyuncuları, takımları bu gözle inceleyen bir futbol analiz uygulaması.
-        </p>
-        <div class="buton-grubu">
-          <a href="#xg-hesapla" class="dugme">Sahada deneyin</a>
-          <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener" class="dugme dugme-ikincil">GitHub deposu</a>
+  <main>
+    <section class="koyu acilis">
+      <div class="kapsayici">
+        <div class="acilis-metin">
+          <h1>Futbolu veriyle okuyun.</h1>
+          <p>FC StreamAnalytics Pro; maçları, oyuncuları, takımları ve taktikleri tek yerde inceleyen bir futbol analiz uygulaması. Beş bölümü var, sahadan birini seçin.</p>
         </div>
-      </div>
-
-      <figure>
-        <div class="harita-baslik"><span class="takim-f">Fransa 3</span><span class="takim-a">3 Arjantin</span></div>
-        <svg class="saha-svg" id="sutHaritasi" viewBox="-3 -1 126 82" role="img" aria-label="2022 Dünya Kupası finalinin şut haritası. Arjantin'in şutları sağ kalede, Fransa'nın şutları sol kalede.">
-          <rect class="saha-zemin" width="120" height="80"/>
-          <g class="saha-cizgileri">
-            <rect width="120" height="80"/>
-            <path d="M60 0V80M0 18H18V62H0M120 18H102V62H120M0 30H6V50H0M120 30H114V50H120M0 36H-2V44H0M120 36H122V44H120M18 32.7A10 10 0 0 1 18 47.3M102 32.7A10 10 0 0 0 102 47.3"/>
-            <circle cx="60" cy="40" r="10"/>
-          </g>
-          <g id="sutlar"></g>
-        </svg>
-        <figcaption>
-          <p class="harita-bilgi" id="sutBilgi">Ayrıntısını görmek için bir şutun üzerine gelin veya dokunun.</p>
-          <p class="not">2022 Dünya Kupası finali, seri penaltılar hariç. Daire büyüdükçe modelin verdiği xG artar, dolu şekiller goldür, baklavalar penaltıdır. Veri: StatsBomb.</p>
-        </figcaption>
-      </figure>
-    </section>
-
-    <!-- xG hesaplayıcı -->
-    <section class="bolum" id="xg-hesapla">
-      <h2>Şutu siz seçin</h2>
-      <p class="bolum-giris">Sahada bir noktaya tıklayın. Projedeki xG modeli, oradan çekilen şutun gol olma olasılığını hemen hesaplar.</p>
-
-      <div class="xg-duzen">
-        <div>
-          <div class="xg-saha" id="xgSaha">
-            <canvas id="xgAlani" width="640" height="504"></canvas>
-            <svg class="saha-svg" viewBox="0 -3 80 63" role="img" aria-label="Hücum yarı sahası, kale yukarıda. Klavyeyle seçim için koordinat alanlarını kullanın.">
-              <g class="saha-cizgileri">
-                <path d="M0 0H80M0.2 0V60M79.8 0V60M0 59.8H80M18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/>
-              </g>
-              <path id="gorusUcgeni"/>
-              <circle id="sutNoktasi" r="1.5"/>
-            </svg>
+        <div class="tahta-duzen">
+          <div class="tahta" role="group" aria-label="Uygulamanın bölümleri">
+            <svg viewBox="-1 -1 122 82" aria-hidden="true"><g class="cizgi"><path d="M0 0H120V80H0ZM60 0V80M0 18H18V62H0M120 18H102V62H120M0 30H6V50H0M120 30H114V50H120M18 32.7A10 10 0 0 1 18 47.3M102 32.7A10 10 0 0 0 102 47.3"/><circle cx="60" cy="40" r="10"/></g><g class="baglar"><path d="M15.6 40.0L38.4 19.2" stroke-width="0.9"/><path d="M15.6 40.0L50.4 59.2" stroke-width="0.5"/><path d="M38.4 19.2L50.4 59.2" stroke-width="0.6"/><path d="M38.4 19.2L78.0 20.8" stroke-width="0.9"/><path d="M50.4 59.2L78.0 20.8" stroke-width="0.8"/><path d="M50.4 59.2L100.8 46.4" stroke-width="0.5"/><path d="M78.0 20.8L100.8 46.4" stroke-width="1.1"/></g></svg>
+            <button type="button" style="left:13%;top:50%" data-hedef="ana-sayfa" data-soru="Turnuvada neler oldu?" data-metin="Turnuvanın özeti, lider tabloları ve takım profilleri tek bakışta." data-gorsel="gorseller/ana-sayfa.webp?v=4" data-alt="Turnuva özeti ekranı"><i></i>Ana sayfa</button>
+            <button type="button" style="left:32%;top:24%" data-hedef="takimlar" data-soru="Bu takım nasıl oynuyor?" data-metin="Hücum ve savunma radarları, iki takımı ya da takımı turnuva ortalamasıyla karşılaştırır." data-gorsel="gorseller/takimlar.webp?v=4" data-alt="Arjantin&#x27;in hücum radarı turnuva ortalamasıyla yan yana"><i></i>Takımlar</button>
+            <button type="button" style="left:42%;top:74%" data-hedef="taktik" data-soru="Kim, mevkisinde öne çıkıyor?" data-metin="Kaleciler, defanslar, orta sahalar ve forvetler dört bölgeli grafiklere yerleşir." data-gorsel="gorseller/taktik.webp?v=4" data-alt="Forvetler için dağılım grafikleri"><i></i>Taktik</button>
+            <button type="button" style="left:65%;top:26%" data-hedef="oyuncular" data-soru="Bu oyuncuya kim benziyor?" data-metin="Oyuncu karşılaştırma, benzer oyuncu arama ve kişisel izleme listesi." data-gorsel="gorseller/oyuncular.webp?v=4" data-alt="Messi ve Mbappé radar grafiğinde karşılaştırılıyor"><i></i>Oyuncular</button>
+            <button type="button" style="left:84%;top:58%" data-hedef="mac" data-soru="Bu maç neden böyle bitti?" data-metin="Şutlar, paslar, dizilişler, pas ağı ve pres yoğunluğu saha üzerinde." data-gorsel="gorseller/mac.webp?v=4" data-alt="2022 finalinde Arjantin’in şut ve pasları"><i></i>Maç</button>
           </div>
-          <ul class="aciklama-seridi" aria-label="Renklerin xG karşılığı">
-            <li><i style="background:#E8DEC8"></i>0,05 altı</li>
-            <li><i style="background:#DBC19D"></i>0,05-0,10</li>
-            <li><i style="background:#C2976B"></i>0,10-0,20</li>
-            <li><i style="background:#9C683C"></i>0,20-0,40</li>
-            <li><i style="background:#6E4223"></i>0,40 üstü</li>
-          </ul>
-        </div>
-
-        <div>
-          <div aria-live="polite">
-            <p class="xg-deger"><span class="gizli">xG </span><span id="xgDeger"></span></p>
-            <p class="xg-yorum" id="xgYorum"></p>
+          <div class="tahta-detay" id="tahtaDetay" aria-live="polite">
+            <img id="tahtaGorsel" src="gorseller/mac.webp?v=4" width="1140" height="750" alt="2022 finalinde Arjantin’in şut ve pasları">
+            <h2 id="tahtaSoru">Bu maç neden böyle bitti?</h2>
+            <p id="tahtaMetin">Şutlar, paslar, dizilişler, pas ağı ve pres yoğunluğu saha üzerinde.</p>
+            <a class="dugme" id="tahtaBag" href="uygulama.html#mac">Maç bölümünü gezin</a>
           </div>
-          <dl class="olculer">
-            <div><dt>Kaleye uzaklık</dt><dd id="xgMesafe"></dd></div>
-            <div><dt>Kaleyi gören açı</dt><dd id="xgAci"></dd></div>
-          </dl>
-          <div class="koordinatlar">
-            <div class="form-alani">
-              <label for="sutX">X (60-119,5)</label>
-              <input type="number" id="sutX" value="108" min="60" max="119.5" step="0.5">
-            </div>
-            <div class="form-alani">
-              <label for="sutY">Y (0-80)</label>
-              <input type="number" id="sutY" value="40" min="0" max="80" step="0.5">
-            </div>
-          </div>
-          <p class="not">Saha 120 x 80 birimdir. Model yalnızca uzaklığa ve açıya bakar; kafa vuruşunu, penaltıyı ve savunmacıların yerini ayırt etmez.</p>
         </div>
       </div>
     </section>
 
-    <!-- Modüller -->
-    <section class="bolum" id="moduller">
-      <h2>Uygulamanın içinden</h2>
-      <p class="bolum-giris">Beş modül aynı maç verisine farklı açılardan bakar. Görüntüler uygulamadan, 2022 Dünya Kupası verisiyle alındı.</p>
-      <div class="modul-izgara">
-        <figure class="genis">
-          <a href="gorseller/mac.webp" target="_blank" rel="noopener"><img src="gorseller/mac.webp" width="1140" height="750" loading="lazy" alt="Uygulamada Arjantin - Fransa finali: şutlar, paslar ve ceza sahası önü bölgesi saha üzerinde"></a>
-          <figcaption>
-            <h3>Maç analizi</h3>
-            <p>Şut haritası, pas ağı, dakika dakika maç akışı ve pres yoğunluğu (PPDA) bir arada.</p>
-          </figcaption>
-        </figure>
-        <figure>
-          <a href="gorseller/oyuncular.webp" target="_blank" rel="noopener"><img src="gorseller/oyuncular.webp" width="1403" height="637" loading="lazy" alt="Lionel Messi ve Kylian Mbappé radar grafiği üzerinde karşılaştırılıyor"></a>
-          <figcaption>
-            <h3>Oyuncular</h3>
-            <p>İki oyuncuyu radar üzerinde karşılaştırır, benzer oyuncuları bulur.</p>
-          </figcaption>
-        </figure>
-        <figure>
-          <a href="gorseller/takimlar.webp" target="_blank" rel="noopener"><img src="gorseller/takimlar.webp" width="1212" height="550" loading="lazy" alt="Arjantin'in hücum radarı turnuva ortalamasıyla karşılaştırılıyor"></a>
-          <figcaption>
-            <h3>Takımlar</h3>
-            <p>Takımların hücum ve savunma profilini turnuva ortalamasıyla kıyaslar.</p>
-          </figcaption>
-        </figure>
-        <figure>
-          <a href="gorseller/taktik.webp" target="_blank" rel="noopener"><img src="gorseller/taktik.webp" width="1680" height="675" loading="lazy" alt="Forvetler için şut ve bitiricilik dağılım grafikleri"></a>
-          <figcaption>
-            <h3>Taktik</h3>
-            <p>Aynı mevkideki oyuncuları dört bölgeli grafiklerde konumlandırır.</p>
-          </figcaption>
-        </figure>
-        <figure>
-          <a href="gorseller/ana-sayfa.webp" target="_blank" rel="noopener"><img src="gorseller/ana-sayfa.webp" width="1230" height="540" loading="lazy" alt="2022 Dünya Kupası turnuva özeti: tarih, takım ve maç sayısı"></a>
-          <figcaption>
-            <h3>Ana sayfa</h3>
-            <p>Seçilen turnuvanın özetini, lider tablolarını ve takım profillerini açar.</p>
-          </figcaption>
-        </figure>
+    <section class="kapsayici bolum">
+      <div class="bolum-bas">
+        <h2>Modern futboldan küçük tüyolar</h2>
+        <p>Bir sonraki maçı izlerken işinize yarayacak altı fikir. Sayılar 2022 Dünya Kupası’nın 64 maçından.</p>
       </div>
-
-      <div class="roller">
-        <h3>Sekiz pozisyon rolü</h3>
-        <div class="rol-dugmeleri" role="group" aria-label="Pozisyon rolü seçin">
-          <button type="button" data-rol="GK">Kaleci</button>
-          <button type="button" data-rol="CB">Stoper</button>
-          <button type="button" data-rol="FB">Bek</button>
-          <button type="button" data-rol="DM">Defansif orta saha</button>
-          <button type="button" data-rol="CM">Merkez orta saha</button>
-          <button type="button" data-rol="AM">Ofansif orta saha</button>
-          <button type="button" data-rol="WG">Kanat</button>
-          <button type="button" data-rol="ST">Santrafor</button>
-        </div>
-        <div id="rolDetay" aria-live="polite">
-          <h4 id="rolBaslik"></h4>
-          <p id="rolAciklama"></p>
-          <p id="rolOlcut"></p>
-        </div>
+      <div class="mini-izgara">
+        <a class="mini" href="modern-futbol.html#ceza-sahasi">
+          <svg class="taktik-cizim" viewBox="-1 -4 82 65" role="img" aria-label="2022 Dünya Kupası gollerinin atıldığı noktalar; neredeyse hepsi ceza sahasının içinde">
+            <defs><marker id="ok" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+            <rect class="zemin" width="80" height="60"/>
+            <g class="cizgi"><path d="M0 0H80V60H0ZM18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/></g><circle class="gol" cx="38.7" cy="4.9" r="0.85"/><circle class="gol" cx="29.9" cy="10.0" r="0.85"/><circle class="gol" cx="43.3" cy="9.3" r="0.85"/><circle class="gol" cx="44.8" cy="10.0" r="0.85"/><circle class="gol dis" cx="39.8" cy="26.3" r="0.85"/><circle class="gol" cx="38.0" cy="11.2" r="0.85"/><circle class="gol" cx="39.0" cy="4.4" r="0.85"/><circle class="gol" cx="21.3" cy="13.5" r="0.85"/><circle class="gol" cx="31.5" cy="14.3" r="0.85"/><circle class="gol" cx="37.8" cy="12.3" r="0.85"/><circle class="gol" cx="27.5" cy="8.7" r="0.85"/><circle class="gol" cx="40.0" cy="5.7" r="0.85"/><circle class="gol" cx="44.4" cy="4.2" r="0.85"/><circle class="gol" cx="32.4" cy="9.1" r="0.85"/><circle class="gol" cx="35.4" cy="1.3" r="0.85"/><circle class="gol" cx="45.8" cy="7.4" r="0.85"/><circle class="gol" cx="21.7" cy="15.0" r="0.85"/><circle class="gol" cx="31.3" cy="5.8" r="0.85"/><circle class="gol" cx="42.0" cy="8.4" r="0.85"/><circle class="gol" cx="39.2" cy="9.5" r="0.85"/><circle class="gol" cx="42.2" cy="6.5" r="0.85"/><circle class="gol" cx="42.6" cy="6.5" r="0.85"/><circle class="gol" cx="38.0" cy="12.4" r="0.85"/><circle class="gol" cx="50.7" cy="15.7" r="0.85"/><circle class="gol" cx="35.9" cy="9.0" r="0.85"/><circle class="gol" cx="46.7" cy="14.0" r="0.85"/><circle class="gol" cx="33.5" cy="14.0" r="0.85"/><circle class="gol" cx="32.5" cy="9.9" r="0.85"/><circle class="gol" cx="33.1" cy="8.1" r="0.85"/><circle class="gol" cx="38.1" cy="5.7" r="0.85"/><circle class="gol" cx="42.6" cy="10.7" r="0.85"/><circle class="gol" cx="37.6" cy="6.9" r="0.85"/><circle class="gol" cx="42.5" cy="5.2" r="0.85"/><circle class="gol" cx="32.1" cy="8.2" r="0.85"/><circle class="gol" cx="30.1" cy="15.2" r="0.85"/><circle class="gol" cx="43.0" cy="3.4" r="0.85"/><circle class="gol" cx="39.7" cy="7.4" r="0.85"/><circle class="gol" cx="31.5" cy="4.3" r="0.85"/><circle class="gol" cx="43.8" cy="4.4" r="0.85"/><circle class="gol" cx="47.5" cy="17.4" r="0.85"/><circle class="gol" cx="36.4" cy="10.4" r="0.85"/><circle class="gol" cx="29.4" cy="5.9" r="0.85"/><circle class="gol dis" cx="39.1" cy="19.0" r="0.85"/><circle class="gol" cx="47.1" cy="13.2" r="0.85"/><circle class="gol" cx="45.4" cy="10.8" r="0.85"/><circle class="gol" cx="37.9" cy="4.5" r="0.85"/><circle class="gol" cx="41.8" cy="6.9" r="0.85"/><circle class="gol" cx="38.4" cy="7.4" r="0.85"/><circle class="gol" cx="43.7" cy="4.5" r="0.85"/><circle class="gol" cx="48.6" cy="11.6" r="0.85"/><circle class="gol" cx="39.8" cy="16.7" r="0.85"/><circle class="gol" cx="40.3" cy="2.4" r="0.85"/><circle class="gol" cx="44.7" cy="8.1" r="0.85"/><circle class="gol" cx="44.6" cy="12.8" r="0.85"/><circle class="gol" cx="34.3" cy="6.8" r="0.85"/><circle class="gol" cx="51.9" cy="9.2" r="0.85"/><circle class="gol" cx="36.4" cy="2.0" r="0.85"/><circle class="gol" cx="46.8" cy="9.7" r="0.85"/><circle class="gol" cx="42.4" cy="10.9" r="0.85"/><circle class="gol" cx="46.4" cy="11.3" r="0.85"/><circle class="gol" cx="39.9" cy="8.2" r="0.85"/><circle class="gol" cx="33.3" cy="12.8" r="0.85"/><circle class="gol" cx="48.1" cy="7.5" r="0.85"/><circle class="gol" cx="38.7" cy="9.9" r="0.85"/><circle class="gol" cx="45.3" cy="12.2" r="0.85"/><circle class="gol" cx="41.8" cy="5.5" r="0.85"/><circle class="gol" cx="39.6" cy="12.9" r="0.85"/><circle class="gol" cx="48.9" cy="15.8" r="0.85"/><circle class="gol" cx="50.3" cy="9.6" r="0.85"/><circle class="gol" cx="38.0" cy="10.4" r="0.85"/><circle class="gol" cx="35.6" cy="2.8" r="0.85"/><circle class="gol" cx="46.0" cy="5.7" r="0.85"/><circle class="gol" cx="43.7" cy="15.1" r="0.85"/><circle class="gol" cx="38.5" cy="12.4" r="0.85"/><circle class="gol" cx="45.2" cy="4.9" r="0.85"/><circle class="gol" cx="44.3" cy="6.5" r="0.85"/><circle class="gol" cx="29.4" cy="13.7" r="0.85"/><circle class="gol" cx="37.8" cy="16.7" r="0.85"/><circle class="gol" cx="36.1" cy="11.0" r="0.85"/><circle class="gol" cx="44.3" cy="6.5" r="0.85"/><circle class="gol" cx="34.1" cy="14.0" r="0.85"/><circle class="gol" cx="42.7" cy="2.0" r="0.85"/><circle class="gol" cx="31.2" cy="9.2" r="0.85"/><circle class="gol dis" cx="31.0" cy="19.4" r="0.85"/><circle class="gol" cx="38.1" cy="4.0" r="0.85"/><circle class="gol" cx="32.3" cy="14.4" r="0.85"/><circle class="gol" cx="28.6" cy="15.2" r="0.85"/><circle class="gol" cx="25.2" cy="13.8" r="0.85"/><circle class="gol" cx="40.2" cy="3.3" r="0.85"/><circle class="gol dis" cx="41.3" cy="33.3" r="0.85"/><circle class="gol" cx="45.2" cy="9.1" r="0.85"/><circle class="gol dis" cx="37.4" cy="25.1" r="0.85"/><circle class="gol" cx="22.8" cy="13.5" r="0.85"/><circle class="gol" cx="38.3" cy="4.7" r="0.85"/><circle class="gol dis" cx="55.8" cy="19.5" r="0.85"/><circle class="gol" cx="40.2" cy="1.3" r="0.85"/><circle class="gol" cx="39.8" cy="4.4" r="0.85"/><circle class="gol" cx="52.6" cy="12.5" r="0.85"/><circle class="gol" cx="28.3" cy="8.3" r="0.85"/><circle class="gol" cx="40.2" cy="6.5" r="0.85"/><circle class="gol" cx="29.6" cy="12.0" r="0.85"/><circle class="gol" cx="25.3" cy="17.6" r="0.85"/><circle class="gol dis" cx="29.3" cy="23.9" r="0.85"/><circle class="gol" cx="34.1" cy="5.5" r="0.85"/><circle class="gol" cx="50.3" cy="10.1" r="0.85"/><circle class="gol" cx="37.4" cy="7.3" r="0.85"/><circle class="gol" cx="45.4" cy="6.7" r="0.85"/><circle class="gol" cx="39.3" cy="7.7" r="0.85"/><circle class="gol" cx="33.4" cy="14.2" r="0.85"/><circle class="gol" cx="49.4" cy="5.3" r="0.85"/><circle class="gol" cx="45.8" cy="17.0" r="0.85"/><circle class="gol" cx="40.1" cy="10.3" r="0.85"/><circle class="gol" cx="36.4" cy="16.0" r="0.85"/><circle class="gol" cx="47.0" cy="6.4" r="0.85"/><circle class="gol" cx="38.0" cy="3.3" r="0.85"/><circle class="gol" cx="44.6" cy="11.7" r="0.85"/><circle class="gol" cx="41.5" cy="7.9" r="0.85"/><circle class="gol" cx="50.2" cy="2.3" r="0.85"/><circle class="gol" cx="43.2" cy="1.5" r="0.85"/><circle class="gol" cx="42.8" cy="9.3" r="0.85"/><circle class="gol dis" cx="46.7" cy="20.4" r="0.85"/><circle class="gol" cx="40.2" cy="6.4" r="0.85"/><circle class="gol" cx="49.0" cy="15.6" r="0.85"/><circle class="gol" cx="37.0" cy="9.0" r="0.85"/><circle class="gol dis" cx="45.0" cy="36.1" r="0.85"/><circle class="gol" cx="53.2" cy="12.4" r="0.85"/><circle class="gol" cx="39.5" cy="8.1" r="0.85"/><circle class="gol dis" cx="37.5" cy="24.9" r="0.85"/><circle class="gol" cx="45.3" cy="15.2" r="0.85"/><circle class="gol" cx="50.6" cy="12.5" r="0.85"/><circle class="gol" cx="38.6" cy="11.7" r="0.85"/><circle class="gol" cx="31.8" cy="13.8" r="0.85"/><circle class="gol" cx="36.9" cy="5.6" r="0.85"/><circle class="gol" cx="41.2" cy="12.8" r="0.85"/><circle class="gol" cx="47.2" cy="3.5" r="0.85"/><circle class="gol" cx="38.6" cy="16.8" r="0.85"/><circle class="gol dis" cx="43.5" cy="27.5" r="0.85"/><circle class="gol" cx="36.4" cy="5.3" r="0.85"/><circle class="gol" cx="31.3" cy="9.2" r="0.85"/><circle class="gol" cx="37.6" cy="7.0" r="0.85"/><circle class="gol" cx="36.5" cy="2.2" r="0.85"/><circle class="gol" cx="40.7" cy="13.3" r="0.85"/><circle class="gol" cx="39.0" cy="7.7" r="0.85"/><circle class="gol" cx="34.8" cy="10.5" r="0.85"/><circle class="gol" cx="38.0" cy="8.0" r="0.85"/><circle class="gol" cx="38.5" cy="15.9" r="0.85"/><circle class="gol" cx="42.8" cy="9.0" r="0.85"/><circle class="gol" cx="46.3" cy="14.7" r="0.85"/><circle class="gol" cx="48.0" cy="10.3" r="0.85"/><circle class="gol" cx="47.7" cy="10.3" r="0.85"/><circle class="gol" cx="39.9" cy="8.0" r="0.85"/><circle class="gol dis" cx="14.6" cy="20.6" r="0.85"/>
+          </svg>
+          <h3>Ceza sahasına girmeden gol zor</h3>
+          <p>152 golün 140’ı ceza sahasının içinden geldi.</p>
+        </a>
+        <a class="mini" href="modern-futbol.html#yari-koridor">
+          <svg class="taktik-cizim" viewBox="-1 -4 82 65" role="img" aria-label="Sahanın beş dikey koridoru; merkez ile kanat arasındaki iki yarı koridor vurgulu">
+            <defs><marker id="ok" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+            <rect class="zemin" width="80" height="60"/>
+            <rect class="bolge" x="18" width="12" height="40"/><rect class="bolge" x="50" width="12" height="40"/><g class="cizgi"><path d="M0 0H80V60H0ZM18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/></g><path class="koridor" d="M18 18V60M30 6V60M50 6V60M62 18V60"/><text x="9" y="50">Kanat</text><text x="24" y="50">Yarı</text><text x="24" y="54">koridor</text><text x="40" y="50">Merkez</text><text x="56" y="50">Yarı</text><text x="56" y="54">koridor</text><text x="71" y="50">Kanat</text><circle class="hucum" cx="24" cy="30" r="1.9"/><circle class="hucum" cx="44" cy="14" r="1.9"/><path class="pas" d="M26 28.4L41.6 15.9" marker-end="url(#ok)"/>
+          </svg>
+          <h3>Yarı koridor savunmayı ikilemde bırakır</h3>
+          <p>Son paslar en çok merkezle kanadın arasından çıktı.</p>
+        </a>
+        <a class="mini" href="modern-futbol.html#duran-top">
+          <svg class="taktik-cizim" viewBox="-1 -4 82 65" role="img" aria-label="Korner ön direğe gönderiliyor, üç hücumcu ceza sahasına koşuyor">
+            <defs><marker id="ok" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+            <rect class="zemin" width="80" height="60"/>
+            <g class="cizgi"><path d="M0 0H80V60H0ZM18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/></g><circle class="savunma" cx="34" cy="5" r="1.7"/><circle class="savunma" cx="41" cy="5" r="1.7"/><circle class="savunma" cx="47" cy="6" r="1.7"/><circle class="savunma" cx="38" cy="10" r="1.7"/><circle class="hucum" cx="79" cy="1" r="1.9"/><circle class="hucum" cx="30" cy="17" r="1.9"/><circle class="hucum" cx="39" cy="19" r="1.9"/><circle class="hucum" cx="48" cy="17" r="1.9"/><path class="pas" d="M77.6 2.6Q58 14 40.5 8.4" marker-end="url(#ok)"/><path class="kosu" d="M31 15L34.6 9.6" marker-end="url(#ok)"/><path class="kosu" d="M39 16.6V12.6" marker-end="url(#ok)"/><path class="kosu" d="M47.2 14.8L44.4 9.4" marker-end="url(#ok)"/>
+          </svg>
+          <h3>Duran toplar maç kazandırır</h3>
+          <p>Yaklaşık her üç golden biri korner ya da serbest vuruşla başladı.</p>
+        </a>
       </div>
+      <a class="dugme" href="modern-futbol.html">Altı tüyoyu da okuyun</a>
     </section>
 
-    <!-- Turnuvalar -->
-    <section class="bolum" id="turnuvalar">
-      <h2>5 turnuva, 262 maç</h2>
-      <p class="bolum-giris">Uygulamada incelenebilen turnuvalar StatsBomb'un herkese açık verisinden gelir.</p>
-      <div class="form-alani filtre-alani">
-        <label for="turnuvaFiltre">Turnuva türü</label>
-        <select id="turnuvaFiltre">
-          <option value="tumu">Tümü</option>
-          <option value="dunya">FIFA Dünya Kupası</option>
-          <option value="euro">UEFA EURO</option>
-          <option value="copa">Copa América</option>
-        </select>
+    <section class="kapsayici bolum ikili">
+      <div>
+        <h2>Veri nereden geliyor?</h2>
+        <p>Uygulama, StatsBomb’un herkese açık maç kayıtlarını kullanır. Her pas, şut, pres ve ikili mücadele, saha üzerindeki yeriyle birlikte tek tek kayıtlıdır.</p>
+        <p><a href="nasil-calisir.html">Ham veriden ekrana giden yolu görün</a></p>
       </div>
-      <table class="tablo" id="turnuvaTablosu">
-        <thead>
-          <tr><th scope="col">Turnuva</th><th scope="col">Ev sahibi</th><th scope="col">Tarih</th><th scope="col" class="sayi">Takım</th><th scope="col" class="sayi">Maç</th><th scope="col">Şampiyon</th></tr>
-        </thead>
-        <tbody>
-          <tr data-grup="dunya">
-            <th scope="row">FIFA Dünya Kupası 2022</th>
-            <td data-baslik="Ev sahibi">Katar</td>
-            <td data-baslik="Tarih">20 Kasım - 18 Aralık 2022</td>
-            <td data-baslik="Takım" class="sayi">32</td>
-            <td data-baslik="Maç" class="sayi">64</td>
-            <td data-baslik="Şampiyon">Arjantin</td>
-          </tr>
-          <tr data-grup="dunya">
-            <th scope="row">FIFA Dünya Kupası 2018</th>
-            <td data-baslik="Ev sahibi">Rusya</td>
-            <td data-baslik="Tarih">14 Haziran - 15 Temmuz 2018</td>
-            <td data-baslik="Takım" class="sayi">32</td>
-            <td data-baslik="Maç" class="sayi">64</td>
-            <td data-baslik="Şampiyon">Fransa</td>
-          </tr>
-          <tr data-grup="euro">
-            <th scope="row">UEFA EURO 2024</th>
-            <td data-baslik="Ev sahibi">Almanya</td>
-            <td data-baslik="Tarih">14 Haziran - 14 Temmuz 2024</td>
-            <td data-baslik="Takım" class="sayi">24</td>
-            <td data-baslik="Maç" class="sayi">51</td>
-            <td data-baslik="Şampiyon">İspanya</td>
-          </tr>
-          <tr data-grup="euro">
-            <th scope="row">UEFA EURO 2020</th>
-            <td data-baslik="Ev sahibi">Avrupa'nın farklı şehirleri</td>
-            <td data-baslik="Tarih">11 Haziran - 11 Temmuz 2021</td>
-            <td data-baslik="Takım" class="sayi">24</td>
-            <td data-baslik="Maç" class="sayi">51</td>
-            <td data-baslik="Şampiyon">İtalya</td>
-          </tr>
-          <tr data-grup="copa">
-            <th scope="row">CONMEBOL Copa América 2024</th>
-            <td data-baslik="Ev sahibi">ABD</td>
-            <td data-baslik="Tarih">20 Haziran - 14 Temmuz 2024</td>
-            <td data-baslik="Takım" class="sayi">16</td>
-            <td data-baslik="Maç" class="sayi">32</td>
-            <td data-baslik="Şampiyon">Arjantin</td>
-          </tr>
-        </tbody>
-      </table>
+      <ul class="turnuva-liste">
+        <li>Dünya Kupası 2022 <span>64 maç</span></li>
+        <li>Dünya Kupası 2018 <span>64 maç</span></li>
+        <li>EURO 2024 <span>51 maç</span></li>
+        <li>EURO 2020 <span>51 maç</span></li>
+        <li>Copa América 2024 <span>32 maç</span></li>
+      </ul>
     </section>
-
-    <!-- Proje -->
-    <section class="bolum" id="hakkinda">
-      <h2>Proje neyi çözüyor?</h2>
-      <div class="iki-sutun">
-        <div>
-          <h3>Şut sayısı yanıltır</h3>
-          <p>
-            Topla oynama yüzdesi ve toplam şut sayısı, bir takımın ne kadar iyi pozisyon ürettiğini
-            göstermez. Uzaktan çekilen cılız bir şut ile altıpastan yapılan net bir vuruş, klasik
-            istatistikte aynı şeydir: bir şut.
-          </p>
-        </div>
-        <div>
-          <h3>xG pozisyonu tartar</h3>
-          <p>
-            Proje, her şutun kaleye uzaklığını ve kaleyi gören açısını hesaplar. Lojistik regresyon
-            modeli bu iki değeri 0 ile 1 arasında bir gol olasılığına çevirir. Model, 2022 Dünya
-            Kupası maçlarındaki şutlarla eğitildi.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- İletişim -->
-    <section class="bolum" id="iletisim">
-      <div class="iletisim-duzen">
-        <div>
-          <h2>Bana yazın</h2>
-          <p class="bolum-giris">Proje, model veya veriler hakkında sorularınızı ve önerilerinizi bekliyorum.</p>
-          <p><strong>Tarkan Çay</strong><br>Bilgisayar Mühendisliği<br>Bilecik Şeyh Edebali Üniversitesi</p>
-          <p><a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">Projenin GitHub deposu</a></p>
-        </div>
-
-        <form id="iletisimFormu" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="601a9d1b-2e9f-45d8-a5dc-66d220157f9a">
-          <input type="hidden" name="from_name" value="FC StreamAnalytics Pro sitesi">
-          <input type="checkbox" name="botcheck" class="bal-kupu" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="form-ikili">
-            <div class="form-alani">
-              <label for="adSoyad">Ad soyad</label>
-              <input type="text" id="adSoyad" name="name" autocomplete="name" required aria-describedby="adSoyadHata">
-              <p class="alan-hatasi" id="adSoyadHata"></p>
-            </div>
-            <div class="form-alani">
-              <label for="eposta">E-posta</label>
-              <input type="email" id="eposta" name="email" autocomplete="email" required aria-describedby="epostaHata">
-              <p class="alan-hatasi" id="epostaHata"></p>
-            </div>
-          </div>
-          <div class="form-alani">
-            <label for="konu">Konu</label>
-            <select id="konu" name="konu" required aria-describedby="konuHata">
-              <option value="">Seçin</option>
-              <option>xG modeli</option>
-              <option>Oyuncu analizi</option>
-              <option>Diğer</option>
-            </select>
-            <p class="alan-hatasi" id="konuHata"></p>
-          </div>
-          <div class="form-alani">
-            <label for="mesaj">Mesajınız</label>
-            <textarea id="mesaj" name="message" rows="5" required aria-describedby="mesajHata"></textarea>
-            <p class="alan-hatasi" id="mesajHata"></p>
-          </div>
-          <button type="submit" class="dugme">Mesajı gönder</button>
-          <div id="formSonuc" class="form-bilgi" role="status"></div>
-          <p class="not">Mesajınız Web3Forms hizmeti üzerinden e-postama iletilir.</p>
-        </form>
-      </div>
-    </section>
-
-    <!-- Teknik ayrıntılar -->
-    <section class="bolum teknik" id="teknik">
-      <h2>Teknik ayrıntılar</h2>
-      <h3>Sistem mimarisi</h3>
-      <table class="tablo">
-        <thead>
-          <tr><th scope="col">Katman</th><th scope="col">Görev</th><th scope="col">Dosyalar</th><th scope="col">Teknolojiler</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Veri kaynağı ve ETL</th>
-            <td data-baslik="Görev"><span>Maç listelerini ve olay verilerini çeker, temizler, şut mesafesini ve açısını türetir.</span></td>
-            <td data-baslik="Dosyalar"><span><code>data_loader.py</code>, <code>feature_engineering.py</code></span></td>
-            <td data-baslik="Teknolojiler"><span>Python, StatsBomb API, Pandas, NumPy</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Makine öğrenmesi</th>
-            <td data-baslik="Görev"><span>Mesafe ve açıdan xG tahmin eden lojistik regresyonu eğitir ve kaydeder.</span></td>
-            <td data-baslik="Dosyalar"><span><code>train_xg_model.py</code>, <code>xg_model.pkl</code></span></td>
-            <td data-baslik="Teknolojiler"><span>Scikit-learn, Joblib</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Arayüz</th>
-            <td data-baslik="Görev"><span>Maç, oyuncu ve takım analizlerini etkileşimli panelde ve masaüstü penceresinde sunar.</span></td>
-            <td data-baslik="Dosyalar"><span><code>app.py</code>, <code>desktop_app.py</code>, <code>Baslat.bat</code></span></td>
-            <td data-baslik="Teknolojiler"><span>Streamlit, Plotly, Mplsoccer, Matplotlib, PyWebView</span></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3>Modelin formülü</h3>
-      <pre class="kod-alani"><code>z  = -2,1287 - 0,0490 * mesafe + 0,0230 * açı
-xG = 1 / (1 + e^-z)</code></pre>
-
-      <h3>Mesafe ve açının hesabı (<code>feature_engineering.py</code>)</h3>
-      <pre class="kod-alani"><code>def extract_shot_features(events):
-    shots = events[events['type'] == 'Shot'].copy()
-    shots['x'] = shots['location'].apply(lambda loc: loc[0])
-    shots['y'] = shots['location'].apply(lambda loc: loc[1])
-
-    # Kale merkezine (120, 40) Öklid mesafesi
-    shots['distance'] = np.sqrt((120 - shots['x'])**2 + (40 - shots['y'])**2)
-
-    # Kaleyi gören trigonometrik açı
-    dx = 120 - shots['x']
-    dy = np.abs(40 - shots['y'])
-    shots['angle_rad'] = np.arctan2(8 * dx, (dx**2 + dy**2 - 16))
-    shots['angle_deg'] = np.degrees(shots['angle_rad'])
-    return shots</code></pre>
-    </section>
-
   </main>
 
   <footer class="alt-bilgi">
     <div class="kapsayici">
-      <p>© <span id="yil">2026</span> Tarkan Çay. Maç verileri: StatsBomb.</p>
-      <p><a href="#teknik">Teknik ayrıntılar</a> · <a href="#ust">Başa dön</a></p>
+      <p>Tarkan Çay, Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği</p>
+      <p>Maç verileri: StatsBomb · <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="site.js?v=4"></script>
+  <script src="ana-sayfa.js?v=4"></script>
 </body>
 </html>

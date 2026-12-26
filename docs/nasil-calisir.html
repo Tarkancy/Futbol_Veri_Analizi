@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nasıl çalışır? | FC StreamAnalytics Pro</title>
+  <meta name="description" content="Bir maç kaydının ham veriden ekrandaki grafiğe uzanan yolu: veri, ölçütler, xG modeli ve kullanılan araçlar.">
+  <meta name="author" content="Tarkan Çay">
+  <meta name="theme-color" content="#162447">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Nasıl çalışır? | FC StreamAnalytics Pro">
+  <meta property="og:description" content="Bir maç kaydının ham veriden ekrandaki grafiğe uzanan yolu: veri, ölçütler, xG modeli ve kullanılan araçlar.">
+  <meta property="og:url" content="https://ftblanaliz.com.tr/nasil-calisir.html">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=4">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ftblanaliz.com.tr/nasil-calisir.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <header class="ust-baslik">
+    <div class="kapsayici baslik-ici">
+      <a class="logo" href="./">FC StreamAnalytics Pro</a>
+      <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menü</button>
+      <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+        <a href="uygulama.html">Uygulama</a>
+        <a href="modern-futbol.html">Modern futbol</a>
+        <a href="nasil-calisir.html" aria-current="page">Nasıl çalışır</a>
+        <a href="iletisim.html">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="koyu sayfa-bas">
+      <div class="kapsayici">
+        <h1>Ham veriden ekrana</h1>
+        <p>Messi’nin 2022 finalinde, 108. dakikada attığı golü takip edin. Uygulama her pası ve şutu aynı yoldan geçirir.</p>
+      </div>
+    </section>
+
+    <ol class="kapsayici yol">
+      <li>
+        <div><h2>Kayıt gelir</h2><p>StatsBomb’un açık verisinde golün tek satırlık bir kaydı vardır: kim, ne zaman, nereden, sonuç ne?</p></div>
+        <pre class="kod"><code>oyuncu   Lionel Messi
+dakika   108
+tür      Shot
+konum    [116.6, 43.0]
+sonuç    Goal</code></pre>
+      </li>
+      <li>
+        <div><h2>Konum ölçüye dönüşür</h2><p>Sahanın eni 80, boyu 120 birimdir. Konumdan kaleye uzaklık ve kaleyi gören açı hesaplanır. Paslar, presler ve bölgeler için de aynı koordinatlar kullanılır.</p></div>
+        <pre class="kod"><code>uzaklık  4,5 birim
+açı      80,5°</code></pre>
+      </li>
+      <li>
+        <div><h2>Olaylar toplanır</h2><p>Tek tek kayıtlar oyuncu, takım ve maç düzeyinde birleştirilir. Radarlar, pas ağları, PPDA ve benzer oyuncu listesi bu toplamlardan çıkar.</p></div>
+        <pre class="kod"><code>oyuncu   gol, xA, kilit pas, pres …
+takım    şut, PPDA, top kazanma …
+maç      pas ağı, akış, diziliş …</code></pre>
+      </li>
+      <li>
+        <div><h2>Ekrana gelir</h2><p>Sonuçlar beş bölümde etkileşimli grafiklere dönüşür. Uygulama tarayıcıda ya da masaüstü penceresinde açılır.</p></div>
+        <p class="yol-bag"><a class="dugme" href="uygulama.html">Uygulamayı gezin</a></p>
+      </li>
+    </ol>
+
+    <section class="kapsayici bolum" id="xg">
+      <div class="bolum-bas">
+        <h2>Modeli kendiniz deneyin</h2>
+        <p>Projedeki makine öğrenmesi modeli, bir şutun gol olma olasılığını (xG) tahmin eder. Sahada bir noktaya tıklayın.</p>
+      </div>
+      <div class="xg-duzen">
+        <div>
+          <div class="xg-saha" id="xgSaha">
+            <canvas id="xgAlani" width="640" height="504"></canvas>
+            <svg viewBox="0 -3 80 63" role="img" aria-label="Hücum yarı sahası, kale yukarıda. Klavyeyle seçim için koordinat alanlarını kullanın.">
+              <g class="cizgi"><path d="M0 0H80V60H0ZM18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/></g>
+              <path id="gorusUcgeni"/>
+              <circle id="sutNoktasi" r="1.5"/>
+            </svg>
+          </div>
+          <ul class="anahtar" aria-label="Renklerin xG karşılığı"><li><i style="background:#E8DEC8"></i>0,05 altı</li><li><i style="background:#DBC19D"></i>0,05-0,10</li><li><i style="background:#C2976B"></i>0,10-0,20</li><li><i style="background:#9C683C"></i>0,20-0,40</li><li><i style="background:#6E4223"></i>0,40 üstü</li></ul>
+        </div>
+        <div>
+          <div aria-live="polite">
+            <p class="xg-deger"><span class="gizli">xG </span><span id="xgDeger"></span></p>
+            <p id="xgYorum"></p>
+          </div>
+          <dl class="olculer"><div><dt>Kaleye uzaklık</dt><dd id="xgMesafe"></dd></div><div><dt>Kaleyi gören açı</dt><dd id="xgAci"></dd></div></dl>
+          <div class="koordinatlar">
+            <div class="form-alani"><label for="sutX">X (60-119,5)</label><input type="number" id="sutX" value="108" min="60" max="119.5" step="0.5"></div>
+            <div class="form-alani"><label for="sutY">Y (0-80)</label><input type="number" id="sutY" value="40" min="0" max="80" step="0.5"></div>
+          </div>
+          <p class="not">Model, 2022 Dünya Kupası maçlarındaki şutlarla eğitilmiş bir lojistik regresyondur. Yalnızca uzaklığa ve açıya bakar; kafa vuruşunu, penaltıyı ve savunmacıların yerini ayırt etmez.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kapsayici bolum" id="turnuvalar">
+      <h2>5 turnuva, 262 maç</h2>
+      <table class="tablo">
+        <thead><tr><th scope="col">Turnuva</th><th scope="col">Ev sahibi</th><th scope="col" class="sayi">Takım</th><th scope="col" class="sayi">Maç</th><th scope="col">Şampiyon</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">FIFA Dünya Kupası 2022</th><td data-baslik="Ev sahibi">Katar</td><td data-baslik="Takım" class="sayi">32</td><td data-baslik="Maç" class="sayi">64</td><td data-baslik="Şampiyon">Arjantin</td></tr>
+          <tr><th scope="row">FIFA Dünya Kupası 2018</th><td data-baslik="Ev sahibi">Rusya</td><td data-baslik="Takım" class="sayi">32</td><td data-baslik="Maç" class="sayi">64</td><td data-baslik="Şampiyon">Fransa</td></tr>
+          <tr><th scope="row">UEFA EURO 2024</th><td data-baslik="Ev sahibi">Almanya</td><td data-baslik="Takım" class="sayi">24</td><td data-baslik="Maç" class="sayi">51</td><td data-baslik="Şampiyon">İspanya</td></tr>
+          <tr><th scope="row">UEFA EURO 2020</th><td data-baslik="Ev sahibi">Avrupa’nın farklı şehirleri</td><td data-baslik="Takım" class="sayi">24</td><td data-baslik="Maç" class="sayi">51</td><td data-baslik="Şampiyon">İtalya</td></tr>
+          <tr><th scope="row">Copa América 2024</th><td data-baslik="Ev sahibi">ABD</td><td data-baslik="Takım" class="sayi">16</td><td data-baslik="Maç" class="sayi">32</td><td data-baslik="Şampiyon">Arjantin</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="kapsayici bolum" id="teknik">
+      <h2>Kod nasıl bölündü?</h2>
+      <table class="tablo">
+        <thead><tr><th scope="col">Katman</th><th scope="col">Dosyalar</th><th scope="col">Araçlar</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Veri</th><td data-baslik="Dosyalar"><span><code>data_loader.py</code>, <code>feature_engineering.py</code></span></td><td data-baslik="Araçlar"><span>statsbombpy, Pandas, NumPy</span></td></tr>
+          <tr><th scope="row">Model</th><td data-baslik="Dosyalar"><span><code>train_xg_model.py</code>, <code>xg_model.pkl</code></span></td><td data-baslik="Araçlar"><span>Scikit-learn, Joblib</span></td></tr>
+          <tr><th scope="row">Arayüz</th><td data-baslik="Dosyalar"><span><code>app.py</code></span></td><td data-baslik="Araçlar"><span>Streamlit, Plotly</span></td></tr>
+          <tr><th scope="row">Masaüstü</th><td data-baslik="Dosyalar"><span><code>desktop_app.py</code>, <code>Baslat.bat</code></span></td><td data-baslik="Araçlar"><span>PyWebView</span></td></tr>
+        </tbody>
+      </table>
+      <p class="tablo-alti"><a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">Kodun tamamı GitHub’da</a></p>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici">
+      <p>Tarkan Çay, Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği</p>
+      <p>Maç verileri: StatsBomb · <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=4"></script>
+  <script src="xg.js?v=4"></script>
+</body>
+</html>
