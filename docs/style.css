@@ -456,3 +456,26 @@ figure { margin: 0; }
   .komut .kod { padding-right: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .komut button { position: static; transform: none; margin-top: 8px; }
 }
+
+/* Tarihçe */
+.tarihce { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 56px; margin: 0 0 40px; padding: 0; list-style: none; }
+.tarihce li { display: grid; grid-template-columns: 168px 1fr; gap: 24px; align-items: start; }
+.tarihce .yil { display: block; margin-bottom: 8px; font-weight: 600; font-size: 40px; line-height: 1; color: var(--kahve); }
+.tarihce p { margin-top: 8px; }
+.tarih-saha { width: 100%; background: var(--lacivert-koyu); border-radius: 6px; }
+.tarih-saha .cizgi { stroke-width: 0.5; }
+.tarih-saha .oy { fill: var(--krem); }
+.tarih-saha .oy.v, .tarih-saha .sutlar circle { fill: var(--kahve-acik); }
+.tarih-saha .kosu, .tarih-saha .pas { fill: none; stroke: var(--kahve-acik); stroke-width: 0.9; }
+.tarih-saha .kosu { stroke-dasharray: 2.4 1.6; }
+#tok path { fill: var(--kahve-acik); }
+.tarih-saha .top { fill: none; stroke: var(--krem); stroke-width: 0.8; }
+.tarih-saha .blok { fill: var(--kahve-acik); fill-opacity: 0.2; stroke: var(--kahve-acik); stroke-width: 0.5; }
+.tarih-saha .sutlar circle { fill-opacity: 0.75; }
+@media (max-width: 1040px) { .tarihce { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .tarihce li { grid-template-columns: 104px 1fr; gap: 16px; }
+  .tarihce .yil { font-size: 32px; }
+}
+.yan-bag { display: inline-block; margin: 12px 0 0 20px; }
+@media (max-width: 760px) { .yan-bag { margin-left: 0; } }
