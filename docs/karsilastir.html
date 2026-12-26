@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oyuncu karşılaştırma | FC StreamAnalytics Pro</title>
+  <meta name="description" content="2022 Dünya Kupası’ndan iki oyuncu seçin, yedi ölçütte radar grafiğiyle karşılaştırın.">
+  <meta name="author" content="Tarkan Çay">
+  <meta name="theme-color" content="#162447">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Oyuncu karşılaştırma | FC StreamAnalytics Pro">
+  <meta property="og:description" content="2022 Dünya Kupası’ndan iki oyuncu seçin, yedi ölçütte radar grafiğiyle karşılaştırın.">
+  <meta property="og:url" content="https://ftblanaliz.com.tr/karsilastir.html">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=5">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ftblanaliz.com.tr/karsilastir.html">
+  <link rel="alternate" hreflang="tr" href="https://ftblanaliz.com.tr/karsilastir.html">
+  <link rel="alternate" hreflang="en" href="https://ftblanaliz.com.tr/en/karsilastir.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <header class="ust-baslik">
+    <div class="kapsayici baslik-ici">
+      <a class="logo" href="./">FC StreamAnalytics Pro</a>
+      <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menü</button>
+      <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+        <a href="uygulama.html">Uygulama</a>
+        <a href="final-2022.html">Final analizi</a>
+        <a href="karsilastir.html" aria-current="page">Karşılaştır</a>
+        <a href="modern-futbol.html">Modern futbol</a>
+        <a href="nasil-calisir.html">Nasıl çalışır</a>
+        <a href="iletisim.html">İletişim</a>
+        <a class="dil" id="dilBag" href="en/karsilastir.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="koyu sayfa-bas">
+      <div class="kapsayici">
+        <h1>İki oyuncuyu yan yana koyun</h1>
+        <p>2022 Dünya Kupası’nda en az 180 dakika oynayan 319 saha oyuncusundan ikisini seçin.</p>
+        <div class="sayfa-ici" id="hazir" role="group" aria-label="Hazır eşleşmeler"></div>
+      </div>
+    </section>
+    <section class="kapsayici bolum kars" id="kars" data-veri="oyuncular-2022.json?v=5">
+      <div class="kars-secim">
+        <div class="form-alani a"><label for="oyuncuA">1. oyuncu</label><select id="oyuncuA"></select></div>
+        <div class="form-alani b"><label for="oyuncuB">2. oyuncu</label><select id="oyuncuB"></select></div>
+      </div>
+      <div class="kars-duzen">
+        <svg id="radar" viewBox="-75 -62 150 124" role="img" aria-label="İki oyuncunun radar grafiği. Değerler yandaki tabloda."></svg>
+        <div>
+          <table class="tablo kars-tablo">
+            <thead><tr><th scope="col">Ölçüt</th><th scope="col" class="sayi" id="baslikA"></th><th scope="col" class="sayi" id="baslikB"></th></tr></thead>
+            <tbody id="karsGovde"></tbody>
+          </table>
+          <button type="button" class="dugme" id="karsPaylas">Bağlantıyı kopyala</button>
+          <span class="not" id="karsDurum" role="status"></span>
+        </div>
+      </div>
+      <p class="not">Radar, oyuncunun 319 oyuncu arasındaki sırasını gösterir: 90 değeri, oyuncuların yüzde 90’ından daha yüksek demektir. Ölçütler 90 dakika başınadır. xG projedeki modelle hesaplanır, penaltılar girmez. Goller seri penaltıları içermez. Pres ve top kazanma, takımın topa ne kadar sahip olduğuna da bağlıdır. Veri: StatsBomb.</p>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici">
+      <p>Tarkan Çay, Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği</p>
+      <p>Maç verileri: StatsBomb · <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=5"></script>
+  <script src="karsilastir.js?v=5"></script>
+</body>
+</html>

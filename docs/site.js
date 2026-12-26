@@ -5,7 +5,9 @@ const menuDugmesi = document.getElementById('menuDugmesi');
 function menuyuAyarla(acik) {
   menu.classList.toggle('acik', acik);
   menuDugmesi.setAttribute('aria-expanded', acik);
-  menuDugmesi.textContent = acik ? 'Kapat' : 'Menü';
+  menuDugmesi.textContent = document.documentElement.lang === 'en'
+    ? (acik ? 'Close' : 'Menu')
+    : (acik ? 'Kapat' : 'Menü');
 }
 
 menuDugmesi.addEventListener('click', function () {
@@ -20,3 +22,11 @@ document.addEventListener('keydown', function (olay) {
     menuDugmesi.focus();
   }
 });
+
+// Dil değişince seçilen oyuncular ya da test sonucu da taşınsın
+const dilBag = document.getElementById('dilBag');
+if (dilBag) {
+  dilBag.addEventListener('click', function () {
+    dilBag.search = location.search;
+  });
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How it works | FC StreamAnalytics Pro</title>
+  <meta name="description" content="How a match record travels from raw data to a chart on screen: the data, the measures, the xG model and the tools.">
+  <meta name="author" content="Tarkan Çay">
+  <meta name="theme-color" content="#162447">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="How it works | FC StreamAnalytics Pro">
+  <meta property="og:description" content="How a match record travels from raw data to a chart on screen: the data, the measures, the xG model and the tools.">
+  <meta property="og:url" content="https://ftblanaliz.com.tr/en/nasil-calisir.html">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim-en.png?v=5">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ftblanaliz.com.tr/en/nasil-calisir.html">
+  <link rel="alternate" hreflang="tr" href="https://ftblanaliz.com.tr/nasil-calisir.html">
+  <link rel="alternate" hreflang="en" href="https://ftblanaliz.com.tr/en/nasil-calisir.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+  <header class="ust-baslik">
+    <div class="kapsayici baslik-ici">
+      <a class="logo" href="./">FC StreamAnalytics Pro</a>
+      <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menu</button>
+      <nav class="ust-menu" id="ustMenu" aria-label="Main menu">
+        <a href="uygulama.html">The app</a>
+        <a href="final-2022.html">The final</a>
+        <a href="karsilastir.html">Compare</a>
+        <a href="modern-futbol.html">Modern football</a>
+        <a href="nasil-calisir.html" aria-current="page">How it works</a>
+        <a href="iletisim.html">Contact</a>
+        <a class="dil" id="dilBag" href="../nasil-calisir.html" lang="tr" hreflang="tr">Türkçe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="koyu sayfa-bas">
+      <div class="kapsayici">
+        <h1>From raw data to screen</h1>
+        <p>Follow Messi’s goal in the 108th minute of the 2022 final. The app sends every pass and shot down the same path.</p>
+      </div>
+    </section>
+
+    <ol class="kapsayici yol">
+      <li>
+        <div><h2>The record arrives</h2><p>StatsBomb’s open data holds a single record for the goal: who, when, from where, and with what result?</p></div>
+        <pre class="kod"><code>player   Lionel Messi
+minute   108
+type     Shot
+location [116.6, 43.0]
+result   Goal</code></pre>
+      </li>
+      <li>
+        <div><h2>Location becomes a measurement</h2><p>The pitch is 80 units wide and 120 units long. The location gives the distance to goal and the angle to the goalmouth. Passes, pressures and zones use the same coordinates.</p></div>
+        <pre class="kod"><code>distance  4.5 units
+angle     80.5°</code></pre>
+      </li>
+      <li>
+        <div><h2>Events are added up</h2><p>Single records are combined by player, team and match. Radars, pass networks, PPDA and the similar-player list all come from these totals.</p></div>
+        <pre class="kod"><code>player   goals, xA, key passes, presses …
+team     shots, PPDA, ball wins …
+match    pass network, timeline, line-ups …</code></pre>
+      </li>
+      <li>
+        <div><h2>It appears on screen</h2><p>The results become interactive charts in five sections. The app opens in a browser or in a desktop window.</p></div>
+        <p class="yol-bag"><a class="dugme" href="uygulama.html">Explore the app</a></p>
+      </li>
+    </ol>
+
+    <section class="kapsayici bolum" id="xg">
+      <div class="bolum-bas">
+        <h2>Try the model yourself</h2>
+        <p>The project’s machine learning model estimates the probability that a shot becomes a goal (xG). Click a point on the pitch.</p>
+      </div>
+      <div class="xg-duzen">
+        <div>
+          <div class="xg-saha" id="xgSaha">
+            <canvas id="xgAlani" width="640" height="504"></canvas>
+            <svg viewBox="0 -3 80 63" role="img" aria-label="The attacking half, with the goal at the top. To choose a point by keyboard, use the coordinate fields.">
+              <g class="cizgi"><path d="M0 0H80V60H0ZM18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/></g>
+              <path id="gorusUcgeni"/>
+              <circle id="sutNoktasi" r="1.5"/>
+            </svg>
+          </div>
+          <ul class="anahtar" aria-label="Colours and their xG values"><li><i style="background:#E8DEC8"></i>below 0.05</li><li><i style="background:#DBC19D"></i>0,05-0.10</li><li><i style="background:#C2976B"></i>0,10-0.20</li><li><i style="background:#9C683C"></i>0,20-0.40</li><li><i style="background:#6E4223"></i>above 0.40</li></ul>
+        </div>
+        <div>
+          <div aria-live="polite">
+            <p class="xg-deger"><span class="gizli">xG </span><span id="xgDeger"></span></p>
+            <p id="xgYorum"></p>
+          </div>
+          <dl class="olculer"><div><dt>Distance to goal</dt><dd id="xgMesafe"></dd></div><div><dt>Angle to the goalmouth</dt><dd id="xgAci"></dd></div></dl>
+          <div class="koordinatlar">
+            <div class="form-alani"><label for="sutX">X (60-119.5)</label><input type="number" id="sutX" value="108" min="60" max="119.5" step="0.5"></div>
+            <div class="form-alani"><label for="sutY">Y (0-80)</label><input type="number" id="sutY" value="40" min="0" max="80" step="0.5"></div>
+          </div>
+          <p class="not">The model is a logistic regression trained on shots from 2022 World Cup matches. It looks only at distance and angle. It does not recognise headers, penalties or where the defenders are.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="kapsayici bolum" id="turnuvalar">
+      <h2>5 tournaments, 262 matches</h2>
+      <table class="tablo">
+        <thead><tr><th scope="col">Tournament</th><th scope="col">Host</th><th scope="col" class="sayi">Teams</th><th scope="col" class="sayi">Match</th><th scope="col">Champion</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">FIFA World Cup 2022</th><td data-baslik="Host">Qatar</td><td data-baslik="Teams" class="sayi">32</td><td data-baslik="Match" class="sayi">64</td><td data-baslik="Champion">Argentina</td></tr>
+          <tr><th scope="row">FIFA World Cup 2018</th><td data-baslik="Host">Russia</td><td data-baslik="Teams" class="sayi">32</td><td data-baslik="Match" class="sayi">64</td><td data-baslik="Champion">France</td></tr>
+          <tr><th scope="row">UEFA EURO 2024</th><td data-baslik="Host">Germany</td><td data-baslik="Teams" class="sayi">24</td><td data-baslik="Match" class="sayi">51</td><td data-baslik="Champion">Spain</td></tr>
+          <tr><th scope="row">UEFA EURO 2020</th><td data-baslik="Host">Cities across Europe</td><td data-baslik="Teams" class="sayi">24</td><td data-baslik="Match" class="sayi">51</td><td data-baslik="Champion">Italy</td></tr>
+          <tr><th scope="row">Copa América 2024</th><td data-baslik="Host">USA</td><td data-baslik="Teams" class="sayi">16</td><td data-baslik="Match" class="sayi">32</td><td data-baslik="Champion">Argentina</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="kapsayici bolum" id="teknik">
+      <h2>How is the code organised?</h2>
+      <table class="tablo">
+        <thead><tr><th scope="col">Layer</th><th scope="col">Files</th><th scope="col">Tools</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Data</th><td data-baslik="Files"><span><code>data_loader.py</code>, <code>feature_engineering.py</code></span></td><td data-baslik="Tools"><span>statsbombpy, Pandas, NumPy</span></td></tr>
+          <tr><th scope="row">Model</th><td data-baslik="Files"><span><code>train_xg_model.py</code>, <code>xg_model.pkl</code></span></td><td data-baslik="Tools"><span>Scikit-learn, Joblib</span></td></tr>
+          <tr><th scope="row">Interface</th><td data-baslik="Files"><span><code>app.py</code></span></td><td data-baslik="Tools"><span>Streamlit, Plotly</span></td></tr>
+          <tr><th scope="row">Desktop</th><td data-baslik="Files"><span><code>desktop_app.py</code>, <code>Baslat.bat</code></span></td><td data-baslik="Tools"><span>PyWebView</span></td></tr>
+        </tbody>
+      </table>
+      <p class="tablo-alti"><a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">See all the code on GitHub</a></p>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici">
+      <p>Tarkan Çay, Computer Engineering, Bilecik Şeyh Edebali University</p>
+      <p>Match data: StatsBomb · <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../site.js?v=5"></script>
+  <script src="../xg.js?v=5"></script>
+</body>
+</html>

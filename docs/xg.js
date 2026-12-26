@@ -1,5 +1,7 @@
+const XG_EN = document.documentElement.lang === 'en';
+
 function sayiYaz(sayi, basamak) {
-  return sayi.toLocaleString('tr-TR', { minimumFractionDigits: basamak, maximumFractionDigits: basamak });
+  return sayi.toLocaleString(XG_EN ? 'en-GB' : 'tr-TR', { minimumFractionDigits: basamak, maximumFractionDigits: basamak });
 }
 
 // xG modeli
@@ -61,10 +63,12 @@ function sutuGoster(x, y) {
   document.getElementById('gorusUcgeni').setAttribute('d', 'M' + y + ' ' + ust + 'L36 0L44 0Z');
 
   document.getElementById('xgDeger').textContent = sayiYaz(sonuc.xg, 2);
-  document.getElementById('xgMesafe').textContent = sayiYaz(sonuc.mesafe, 1) + ' birim';
+  document.getElementById('xgMesafe').textContent = sayiYaz(sonuc.mesafe, 1) + (XG_EN ? ' units' : ' birim');
   document.getElementById('xgAci').textContent = sayiYaz(sonuc.aci, 1) + '°';
-  document.getElementById('xgYorum').textContent =
-    'Model, bu noktadan çekilen 100 şuttan yaklaşık ' + Math.round(sonuc.xg * 100) + ' gol bekliyor.';
+  const gol = Math.round(sonuc.xg * 100);
+  document.getElementById('xgYorum').textContent = XG_EN
+    ? 'From here, the model expects about ' + gol + (gol === 1 ? ' goal' : ' goals') + ' from 100 shots.'
+    : 'Model, bu noktadan çekilen 100 şuttan yaklaşık ' + gol + ' gol bekliyor.';
 }
 
 function sahayaTikla(olay) {

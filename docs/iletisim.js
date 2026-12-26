@@ -1,3 +1,7 @@
+function ceviri(tr, en) {
+  return document.documentElement.lang === 'en' ? en : tr;
+}
+
 // İletişim formu: mesaj Web3Forms üzerinden e-postaya iletilir
 const form = document.getElementById('iletisimFormu');
 const formSonuc = document.getElementById('formSonuc');
@@ -19,10 +23,10 @@ function formuKontrolEt() {
   const mesaj = document.getElementById('mesaj');
 
   const hatalilar = [
-    [ad, ad.value.trim().length < 3 ? 'Ad soyad en az 3 karakter olmalı.' : ''],
-    [eposta, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta.value.trim()) ? '' : 'Geçerli bir e-posta adresi girin.'],
-    [konu, konu.value === '' ? 'Bir konu seçin.' : ''],
-    [mesaj, mesaj.value.trim().length < 10 ? 'Mesaj en az 10 karakter olmalı.' : '']
+    [ad, ad.value.trim().length < 3 ? ceviri('Ad soyad en az 3 karakter olmalı.', 'Your name needs at least 3 characters.') : ''],
+    [eposta, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta.value.trim()) ? '' : ceviri('Geçerli bir e-posta adresi girin.', 'Enter a valid email address.')],
+    [konu, konu.value === '' ? ceviri('Bir konu seçin.', 'Choose a topic.') : ''],
+    [mesaj, mesaj.value.trim().length < 10 ? ceviri('Mesaj en az 10 karakter olmalı.', 'Your message needs at least 10 characters.') : '']
   ].filter(function (k) { return alanHatasi(k[0], k[1]); });
 
   if (hatalilar.length > 0) hatalilar[0][0].focus();
@@ -36,7 +40,7 @@ form.addEventListener('submit', async function (olay) {
 
   const dugme = form.querySelector('button[type="submit"]');
   dugme.disabled = true;
-  dugme.textContent = 'Gönderiliyor…';
+  dugme.textContent = ceviri('Gönderiliyor…', 'Sending…');
 
   try {
     const veri = Object.fromEntries(new FormData(form));
@@ -49,15 +53,15 @@ form.addEventListener('submit', async function (olay) {
     const sonuc = await yanit.json();
     if (!yanit.ok || !sonuc.success) throw new Error(sonuc.message);
     formSonuc.className = 'form-bilgi basarili';
-    formSonuc.textContent = 'Mesajınız gönderildi. Teşekkürler!';
+    formSonuc.textContent = ceviri('Mesajınız gönderildi. Teşekkürler!', 'Your message has been sent. Thank you!');
     form.reset();
   } catch (hata) {
     formSonuc.className = 'form-bilgi hata';
-    formSonuc.textContent = 'Mesaj gönderilemedi. Yazdıklarınız duruyor, biraz sonra yeniden deneyin.';
+    formSonuc.textContent = ceviri('Mesaj gönderilemedi. Yazdıklarınız duruyor, biraz sonra yeniden deneyin.', 'Your message could not be sent. Your text is still here, so please try again shortly.');
   }
 
   dugme.disabled = false;
-  dugme.textContent = 'Mesajı gönder';
+  dugme.textContent = ceviri('Mesajı gönder', 'Send message');
 });
 
 form.noValidate = true;

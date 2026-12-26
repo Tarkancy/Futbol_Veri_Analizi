@@ -12,7 +12,8 @@ function bolumSec(dugme) {
   document.getElementById('tahtaMetin').textContent = dugme.dataset.metin;
   const bag = document.getElementById('tahtaBag');
   bag.href = 'uygulama.html#' + dugme.dataset.hedef;
-  bag.textContent = dugme.textContent.trim() + ' bölümünü gezin';
+  const ad = dugme.textContent.trim();
+  bag.textContent = document.documentElement.lang === 'en' ? 'Explore ' + ad : ad + ' bölümünü gezin';
 }
 
 tahtaDugmeleri.forEach(function (dugme) {

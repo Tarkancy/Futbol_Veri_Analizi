@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hangi mevkisin? | FC StreamAnalytics Pro</title>
+  <meta name="description" content="Yedi soruda modern futboldaki rolünü bul: kaleciden santrafora sekiz rol.">
+  <meta name="author" content="Tarkan Çay">
+  <meta name="theme-color" content="#162447">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Hangi mevkisin? | FC StreamAnalytics Pro">
+  <meta property="og:description" content="Yedi soruda modern futboldaki rolünü bul: kaleciden santrafora sekiz rol.">
+  <meta property="og:url" content="https://ftblanaliz.com.tr/test.html">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=5">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ftblanaliz.com.tr/test.html">
+  <link rel="alternate" hreflang="tr" href="https://ftblanaliz.com.tr/test.html">
+  <link rel="alternate" hreflang="en" href="https://ftblanaliz.com.tr/en/test.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <header class="ust-baslik">
+    <div class="kapsayici baslik-ici">
+      <a class="logo" href="./">FC StreamAnalytics Pro</a>
+      <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menü</button>
+      <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+        <a href="uygulama.html">Uygulama</a>
+        <a href="final-2022.html">Final analizi</a>
+        <a href="karsilastir.html">Karşılaştır</a>
+        <a href="modern-futbol.html">Modern futbol</a>
+        <a href="nasil-calisir.html">Nasıl çalışır</a>
+        <a href="iletisim.html">İletişim</a>
+        <a class="dil" id="dilBag" href="en/test.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="koyu test-alani">
+      <div class="kapsayici test-duzen">
+        <div>
+          <div id="testGiris">
+            <h1>Hangi mevkisin?</h1>
+            <p>Yedi soru, sekiz rol. Sahada nasıl düşündüğünü seç, sana en yakın modern rolü söyleyelim.</p>
+            <button type="button" class="dugme" id="testBasla">Teste başla</button>
+          </div>
+          <div id="testSoru" hidden>
+            <p class="not" id="testSira"></p>
+            <h2 id="testMetin" tabindex="-1"></h2>
+            <div class="test-secenek" id="testSecenek"></div>
+          </div>
+          <div id="testSonuc" hidden>
+            <p class="not">Senin rolün</p>
+            <h1 id="sonucAd" tabindex="-1"></h1>
+            <p id="sonucMetin"></p>
+            <p class="not" id="sonucOrnek"></p>
+            <div class="test-dugme"><button type="button" class="dugme" id="testPaylas">Sonucu paylaş</button><button type="button" class="dugme ikincil" id="testTekrar">Yeniden dene</button></div>
+            <p class="not" id="testDurum" role="status"></p>
+            <p><a href="modern-futbol.html#roller">Sekiz rolün hepsini görün</a></p>
+          </div>
+        </div>
+        <div class="rol-saha" id="testSaha" aria-hidden="true"><svg viewBox="-1 -1 82 102" aria-hidden="true"><g class="cizgi"><path d="M0 0H80V100H0ZM0 50H80M18 0V15H62V0M18 100V85H62V100M30 0V5H50V0M30 100V95H50V100"/><circle cx="40" cy="50" r="9"/></g></svg>
+            <span data-rol="GK" style="left:50%;top:91%"><i></i>Kaleci</span>
+            <span data-rol="CB" style="left:35%;top:75%"><i></i>Stoper</span>
+            <span data-rol="CB" style="left:65%;top:75%"><i></i>Stoper</span>
+            <span data-rol="FB" style="left:12%;top:68%"><i></i>Bek</span>
+            <span data-rol="FB" style="left:88%;top:68%"><i></i>Bek</span>
+            <span data-rol="DM" style="left:50%;top:58%"><i></i>6 numara</span>
+            <span data-rol="CM" style="left:30%;top:45%"><i></i>8 numara</span>
+            <span data-rol="AM" style="left:68%;top:38%"><i></i>10 numara</span>
+            <span data-rol="WG" style="left:14%;top:20%"><i></i>Kanat</span>
+            <span data-rol="WG" style="left:86%;top:20%"><i></i>Kanat</span>
+            <span data-rol="ST" style="left:50%;top:12%"><i></i>Santrafor</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici">
+      <p>Tarkan Çay, Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği</p>
+      <p>Maç verileri: StatsBomb · <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="site.js?v=5"></script>
+  <script src="test.js?v=5"></script>
+</body>
+</html>

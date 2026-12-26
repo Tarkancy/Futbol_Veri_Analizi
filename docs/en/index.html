@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FC StreamAnalytics Pro | Football data analysis</title>
+  <meta name="description" content="A football analysis app for exploring matches, players, teams and tactics with StatsBomb data. A project by Tarkan Çay.">
+  <meta name="author" content="Tarkan Çay">
+  <meta name="theme-color" content="#162447">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="FC StreamAnalytics Pro | Football data analysis">
+  <meta property="og:description" content="A football analysis app for exploring matches, players, teams and tactics with StatsBomb data. A project by Tarkan Çay.">
+  <meta property="og:url" content="https://ftblanaliz.com.tr/en/">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim-en.png?v=5">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ftblanaliz.com.tr/en/">
+  <link rel="alternate" hreflang="tr" href="https://ftblanaliz.com.tr/">
+  <link rel="alternate" hreflang="en" href="https://ftblanaliz.com.tr/en/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+  <header class="ust-baslik">
+    <div class="kapsayici baslik-ici">
+      <a class="logo" href="./">FC StreamAnalytics Pro</a>
+      <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menu</button>
+      <nav class="ust-menu" id="ustMenu" aria-label="Main menu">
+        <a href="uygulama.html">The app</a>
+        <a href="final-2022.html">The final</a>
+        <a href="karsilastir.html">Compare</a>
+        <a href="modern-futbol.html">Modern football</a>
+        <a href="nasil-calisir.html">How it works</a>
+        <a href="iletisim.html">Contact</a>
+        <a class="dil" id="dilBag" href="../" lang="tr" hreflang="tr">Türkçe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="koyu acilis">
+      <div class="kapsayici">
+        <div class="acilis-metin">
+          <h1>Read football through data.</h1>
+          <p>FC StreamAnalytics Pro is a football analysis app that brings matches, players, teams and tactics together. It has five sections. Pick one on the pitch.</p>
+        </div>
+        <div class="tahta-duzen">
+          <div class="tahta" role="group" aria-label="Sections of the app">
+            <svg viewBox="-1 -1 122 82" aria-hidden="true"><g class="cizgi"><path d="M0 0H120V80H0ZM60 0V80M0 18H18V62H0M120 18H102V62H120M0 30H6V50H0M120 30H114V50H120M18 32.7A10 10 0 0 1 18 47.3M102 32.7A10 10 0 0 0 102 47.3"/><circle cx="60" cy="40" r="10"/></g><g class="baglar"><path d="M15.6 40.0L38.4 19.2" stroke-width="0.9"/><path d="M15.6 40.0L50.4 59.2" stroke-width="0.5"/><path d="M38.4 19.2L50.4 59.2" stroke-width="0.6"/><path d="M38.4 19.2L78.0 20.8" stroke-width="0.9"/><path d="M50.4 59.2L78.0 20.8" stroke-width="0.8"/><path d="M50.4 59.2L100.8 46.4" stroke-width="0.5"/><path d="M78.0 20.8L100.8 46.4" stroke-width="1.1"/></g></svg>
+            <button type="button" style="left:13%;top:50%" data-hedef="ana-sayfa" data-soru="What happened in the tournament?" data-metin="The tournament summary, leaderboards and team profiles at a glance." data-gorsel="../gorseller/ana-sayfa.webp?v=5" data-alt="Tournament summary screen"><i></i>Home</button>
+            <button type="button" style="left:32%;top:24%" data-hedef="takimlar" data-soru="How does this team play?" data-metin="Attack and defence radars compare two teams, or one team with the tournament average." data-gorsel="../gorseller/takimlar.webp?v=5" data-alt="Argentina’s attack radar next to the tournament average"><i></i>Teams</button>
+            <button type="button" style="left:42%;top:74%" data-hedef="taktik" data-soru="Who stands out in their position?" data-metin="Goalkeepers, defenders, midfielders and forwards are placed on four-quadrant charts." data-gorsel="../gorseller/taktik.webp?v=5" data-alt="Scatter charts for forwards"><i></i>Tactics</button>
+            <button type="button" style="left:65%;top:26%" data-hedef="oyuncular" data-soru="Who plays like this player?" data-metin="Player comparison, a similar-player search and your own watchlist." data-gorsel="../gorseller/oyuncular.webp?v=5" data-alt="Messi and Mbappé compared on a radar chart"><i></i>Players</button>
+            <button type="button" style="left:84%;top:58%" data-hedef="mac" data-soru="Why did this match end this way?" data-metin="Shots, passes, line-ups, pass networks and pressing intensity on the pitch." data-gorsel="../gorseller/mac.webp?v=5" data-alt="Argentina’s shots and passes in the 2022 final"><i></i>Match</button>
+          </div>
+          <div class="tahta-detay" id="tahtaDetay" aria-live="polite">
+            <img id="tahtaGorsel" src="../gorseller/mac.webp?v=5" width="1140" height="750" alt="Argentina’s shots and passes in the 2022 final">
+            <h2 id="tahtaSoru">Why did this match end this way?</h2>
+            <p id="tahtaMetin">Shots, passes, line-ups, pass networks and pressing intensity on the pitch.</p>
+            <a class="dugme" id="tahtaBag" href="uygulama.html#mac">Explore Match</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kapsayici bolum video-bolum">
+      <div>
+        <h2>The app in 45 seconds</h2>
+        <p>A short tour on the app’s own screens, from choosing a tournament to comparing teams. The video has no sound.</p>
+        <p><a class="dugme" href="kurulum.html">Install the app</a></p>
+      </div>
+      <video controls muted playsinline preload="none" width="1920" height="1080" poster="../gorseller/tanitim-en.webp?v=5" src="../tanitim-en.mp4?v=5" aria-label="App introduction video"></video>
+    </section>
+
+    <section class="kapsayici bolum">
+      <h2>Try it yourself</h2>
+      <div class="dene">
+        <a href="final-2022.html"><h3>How did one final turn around?</h3><p>Read the 2022 final from start to finish through shots, pass networks and pressing.</p></a>
+        <a href="karsilastir.html"><h3>Messi or Mbappé?</h3><p>Pick two of 319 players and see them side by side on seven measures.</p></a>
+        <a href="test.html"><h3>What’s your position?</h3><p>Answer seven questions and find your role in modern football.</p></a>
+      </div>
+    </section>
+
+    <section class="kapsayici bolum">
+      <div class="bolum-bas">
+        <h2>Small tips from modern football</h2>
+        <p>Six ideas to use the next time you watch a match. The numbers come from the 64 matches of the 2022 World Cup.</p>
+      </div>
+      <div class="mini-izgara">
+        <a class="mini" href="modern-futbol.html#ceza-sahasi">
+          <svg class="taktik-cizim" viewBox="-1 -4 82 65" role="img" aria-label="Where the 2022 World Cup goals were scored from; almost all are inside the box">
+            <defs><marker id="ok" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+            <rect class="zemin" width="80" height="60"/>
+            <g class="cizgi"><path d="M0 0H80V60H0ZM18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/></g><circle class="gol" cx="38.7" cy="4.9" r="0.85"/><circle class="gol" cx="29.9" cy="10.0" r="0.85"/><circle class="gol" cx="43.3" cy="9.3" r="0.85"/><circle class="gol" cx="44.8" cy="10.0" r="0.85"/><circle class="gol dis" cx="39.8" cy="26.3" r="0.85"/><circle class="gol" cx="38.0" cy="11.2" r="0.85"/><circle class="gol" cx="39.0" cy="4.4" r="0.85"/><circle class="gol" cx="21.3" cy="13.5" r="0.85"/><circle class="gol" cx="31.5" cy="14.3" r="0.85"/><circle class="gol" cx="37.8" cy="12.3" r="0.85"/><circle class="gol" cx="27.5" cy="8.7" r="0.85"/><circle class="gol" cx="40.0" cy="5.7" r="0.85"/><circle class="gol" cx="44.4" cy="4.2" r="0.85"/><circle class="gol" cx="32.4" cy="9.1" r="0.85"/><circle class="gol" cx="35.4" cy="1.3" r="0.85"/><circle class="gol" cx="45.8" cy="7.4" r="0.85"/><circle class="gol" cx="21.7" cy="15.0" r="0.85"/><circle class="gol" cx="31.3" cy="5.8" r="0.85"/><circle class="gol" cx="42.0" cy="8.4" r="0.85"/><circle class="gol" cx="39.2" cy="9.5" r="0.85"/><circle class="gol" cx="42.2" cy="6.5" r="0.85"/><circle class="gol" cx="42.6" cy="6.5" r="0.85"/><circle class="gol" cx="38.0" cy="12.4" r="0.85"/><circle class="gol" cx="50.7" cy="15.7" r="0.85"/><circle class="gol" cx="35.9" cy="9.0" r="0.85"/><circle class="gol" cx="46.7" cy="14.0" r="0.85"/><circle class="gol" cx="33.5" cy="14.0" r="0.85"/><circle class="gol" cx="32.5" cy="9.9" r="0.85"/><circle class="gol" cx="33.1" cy="8.1" r="0.85"/><circle class="gol" cx="38.1" cy="5.7" r="0.85"/><circle class="gol" cx="42.6" cy="10.7" r="0.85"/><circle class="gol" cx="37.6" cy="6.9" r="0.85"/><circle class="gol" cx="42.5" cy="5.2" r="0.85"/><circle class="gol" cx="32.1" cy="8.2" r="0.85"/><circle class="gol" cx="30.1" cy="15.2" r="0.85"/><circle class="gol" cx="43.0" cy="3.4" r="0.85"/><circle class="gol" cx="39.7" cy="7.4" r="0.85"/><circle class="gol" cx="31.5" cy="4.3" r="0.85"/><circle class="gol" cx="43.8" cy="4.4" r="0.85"/><circle class="gol" cx="47.5" cy="17.4" r="0.85"/><circle class="gol" cx="36.4" cy="10.4" r="0.85"/><circle class="gol" cx="29.4" cy="5.9" r="0.85"/><circle class="gol dis" cx="39.1" cy="19.0" r="0.85"/><circle class="gol" cx="47.1" cy="13.2" r="0.85"/><circle class="gol" cx="45.4" cy="10.8" r="0.85"/><circle class="gol" cx="37.9" cy="4.5" r="0.85"/><circle class="gol" cx="41.8" cy="6.9" r="0.85"/><circle class="gol" cx="38.4" cy="7.4" r="0.85"/><circle class="gol" cx="43.7" cy="4.5" r="0.85"/><circle class="gol" cx="48.6" cy="11.6" r="0.85"/><circle class="gol" cx="39.8" cy="16.7" r="0.85"/><circle class="gol" cx="40.3" cy="2.4" r="0.85"/><circle class="gol" cx="44.7" cy="8.1" r="0.85"/><circle class="gol" cx="44.6" cy="12.8" r="0.85"/><circle class="gol" cx="34.3" cy="6.8" r="0.85"/><circle class="gol" cx="51.9" cy="9.2" r="0.85"/><circle class="gol" cx="36.4" cy="2.0" r="0.85"/><circle class="gol" cx="46.8" cy="9.7" r="0.85"/><circle class="gol" cx="42.4" cy="10.9" r="0.85"/><circle class="gol" cx="46.4" cy="11.3" r="0.85"/><circle class="gol" cx="39.9" cy="8.2" r="0.85"/><circle class="gol" cx="33.3" cy="12.8" r="0.85"/><circle class="gol" cx="48.1" cy="7.5" r="0.85"/><circle class="gol" cx="38.7" cy="9.9" r="0.85"/><circle class="gol" cx="45.3" cy="12.2" r="0.85"/><circle class="gol" cx="41.8" cy="5.5" r="0.85"/><circle class="gol" cx="39.6" cy="12.9" r="0.85"/><circle class="gol" cx="48.9" cy="15.8" r="0.85"/><circle class="gol" cx="50.3" cy="9.6" r="0.85"/><circle class="gol" cx="38.0" cy="10.4" r="0.85"/><circle class="gol" cx="35.6" cy="2.8" r="0.85"/><circle class="gol" cx="46.0" cy="5.7" r="0.85"/><circle class="gol" cx="43.7" cy="15.1" r="0.85"/><circle class="gol" cx="38.5" cy="12.4" r="0.85"/><circle class="gol" cx="45.2" cy="4.9" r="0.85"/><circle class="gol" cx="44.3" cy="6.5" r="0.85"/><circle class="gol" cx="29.4" cy="13.7" r="0.85"/><circle class="gol" cx="37.8" cy="16.7" r="0.85"/><circle class="gol" cx="36.1" cy="11.0" r="0.85"/><circle class="gol" cx="44.3" cy="6.5" r="0.85"/><circle class="gol" cx="34.1" cy="14.0" r="0.85"/><circle class="gol" cx="42.7" cy="2.0" r="0.85"/><circle class="gol" cx="31.2" cy="9.2" r="0.85"/><circle class="gol dis" cx="31.0" cy="19.4" r="0.85"/><circle class="gol" cx="38.1" cy="4.0" r="0.85"/><circle class="gol" cx="32.3" cy="14.4" r="0.85"/><circle class="gol" cx="28.6" cy="15.2" r="0.85"/><circle class="gol" cx="25.2" cy="13.8" r="0.85"/><circle class="gol" cx="40.2" cy="3.3" r="0.85"/><circle class="gol dis" cx="41.3" cy="33.3" r="0.85"/><circle class="gol" cx="45.2" cy="9.1" r="0.85"/><circle class="gol dis" cx="37.4" cy="25.1" r="0.85"/><circle class="gol" cx="22.8" cy="13.5" r="0.85"/><circle class="gol" cx="38.3" cy="4.7" r="0.85"/><circle class="gol dis" cx="55.8" cy="19.5" r="0.85"/><circle class="gol" cx="40.2" cy="1.3" r="0.85"/><circle class="gol" cx="39.8" cy="4.4" r="0.85"/><circle class="gol" cx="52.6" cy="12.5" r="0.85"/><circle class="gol" cx="28.3" cy="8.3" r="0.85"/><circle class="gol" cx="40.2" cy="6.5" r="0.85"/><circle class="gol" cx="29.6" cy="12.0" r="0.85"/><circle class="gol" cx="25.3" cy="17.6" r="0.85"/><circle class="gol dis" cx="29.3" cy="23.9" r="0.85"/><circle class="gol" cx="34.1" cy="5.5" r="0.85"/><circle class="gol" cx="50.3" cy="10.1" r="0.85"/><circle class="gol" cx="37.4" cy="7.3" r="0.85"/><circle class="gol" cx="45.4" cy="6.7" r="0.85"/><circle class="gol" cx="39.3" cy="7.7" r="0.85"/><circle class="gol" cx="33.4" cy="14.2" r="0.85"/><circle class="gol" cx="49.4" cy="5.3" r="0.85"/><circle class="gol" cx="45.8" cy="17.0" r="0.85"/><circle class="gol" cx="40.1" cy="10.3" r="0.85"/><circle class="gol" cx="36.4" cy="16.0" r="0.85"/><circle class="gol" cx="47.0" cy="6.4" r="0.85"/><circle class="gol" cx="38.0" cy="3.3" r="0.85"/><circle class="gol" cx="44.6" cy="11.7" r="0.85"/><circle class="gol" cx="41.5" cy="7.9" r="0.85"/><circle class="gol" cx="50.2" cy="2.3" r="0.85"/><circle class="gol" cx="43.2" cy="1.5" r="0.85"/><circle class="gol" cx="42.8" cy="9.3" r="0.85"/><circle class="gol dis" cx="46.7" cy="20.4" r="0.85"/><circle class="gol" cx="40.2" cy="6.4" r="0.85"/><circle class="gol" cx="49.0" cy="15.6" r="0.85"/><circle class="gol" cx="37.0" cy="9.0" r="0.85"/><circle class="gol dis" cx="45.0" cy="36.1" r="0.85"/><circle class="gol" cx="53.2" cy="12.4" r="0.85"/><circle class="gol" cx="39.5" cy="8.1" r="0.85"/><circle class="gol dis" cx="37.5" cy="24.9" r="0.85"/><circle class="gol" cx="45.3" cy="15.2" r="0.85"/><circle class="gol" cx="50.6" cy="12.5" r="0.85"/><circle class="gol" cx="38.6" cy="11.7" r="0.85"/><circle class="gol" cx="31.8" cy="13.8" r="0.85"/><circle class="gol" cx="36.9" cy="5.6" r="0.85"/><circle class="gol" cx="41.2" cy="12.8" r="0.85"/><circle class="gol" cx="47.2" cy="3.5" r="0.85"/><circle class="gol" cx="38.6" cy="16.8" r="0.85"/><circle class="gol dis" cx="43.5" cy="27.5" r="0.85"/><circle class="gol" cx="36.4" cy="5.3" r="0.85"/><circle class="gol" cx="31.3" cy="9.2" r="0.85"/><circle class="gol" cx="37.6" cy="7.0" r="0.85"/><circle class="gol" cx="36.5" cy="2.2" r="0.85"/><circle class="gol" cx="40.7" cy="13.3" r="0.85"/><circle class="gol" cx="39.0" cy="7.7" r="0.85"/><circle class="gol" cx="34.8" cy="10.5" r="0.85"/><circle class="gol" cx="38.0" cy="8.0" r="0.85"/><circle class="gol" cx="38.5" cy="15.9" r="0.85"/><circle class="gol" cx="42.8" cy="9.0" r="0.85"/><circle class="gol" cx="46.3" cy="14.7" r="0.85"/><circle class="gol" cx="48.0" cy="10.3" r="0.85"/><circle class="gol" cx="47.7" cy="10.3" r="0.85"/><circle class="gol" cx="39.9" cy="8.0" r="0.85"/><circle class="gol dis" cx="14.6" cy="20.6" r="0.85"/>
+          </svg>
+          <h3>It is hard to score from outside the box</h3>
+          <p>140 of 152 goals came from inside the box.</p>
+        </a>
+        <a class="mini" href="modern-futbol.html#yari-koridor">
+          <svg class="taktik-cizim" viewBox="-1 -4 82 65" role="img" aria-label="The five vertical channels of the pitch, with the two half-spaces between centre and wing highlighted">
+            <defs><marker id="ok" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+            <rect class="zemin" width="80" height="60"/>
+            <rect class="bolge" x="18" width="12" height="40"/><rect class="bolge" x="50" width="12" height="40"/><g class="cizgi"><path d="M0 0H80V60H0ZM18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/></g><path class="koridor" d="M18 18V60M30 6V60M50 6V60M62 18V60"/><text x="9" y="50">Wing</text><text x="24" y="50">Half-</text><text x="24" y="54">space</text><text x="40" y="50">Centre</text><text x="56" y="50">Half-</text><text x="56" y="54">space</text><text x="71" y="50">Wing</text><circle class="hucum" cx="24" cy="30" r="1.9"/><circle class="hucum" cx="44" cy="14" r="1.9"/><path class="pas" d="M26 28.4L41.6 15.9" marker-end="url(#ok)"/>
+          </svg>
+          <h3>The half-space leaves defenders in two minds</h3>
+          <p>Most final passes came from between the centre and the wing.</p>
+        </a>
+        <a class="mini" href="modern-futbol.html#duran-top">
+          <svg class="taktik-cizim" viewBox="-1 -4 82 65" role="img" aria-label="A corner is played to the near post while three attackers run into the box">
+            <defs><marker id="ok" viewBox="0 0 6 6" refX="4.6" refY="3" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z"/></marker></defs>
+            <rect class="zemin" width="80" height="60"/>
+            <g class="cizgi"><path d="M0 0H80V60H0ZM18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/></g><circle class="savunma" cx="34" cy="5" r="1.7"/><circle class="savunma" cx="41" cy="5" r="1.7"/><circle class="savunma" cx="47" cy="6" r="1.7"/><circle class="savunma" cx="38" cy="10" r="1.7"/><circle class="hucum" cx="79" cy="1" r="1.9"/><circle class="hucum" cx="30" cy="17" r="1.9"/><circle class="hucum" cx="39" cy="19" r="1.9"/><circle class="hucum" cx="48" cy="17" r="1.9"/><path class="pas" d="M77.6 2.6Q58 14 40.5 8.4" marker-end="url(#ok)"/><path class="kosu" d="M31 15L34.6 9.6" marker-end="url(#ok)"/><path class="kosu" d="M39 16.6V12.6" marker-end="url(#ok)"/><path class="kosu" d="M47.2 14.8L44.4 9.4" marker-end="url(#ok)"/>
+          </svg>
+          <h3>Set pieces win matches</h3>
+          <p>About one goal in three started with a corner or a free kick.</p>
+        </a>
+      </div>
+      <a class="dugme" href="modern-futbol.html">Read all six tips</a>
+    </section>
+
+    <section class="kapsayici bolum ikili">
+      <div>
+        <h2>Where does the data come from?</h2>
+        <p>The app uses StatsBomb’s public match records. Every pass, shot, pressure and duel is logged one by one, with its place on the pitch.</p>
+        <p><a href="nasil-calisir.html">Follow the path from raw data to screen</a></p>
+      </div>
+      <ul class="turnuva-liste">
+        <li>World Cup 2022 <span>64 matches</span></li>
+        <li>World Cup 2018 <span>64 matches</span></li>
+        <li>EURO 2024 <span>51 matches</span></li>
+        <li>EURO 2020 <span>51 matches</span></li>
+        <li>Copa América 2024 <span>32 matches</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici">
+      <p>Tarkan Çay, Computer Engineering, Bilecik Şeyh Edebali University</p>
+      <p>Match data: StatsBomb · <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../site.js?v=5"></script>
+  <script src="../ana-sayfa.js?v=5"></script>
+</body>
+</html>

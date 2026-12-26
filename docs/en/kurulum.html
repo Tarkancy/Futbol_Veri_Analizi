@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Installation | FC StreamAnalytics Pro</title>
+  <meta name="description" content="Run the app on your own computer in four steps.">
+  <meta name="author" content="Tarkan Çay">
+  <meta name="theme-color" content="#162447">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Installation | FC StreamAnalytics Pro">
+  <meta property="og:description" content="Run the app on your own computer in four steps.">
+  <meta property="og:url" content="https://ftblanaliz.com.tr/en/kurulum.html">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim-en.png?v=5">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ftblanaliz.com.tr/en/kurulum.html">
+  <link rel="alternate" hreflang="tr" href="https://ftblanaliz.com.tr/kurulum.html">
+  <link rel="alternate" hreflang="en" href="https://ftblanaliz.com.tr/en/kurulum.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+  <header class="ust-baslik">
+    <div class="kapsayici baslik-ici">
+      <a class="logo" href="./">FC StreamAnalytics Pro</a>
+      <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menu</button>
+      <nav class="ust-menu" id="ustMenu" aria-label="Main menu">
+        <a href="uygulama.html">The app</a>
+        <a href="final-2022.html">The final</a>
+        <a href="karsilastir.html">Compare</a>
+        <a href="modern-futbol.html">Modern football</a>
+        <a href="nasil-calisir.html">How it works</a>
+        <a href="iletisim.html">Contact</a>
+        <a class="dil" id="dilBag" href="../kurulum.html" lang="tr" hreflang="tr">Türkçe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="koyu sayfa-bas">
+      <div class="kapsayici">
+        <h1>Install the app</h1>
+        <p>There are four steps. All you need is Python 3.12 or later and an internet connection. No account is required. The app’s interface is in Turkish.</p>
+      </div>
+    </section>
+    <ol class="kapsayici yol kurulum">
+      <li>
+        <div><h2>Install Python</h2><p>On Windows, tick the “Add python.exe to PATH” box on the installer screen.</p></div>
+        <p class="yol-bag"><a class="dugme" href="https://www.python.org/downloads/" target="_blank" rel="noopener">Download from python.org</a></p>
+      </li>
+      <li>
+        <div><h2>Download the project</h2><p>Download the zip file and extract it to a folder.</p></div>
+        <p class="yol-bag"><a class="dugme" href="https://github.com/Tarkancy/Futbol_Veri_Analizi/archive/refs/heads/main.zip">Download the project (zip)</a></p>
+      </li>
+      <li>
+        <div><h2>Install the packages</h2><p>Open a terminal in the extracted folder. On Windows, type <code>cmd</code> in the folder’s address bar and press Enter.</p></div>
+        <div class="komut"><pre class="kod"><code>python -m pip install -r requirements.txt</code></pre><button type="button" data-kopya="python -m pip install -r requirements.txt">Copy</button></div>
+      </li>
+      <li>
+        <div><h2>Start it</h2><p>The app opens in your browser at <code>localhost:8501</code> once it is ready. On Windows, you can also double-click <code>Baslat.bat</code> to open it in its own window.</p></div>
+        <div class="komut"><pre class="kod"><code>python -m streamlit run app.py</code></pre><button type="button" data-kopya="python -m streamlit run app.py">Copy</button></div>
+      </li>
+    </ol>
+    <section class="kapsayici bolum">
+      <h2>If you get stuck</h2>
+      <dl class="sozluk">
+        <div><dt>The “python” command is not found</dt><dd>Replace <code>python</code> with <code>py</code> on Windows, or with <code>python3</code> on macOS and Linux.</dd></div>
+        <div><dt>The first launch takes a long time</dt><dd>When you choose a tournament, the data for all its matches is downloaded. This can take a few minutes, and you will not wait again in the same session.</dd></div>
+        <div><dt>Copa América 2021 does not open</dt><dd>This tournament is not in StatsBomb’s open data. Choose another tournament from the list.</dd></div>
+        <div><dt>Something else is wrong</dt><dd><a href="iletisim.html">Write to me</a> and include the error shown on your screen.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici">
+      <p>Tarkan Çay, Computer Engineering, Bilecik Şeyh Edebali University</p>
+      <p>Match data: StatsBomb · <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script src="../site.js?v=5"></script>
+  <script src="../kurulum.js?v=5"></script>
+</body>
+</html>
