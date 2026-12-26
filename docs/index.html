@@ -4,38 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FC StreamAnalytics Pro | Futbolda Veri Analizi Projesi</title>
-  <meta name="description" content="Tarkan Çay tarafından geliştirilen FC StreamAnalytics Pro futbol veri analizi ve xG (Beklenen Gol) tahmin projesi tanıtım sayfası.">
-  <meta name="keywords" content="futbol veri analizi, xG, expected goals, StatsBomb, Python, Streamlit, Tarkan Çay, Bilecik Şeyh Edebali Üniversitesi">
+  <meta name="description" content="Tarkan Çay'ın futbol veri analizi projesi. Sahada bir noktaya tıklayın, şutun gol olma olasılığını (xG) görün.">
   <meta name="author" content="Tarkan Çay">
+  <meta name="theme-color" content="#070d18">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="FC StreamAnalytics Pro - Futbolda Veri Analizi">
-  <meta property="og:description" content="StatsBomb açık verileri, geometrik özellik türetimi ve lojistik regresyon ile uçtan uca futbol veri analizi projesi.">
+  <meta property="og:description" content="Sahada bir noktaya tıklayın, şutun gol olma olasılığını (xG) görün.">
   <meta property="og:url" content="https://ftblanaliz.com.tr/">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ftblanaliz.com.tr/">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Üst Başlık ve Menü -->
   <header class="ust-baslik" id="ust">
     <div class="kapsayici baslik-ici">
-      <div class="site-kimlik">
-        <h1>FC StreamAnalytics Pro</h1>
-        <p>Futbolda Veri Analizi ve Beklenen Gol (xG) Projesi</p>
-      </div>
-      <nav class="ust-menu" aria-label="Ana Menü">
-        <a href="#hakkinda">Proje</a>
-        <a href="#mimari">Mimari</a>
+      <a class="logo" href="#ust">FC StreamAnalytics Pro</a>
+      <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menü</button>
+      <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
+        <a href="#xg-hesapla">xG hesapla</a>
         <a href="#moduller">Modüller</a>
-        <a href="#xg-hesapla">xG Hesapla</a>
         <a href="#turnuvalar">Turnuvalar</a>
+        <a href="#hakkinda">Proje</a>
         <a href="#iletisim">İletişim</a>
       </nav>
     </div>
@@ -43,122 +41,318 @@
 
   <main class="kapsayici">
 
-    <!-- Giriş Bölümü -->
-    <section class="bolum giris-bolumu" id="giris">
-      <p class="ust-bilgi">Yaz Projesi Tanıtımı — Bilgisayar Mühendisliği</p>
-      <h2>Veriye Dayalı Futbol Analizi ve xG Tahmin Modeli</h2>
-      <p>
-        FC StreamAnalytics Pro, StatsBomb açık futbol olay verilerini otomatik olarak çeken,
-        şut koordinatlarından mesafe ve açı özniteliklerini türeten ve lojistik regresyon ile
-        her şutun gol olma olasılığını (xG) hesaplayan uçtan uca bir yazılım projesidir.
-      </p>
-      <div class="buton-grubu">
-        <a href="rapor.pdf" target="_blank" rel="noopener" class="dugme">Proje Raporu (PDF)</a>
-        <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener" class="dugme dugme-ikincil">GitHub Deposu</a>
-      </div>
-    </section>
-
-    <!-- Proje Hakkında -->
-    <section class="bolum" id="hakkinda">
-      <h2>Proje Hakkında</h2>
-      <div class="iki-sutun">
-        <div class="kutu">
-          <h3>Problem</h3>
-          <p>
-            Topla oynama yüzdesi ve toplam şut sayısı gibi klasik istatistikler, bir takımın
-            gerçekte ne kadar kaliteli gol pozisyonu ürettiğini açıklamakta yetersiz kalır.
-            Uzak mesafeden çekilen cılız bir şut ile altıpas içinden yapılan net bir vuruş
-            geleneksel cetvelde aynı değerde (1 şut) görünür.
-          </p>
-        </div>
-        <div class="kutu">
-          <h3>Çözüm</h3>
-          <p>
-            Proje, StatsBomb'un 120x80 koordinat sistemindeki her şut noktasından kale mesafesi
-            ve kaleyi gören açıyı hesaplar. Bu geometrik öznitelikler makine öğrenmesi modeline
-            verilerek her pozisyon 0 ile 1 arasında nicel bir olasılık değerine dönüştürülür.
-          </p>
+    <!-- Giriş -->
+    <section class="giris-bolumu" id="giris">
+      <div class="giris-metin">
+        <h1>Her şut aynı değerde değil.</h1>
+        <p>
+          FC StreamAnalytics Pro, StatsBomb maç verilerinden her şutun gol olma olasılığını (xG)
+          hesaplayan ve maçları, oyuncuları, takımları bu gözle inceleyen bir futbol analiz uygulaması.
+        </p>
+        <div class="buton-grubu">
+          <a href="#xg-hesapla" class="dugme">Sahada deneyin</a>
+          <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener" class="dugme dugme-ikincil">GitHub deposu</a>
         </div>
       </div>
 
-      <ul class="ozet-liste">
-        <li><strong>6</strong> Uluslararası Turnuva</li>
-        <li><strong>290</strong> Analiz Edilebilir Maç</li>
-        <li><strong>5</strong> Ana Analiz Modülü</li>
-        <li><strong>8</strong> Modern Pozisyon Rolü</li>
-      </ul>
+      <figure>
+        <div class="harita-baslik"><span class="takim-f">Fransa 3</span><span class="takim-a">3 Arjantin</span></div>
+        <svg class="saha-svg" id="sutHaritasi" viewBox="-3 -1 126 82" role="img" aria-label="2022 Dünya Kupası finalinin şut haritası. Arjantin'in şutları sağ kalede, Fransa'nın şutları sol kalede.">
+          <rect class="saha-zemin" width="120" height="80"/>
+          <g class="saha-cizgileri">
+            <rect width="120" height="80"/>
+            <path d="M60 0V80M0 18H18V62H0M120 18H102V62H120M0 30H6V50H0M120 30H114V50H120M0 36H-2V44H0M120 36H122V44H120M18 32.7A10 10 0 0 1 18 47.3M102 32.7A10 10 0 0 0 102 47.3"/>
+            <circle cx="60" cy="40" r="10"/>
+          </g>
+          <g id="sutlar"></g>
+        </svg>
+        <figcaption>
+          <p class="harita-bilgi" id="sutBilgi">Ayrıntısını görmek için bir şutun üzerine gelin veya dokunun.</p>
+          <p class="not">2022 Dünya Kupası finali, seri penaltılar hariç. Daire büyüdükçe modelin verdiği xG artar, dolu şekiller goldür, baklavalar penaltıdır. Veri: StatsBomb.</p>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- Sistem Mimarisi -->
-    <section class="bolum" id="mimari">
-      <h2>Sistem Mimarisi</h2>
-      <p>
-        Proje, katmanlı yazılım mimarisine uygun olarak üç ana katmandan oluşmaktadır.
-      </p>
-      <div class="tablo-sarmal">
-        <table class="tablo">
-          <thead>
-            <tr>
-              <th>Katman</th>
-              <th>İlgili Dosyalar</th>
-              <th>Kullanılan Teknolojiler</th>
-              <th>Temel İşlev</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1. Veri Kaynağı ve ETL</td>
-              <td><code>data_loader.py</code>, <code>feature_engineering.py</code></td>
-              <td>Python, StatsBomb API, Pandas, NumPy</td>
-              <td>Maç listeleri ve olay (JSON) verilerinin çekilmesi, temizlenmesi ve şut açısı/mesafesinin türetilmesi.</td>
-            </tr>
-            <tr>
-              <td>2. Makine Öğrenmesi Modeli</td>
-              <td><code>train_xg_model.py</code>, <code>xg_model.pkl</code></td>
-              <td>Scikit-learn, Lojistik Regresyon, Joblib</td>
-              <td>Şut mesafesi ve açısıyla xG olasılık modelinin eğitilmesi; oyuncu scouting için benzerlik hesaplanması.</td>
-            </tr>
-            <tr>
-              <td>3. Arayüz ve Sunum</td>
-              <td><code>app.py</code>, <code>desktop_app.py</code>, <code>Baslat.bat</code></td>
-              <td>Streamlit, Plotly, Mplsoccer, Matplotlib, PyWebView</td>
-              <td>İnteraktif web paneli üzerinden maç seçimi, şut haritaları, pas ağları ve masaüstü başlatıcı.</td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- xG hesaplayıcı -->
+    <section class="bolum" id="xg-hesapla">
+      <h2>Şutu siz seçin</h2>
+      <p class="bolum-giris">Sahada bir noktaya tıklayın. Projedeki xG modeli, oradan çekilen şutun gol olma olasılığını hemen hesaplar.</p>
+
+      <div class="xg-duzen">
+        <div>
+          <div class="xg-saha" id="xgSaha">
+            <canvas id="xgAlani" width="640" height="504"></canvas>
+            <svg class="saha-svg" viewBox="0 -3 80 63" role="img" aria-label="Hücum yarı sahası, kale yukarıda. Klavyeyle seçim için koordinat alanlarını kullanın.">
+              <g class="saha-cizgileri">
+                <path d="M0 0H80M0.2 0V60M79.8 0V60M0 59.8H80M18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/>
+              </g>
+              <path id="gorusUcgeni"/>
+              <circle id="sutNoktasi" r="1.5"/>
+            </svg>
+          </div>
+          <ul class="aciklama-seridi" aria-label="Renklerin xG karşılığı">
+            <li><i style="background:#0b1a2a"></i>0,05 altı</li>
+            <li><i style="background:#123056"></i>0,05-0,10</li>
+            <li><i style="background:#1c4e8e"></i>0,10-0,20</li>
+            <li><i style="background:#256ecd"></i>0,20-0,40</li>
+            <li><i style="background:#60a5fa"></i>0,40 üstü</li>
+          </ul>
+        </div>
+
+        <div>
+          <div aria-live="polite">
+            <p class="xg-deger"><span class="gizli">xG </span><span id="xgDeger"></span></p>
+            <p class="xg-yorum" id="xgYorum"></p>
+          </div>
+          <dl class="olculer">
+            <div><dt>Kaleye uzaklık</dt><dd id="xgMesafe"></dd></div>
+            <div><dt>Kaleyi gören açı</dt><dd id="xgAci"></dd></div>
+          </dl>
+          <div class="koordinatlar">
+            <div class="form-alani">
+              <label for="sutX">X (60-119,5)</label>
+              <input type="number" id="sutX" value="108" min="60" max="119.5" step="0.5">
+            </div>
+            <div class="form-alani">
+              <label for="sutY">Y (0-80)</label>
+              <input type="number" id="sutY" value="40" min="0" max="80" step="0.5">
+            </div>
+          </div>
+          <p class="not">Saha 120 x 80 birimdir. Model yalnızca uzaklığa ve açıya bakar; kafa vuruşunu, penaltıyı ve savunmacıların yerini ayırt etmez.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Modüller ve Pozisyon Rolleri -->
+    <!-- Modüller -->
     <section class="bolum" id="moduller">
-      <h2>Uygulama Modülleri ve Kod Örneği</h2>
-      <ul class="modul-listesi">
-        <li><strong>Turnuva Dashboard:</strong> Seçilen turnuvanın toplam gol, xG, asist, lider tabloları ve takım profillerini gösterir.</li>
-        <li><strong>Tek Maç Analizi:</strong> Şut haritası, dakika bazlı zaman çizelgesi, pas ağı ve PPDA pres yoğunluğunu sunar.</li>
-        <li><strong>Oyuncu ve Scouting:</strong> Oyuncu radar grafikleri, kosinüs benzerliği ile benzer oyuncu arama ve HTML rapor çıktısı üretir.</li>
-        <li><strong>Taktiksel Çeyrek Analizi:</strong> Oyuncuları hücum, oyun kuruculuk ve savunma eksenlerinde karşılaştırır.</li>
-        <li><strong>Takım Analizi:</strong> Takımların maç başı xG, hücum ve savunma indekslerini radar ve matrislerle kıyaslar.</li>
-      </ul>
-
-      <div class="kutu rol-kutusu">
-        <h3>Pozisyon Rolleri İnceleme</h3>
-        <div class="form-alani">
-          <label for="rolSecimi">Bir pozisyon rolü seçiniz:</label>
-          <select id="rolSecimi" onchange="rolGoster()">
-            <option value="GK">Kaleci (GK)</option>
-            <option value="CB">Stoper (CB)</option>
-            <option value="FB">Bek / Kanat Bek (FB)</option>
-            <option value="DM">Defansif Orta Saha (DM)</option>
-            <option value="CM">Merkez Orta Saha (CM)</option>
-            <option value="AM">Ofansif Orta Saha (AM)</option>
-            <option value="WG">Kanat Forvet (WG)</option>
-            <option value="ST">Santrafor (ST)</option>
-          </select>
-        </div>
-        <div id="rolDetay" class="sonuc-kutusu"></div>
+      <h2>Uygulamanın içinden</h2>
+      <p class="bolum-giris">Beş modül aynı maç verisine farklı açılardan bakar. Görüntüler uygulamadan, 2022 Dünya Kupası verisiyle alındı.</p>
+      <div class="modul-izgara">
+        <figure class="genis">
+          <a href="gorseller/mac.webp" target="_blank" rel="noopener"><img src="gorseller/mac.webp" width="1140" height="750" loading="lazy" alt="Uygulamada Arjantin - Fransa finali: şutlar, paslar ve ceza sahası önü bölgesi saha üzerinde"></a>
+          <figcaption>
+            <h3>Maç analizi</h3>
+            <p>Şut haritası, pas ağı, dakika dakika maç akışı ve pres yoğunluğu (PPDA) bir arada.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="gorseller/oyuncular.webp" target="_blank" rel="noopener"><img src="gorseller/oyuncular.webp" width="1403" height="637" loading="lazy" alt="Lionel Messi ve Kylian Mbappé radar grafiği üzerinde karşılaştırılıyor"></a>
+          <figcaption>
+            <h3>Oyuncular</h3>
+            <p>İki oyuncuyu radar üzerinde karşılaştırır, benzer oyuncuları bulur.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="gorseller/takimlar.webp" target="_blank" rel="noopener"><img src="gorseller/takimlar.webp" width="1212" height="550" loading="lazy" alt="Arjantin'in hücum radarı turnuva ortalamasıyla karşılaştırılıyor"></a>
+          <figcaption>
+            <h3>Takımlar</h3>
+            <p>Takımların hücum ve savunma profilini turnuva ortalamasıyla kıyaslar.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="gorseller/taktik.webp" target="_blank" rel="noopener"><img src="gorseller/taktik.webp" width="1680" height="675" loading="lazy" alt="Forvetler için şut ve bitiricilik dağılım grafikleri"></a>
+          <figcaption>
+            <h3>Taktik</h3>
+            <p>Aynı mevkideki oyuncuları dört bölgeli grafiklerde konumlandırır.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="gorseller/ana-sayfa.webp" target="_blank" rel="noopener"><img src="gorseller/ana-sayfa.webp" width="1230" height="540" loading="lazy" alt="2022 Dünya Kupası turnuva özeti: tarih, takım ve maç sayısı"></a>
+          <figcaption>
+            <h3>Ana sayfa</h3>
+            <p>Seçilen turnuvanın özetini, lider tablolarını ve takım profillerini açar.</p>
+          </figcaption>
+        </figure>
       </div>
 
-      <h3>Örnek Python Kodu (<code>feature_engineering.py</code>)</h3>
+      <div class="roller">
+        <h3>Sekiz pozisyon rolü</h3>
+        <div class="rol-dugmeleri" role="group" aria-label="Pozisyon rolü seçin">
+          <button type="button" data-rol="GK">Kaleci</button>
+          <button type="button" data-rol="CB">Stoper</button>
+          <button type="button" data-rol="FB">Bek</button>
+          <button type="button" data-rol="DM">Defansif orta saha</button>
+          <button type="button" data-rol="CM">Merkez orta saha</button>
+          <button type="button" data-rol="AM">Ofansif orta saha</button>
+          <button type="button" data-rol="WG">Kanat</button>
+          <button type="button" data-rol="ST">Santrafor</button>
+        </div>
+        <div id="rolDetay" aria-live="polite">
+          <h4 id="rolBaslik"></h4>
+          <p id="rolAciklama"></p>
+          <p id="rolOlcut"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Turnuvalar -->
+    <section class="bolum" id="turnuvalar">
+      <h2>5 turnuva, 262 maç</h2>
+      <p class="bolum-giris">Uygulamada incelenebilen turnuvalar StatsBomb'un herkese açık verisinden gelir.</p>
+      <div class="form-alani filtre-alani">
+        <label for="turnuvaFiltre">Turnuva türü</label>
+        <select id="turnuvaFiltre">
+          <option value="tumu">Tümü</option>
+          <option value="dunya">FIFA Dünya Kupası</option>
+          <option value="euro">UEFA EURO</option>
+          <option value="copa">Copa América</option>
+        </select>
+      </div>
+      <table class="tablo" id="turnuvaTablosu">
+        <thead>
+          <tr><th scope="col">Turnuva</th><th scope="col">Ev sahibi</th><th scope="col">Tarih</th><th scope="col" class="sayi">Takım</th><th scope="col" class="sayi">Maç</th><th scope="col">Şampiyon</th></tr>
+        </thead>
+        <tbody>
+          <tr data-grup="dunya">
+            <th scope="row">FIFA Dünya Kupası 2022</th>
+            <td data-baslik="Ev sahibi">Katar</td>
+            <td data-baslik="Tarih">20 Kasım - 18 Aralık 2022</td>
+            <td data-baslik="Takım" class="sayi">32</td>
+            <td data-baslik="Maç" class="sayi">64</td>
+            <td data-baslik="Şampiyon">Arjantin</td>
+          </tr>
+          <tr data-grup="dunya">
+            <th scope="row">FIFA Dünya Kupası 2018</th>
+            <td data-baslik="Ev sahibi">Rusya</td>
+            <td data-baslik="Tarih">14 Haziran - 15 Temmuz 2018</td>
+            <td data-baslik="Takım" class="sayi">32</td>
+            <td data-baslik="Maç" class="sayi">64</td>
+            <td data-baslik="Şampiyon">Fransa</td>
+          </tr>
+          <tr data-grup="euro">
+            <th scope="row">UEFA EURO 2024</th>
+            <td data-baslik="Ev sahibi">Almanya</td>
+            <td data-baslik="Tarih">14 Haziran - 14 Temmuz 2024</td>
+            <td data-baslik="Takım" class="sayi">24</td>
+            <td data-baslik="Maç" class="sayi">51</td>
+            <td data-baslik="Şampiyon">İspanya</td>
+          </tr>
+          <tr data-grup="euro">
+            <th scope="row">UEFA EURO 2020</th>
+            <td data-baslik="Ev sahibi">Avrupa'nın farklı şehirleri</td>
+            <td data-baslik="Tarih">11 Haziran - 11 Temmuz 2021</td>
+            <td data-baslik="Takım" class="sayi">24</td>
+            <td data-baslik="Maç" class="sayi">51</td>
+            <td data-baslik="Şampiyon">İtalya</td>
+          </tr>
+          <tr data-grup="copa">
+            <th scope="row">CONMEBOL Copa América 2024</th>
+            <td data-baslik="Ev sahibi">ABD</td>
+            <td data-baslik="Tarih">20 Haziran - 14 Temmuz 2024</td>
+            <td data-baslik="Takım" class="sayi">16</td>
+            <td data-baslik="Maç" class="sayi">32</td>
+            <td data-baslik="Şampiyon">Arjantin</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Proje -->
+    <section class="bolum" id="hakkinda">
+      <h2>Proje neyi çözüyor?</h2>
+      <div class="iki-sutun">
+        <div>
+          <h3>Şut sayısı yanıltır</h3>
+          <p>
+            Topla oynama yüzdesi ve toplam şut sayısı, bir takımın ne kadar iyi pozisyon ürettiğini
+            göstermez. Uzaktan çekilen cılız bir şut ile altıpastan yapılan net bir vuruş, klasik
+            istatistikte aynı şeydir: bir şut.
+          </p>
+        </div>
+        <div>
+          <h3>xG pozisyonu tartar</h3>
+          <p>
+            Proje, her şutun kaleye uzaklığını ve kaleyi gören açısını hesaplar. Lojistik regresyon
+            modeli bu iki değeri 0 ile 1 arasında bir gol olasılığına çevirir. Model, 2022 Dünya
+            Kupası maçlarındaki şutlarla eğitildi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- İletişim -->
+    <section class="bolum" id="iletisim">
+      <div class="iletisim-duzen">
+        <div>
+          <h2>Bana yazın</h2>
+          <p class="bolum-giris">Proje, model veya veriler hakkında sorularınızı ve önerilerinizi bekliyorum.</p>
+          <p><strong>Tarkan Çay</strong><br>Bilgisayar Mühendisliği<br>Bilecik Şeyh Edebali Üniversitesi</p>
+          <p><a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">Projenin GitHub deposu</a></p>
+        </div>
+
+        <form id="iletisimFormu" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="601a9d1b-2e9f-45d8-a5dc-66d220157f9a">
+          <input type="hidden" name="from_name" value="FC StreamAnalytics Pro sitesi">
+          <input type="checkbox" name="botcheck" class="bal-kupu" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-ikili">
+            <div class="form-alani">
+              <label for="adSoyad">Ad soyad</label>
+              <input type="text" id="adSoyad" name="name" autocomplete="name" required aria-describedby="adSoyadHata">
+              <p class="alan-hatasi" id="adSoyadHata"></p>
+            </div>
+            <div class="form-alani">
+              <label for="eposta">E-posta</label>
+              <input type="email" id="eposta" name="email" autocomplete="email" required aria-describedby="epostaHata">
+              <p class="alan-hatasi" id="epostaHata"></p>
+            </div>
+          </div>
+          <div class="form-alani">
+            <label for="konu">Konu</label>
+            <select id="konu" name="konu" required aria-describedby="konuHata">
+              <option value="">Seçin</option>
+              <option>xG modeli</option>
+              <option>Oyuncu analizi</option>
+              <option>Diğer</option>
+            </select>
+            <p class="alan-hatasi" id="konuHata"></p>
+          </div>
+          <div class="form-alani">
+            <label for="mesaj">Mesajınız</label>
+            <textarea id="mesaj" name="message" rows="5" required aria-describedby="mesajHata"></textarea>
+            <p class="alan-hatasi" id="mesajHata"></p>
+          </div>
+          <button type="submit" class="dugme">Mesajı gönder</button>
+          <div id="formSonuc" class="form-bilgi" role="status"></div>
+          <p class="not">Mesajınız Web3Forms hizmeti üzerinden e-postama iletilir.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Teknik ayrıntılar -->
+    <section class="bolum teknik" id="teknik">
+      <h2>Teknik ayrıntılar</h2>
+      <h3>Sistem mimarisi</h3>
+      <table class="tablo">
+        <thead>
+          <tr><th scope="col">Katman</th><th scope="col">Görev</th><th scope="col">Dosyalar</th><th scope="col">Teknolojiler</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Veri kaynağı ve ETL</th>
+            <td data-baslik="Görev"><span>Maç listelerini ve olay verilerini çeker, temizler, şut mesafesini ve açısını türetir.</span></td>
+            <td data-baslik="Dosyalar"><span><code>data_loader.py</code>, <code>feature_engineering.py</code></span></td>
+            <td data-baslik="Teknolojiler"><span>Python, StatsBomb API, Pandas, NumPy</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Makine öğrenmesi</th>
+            <td data-baslik="Görev"><span>Mesafe ve açıdan xG tahmin eden lojistik regresyonu eğitir ve kaydeder.</span></td>
+            <td data-baslik="Dosyalar"><span><code>train_xg_model.py</code>, <code>xg_model.pkl</code></span></td>
+            <td data-baslik="Teknolojiler"><span>Scikit-learn, Joblib</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Arayüz</th>
+            <td data-baslik="Görev"><span>Maç, oyuncu ve takım analizlerini etkileşimli panelde ve masaüstü penceresinde sunar.</span></td>
+            <td data-baslik="Dosyalar"><span><code>app.py</code>, <code>desktop_app.py</code>, <code>Baslat.bat</code></span></td>
+            <td data-baslik="Teknolojiler"><span>Streamlit, Plotly, Mplsoccer, Matplotlib, PyWebView</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Modelin formülü</h3>
+      <pre class="kod-alani"><code>z  = -2,1287 - 0,0490 * mesafe + 0,0230 * açı
+xG = 1 / (1 + e^-z)</code></pre>
+
+      <h3>Mesafe ve açının hesabı (<code>feature_engineering.py</code>)</h3>
       <pre class="kod-alani"><code>def extract_shot_features(events):
     shots = events[events['type'] == 'Shot'].copy()
     shots['x'] = shots['location'].apply(lambda loc: loc[0])
@@ -175,174 +369,12 @@
     return shots</code></pre>
     </section>
 
-    <!-- Basit xG Hesaplayıcı -->
-    <section class="bolum" id="xg-hesapla">
-      <h2>Basit xG (Beklenen Gol) Hesaplayıcı</h2>
-      <p>
-        StatsBomb hücum yarı sahası (X: 60–120, Y: 0–80) için bir şut koordinatı girerek
-        kale mesafesini, kaleyi gören açıyı ve tahmini xG olasılığını hesaplayabilirsiniz.
-      </p>
-
-      <div class="iki-sutun">
-        <div class="kutu">
-          <div class="form-alani">
-            <label for="sutX">Şut X Koordinatı (60 ile 120 arası):</label>
-            <input type="number" id="sutX" value="108" min="60" max="119.5" step="0.5">
-          </div>
-          <div class="form-alani">
-            <label for="sutY">Şut Y Koordinatı (0 ile 80 arası):</label>
-            <input type="number" id="sutY" value="40" min="0" max="80" step="0.5">
-          </div>
-          <div class="form-alani">
-            <label for="vurusTipi">Vuruş Tipi:</label>
-            <select id="vurusTipi">
-              <option value="ayak">Ayak ile Vuruş</option>
-              <option value="kafa">Kafa Vuruşu</option>
-              <option value="penalti">Penaltı</option>
-            </select>
-          </div>
-          <button type="button" class="dugme" onclick="xgHesapla()">Hesapla</button>
-        </div>
-
-        <div class="kutu">
-          <h3>Hesaplanan Değerler</h3>
-          <div id="xgSonuc" class="sonuc-kutusu"></div>
-          <div class="formul-not">
-            <p><strong>Mesafe:</strong> <code>d = sqrt((120 - x)^2 + (40 - y)^2)</code></p>
-            <p><strong>Açı:</strong> <code>teta = arctan((8 * (120 - x)) / ((120 - x)^2 + (y - 40)^2 - 16))</code></p>
-            <p><strong>Olasılık:</strong> <code>P(Gol = 1 | X) = 1 / (1 + e^-z)</code></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Desteklenen Turnuvalar -->
-    <section class="bolum" id="turnuvalar">
-      <h2>Desteklenen Turnuvalar</h2>
-      <div class="form-alani filtre-alani">
-        <label for="turnuvaFiltre">Turnuva Türüne Göre Filtrele:</label>
-        <select id="turnuvaFiltre" onchange="turnuvaFiltrele()">
-          <option value="tumu">Tümü (6 Turnuva)</option>
-          <option value="dunya">FIFA Dünya Kupası</option>
-          <option value="euro">UEFA EURO</option>
-          <option value="copa">Copa América</option>
-        </select>
-      </div>
-
-      <div class="tablo-sarmal">
-        <table class="tablo" id="turnuvaTablosu">
-          <thead>
-            <tr>
-              <th>Turnuva</th>
-              <th>Ev Sahibi</th>
-              <th>Tarih</th>
-              <th>Takım Sayısı</th>
-              <th>Maç Sayısı</th>
-              <th>Şampiyon</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr data-grup="dunya">
-              <td>FIFA Dünya Kupası 2022</td>
-              <td>Katar</td>
-              <td>20 Kasım - 18 Aralık 2022</td>
-              <td>32</td>
-              <td>64</td>
-              <td>Arjantin</td>
-            </tr>
-            <tr data-grup="dunya">
-              <td>FIFA Dünya Kupası 2018</td>
-              <td>Rusya</td>
-              <td>14 Haziran - 15 Temmuz 2018</td>
-              <td>32</td>
-              <td>64</td>
-              <td>Fransa</td>
-            </tr>
-            <tr data-grup="euro">
-              <td>UEFA EURO 2024</td>
-              <td>Almanya</td>
-              <td>14 Haziran - 14 Temmuz 2024</td>
-              <td>24</td>
-              <td>51</td>
-              <td>İspanya</td>
-            </tr>
-            <tr data-grup="euro">
-              <td>UEFA EURO 2020</td>
-              <td>Avrupa'nın farklı şehirleri</td>
-              <td>11 Haziran - 11 Temmuz 2021</td>
-              <td>24</td>
-              <td>51</td>
-              <td>İtalya</td>
-            </tr>
-            <tr data-grup="copa">
-              <td>CONMEBOL Copa América 2024</td>
-              <td>ABD</td>
-              <td>20 Haziran - 14 Temmuz 2024</td>
-              <td>16</td>
-              <td>32</td>
-              <td>Arjantin</td>
-            </tr>
-            <tr data-grup="copa">
-              <td>CONMEBOL Copa América 2021</td>
-              <td>Brezilya</td>
-              <td>13 Haziran - 10 Temmuz 2021</td>
-              <td>10</td>
-              <td>28</td>
-              <td>Arjantin</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- İletişim -->
-    <section class="bolum" id="iletisim">
-      <h2>Geliştirici Bilgileri ve İletişim</h2>
-      <div class="iki-sutun">
-        <div class="kutu">
-          <h3>Tarkan Çay</h3>
-          <p><strong>Kurum:</strong> Bilecik Şeyh Edebali Üniversitesi</p>
-          <p><strong>Bölüm:</strong> Bilgisayar Mühendisliği</p>
-          <p><strong>Odak Alanı:</strong> Veri Bilimi, Makine Öğrenmesi, Yazılım Mimarisi</p>
-          <p><strong>GitHub:</strong> <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">github.com/Tarkancy/Futbol_Veri_Analizi</a></p>
-          <p><strong>Proje Raporu:</strong> <a href="rapor.pdf" target="_blank" rel="noopener">Futbol_Veri_Analitigi_Proje_Raporu.pdf</a></p>
-        </div>
-
-        <form class="kutu" id="iletisimFormu" onsubmit="return formuKontrolEt(event)" novalidate>
-          <div class="form-alani">
-            <label for="adSoyad">Ad Soyad:</label>
-            <input type="text" id="adSoyad" name="adSoyad" placeholder="Adınız ve soyadınız">
-          </div>
-          <div class="form-alani">
-            <label for="eposta">E-posta Adresi:</label>
-            <input type="email" id="eposta" name="eposta" placeholder="ornek@eposta.com">
-          </div>
-          <div class="form-alani">
-            <label for="konu">Konu:</label>
-            <select id="konu" name="konu">
-              <option value="">Seçiniz</option>
-              <option value="xg">xG Modeli Hakkında</option>
-              <option value="scouting">Oyuncu Analizi ve Scouting</option>
-              <option value="diger">Diğer</option>
-            </select>
-          </div>
-          <div class="form-alani">
-            <label for="mesaj">Mesajınız:</label>
-            <textarea id="mesaj" name="mesaj" rows="4" placeholder="Görüş veya sorunuzu yazınız..."></textarea>
-          </div>
-          <button type="submit" class="dugme">Gönder</button>
-          <div id="formSonuc" class="form-bilgi"></div>
-        </form>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Alt Bilgi -->
   <footer class="alt-bilgi">
     <div class="kapsayici">
-      <p>FC StreamAnalytics Pro — <span id="yil">2026</span> Tarkan Çay</p>
-      <p>Bilecik Şeyh Edebali Üniversitesi, Bilgisayar Mühendisliği | <a href="#ust">Başa Dön</a></p>
+      <p>© <span id="yil">2026</span> Tarkan Çay. Maç verileri: StatsBomb.</p>
+      <p><a href="#teknik">Teknik ayrıntılar</a> · <a href="#ust">Başa dön</a></p>
     </div>
   </footer>
 
