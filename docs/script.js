@@ -108,11 +108,11 @@ function sutHaritasiniCiz() {
 
 // 3. Tıklanabilir saha. Kale yukarıda: ekranda yatay eksen Y, dikey eksen 120 - X.
 const BANTLAR = [
-  { ust: 0.05, renk: [11, 26, 42] },
-  { ust: 0.10, renk: [18, 48, 86] },
-  { ust: 0.20, renk: [28, 78, 142] },
-  { ust: 0.40, renk: [37, 110, 205] },
-  { ust: 1.01, renk: [96, 165, 250] }
+  { ust: 0.05, renk: [232, 222, 200] },
+  { ust: 0.10, renk: [219, 193, 157] },
+  { ust: 0.20, renk: [194, 151, 107] },
+  { ust: 0.40, renk: [156, 104, 60] },
+  { ust: 1.01, renk: [110, 66, 35] }
 ];
 
 function xgAlaniniBoya() {
@@ -125,7 +125,7 @@ function xgAlaniniBoya() {
     const x = 120 - ((satir + 0.5) / tuval.height * 63 - 3);
     for (let sutun = 0; sutun < tuval.width; sutun++) {
       const y = (sutun + 0.5) / tuval.width * 80;
-      let renk = [7, 13, 24];
+      let renk = [245, 239, 230];
       if (x < 120) {
         const xg = xgHesapla(x, y).xg;
         renk = BANTLAR.find(function (b) { return xg < b.ust; }).renk;
