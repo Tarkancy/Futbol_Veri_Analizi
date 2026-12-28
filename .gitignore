@@ -29,3 +29,6 @@ dist/
 # Geçici dosyalar
 *.log
 *.tmp
+
+# İndirilen ham veri
+.onbellek/
