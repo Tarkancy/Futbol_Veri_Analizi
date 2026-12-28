@@ -166,7 +166,7 @@ main > :last-child:not(.koyu) { padding-bottom: 96px; }
 .ozellik strong { color: var(--lacivert); }
 .cerceve { display: block; margin: 0; background: var(--lacivert-koyu); border-radius: 8px; overflow: hidden; }
 .cerceve img { width: 100%; }
-.sabit img { aspect-ratio: 1.6; object-fit: contain; }
+.sabit img { aspect-ratio: 1610 / 1300; object-fit: contain; }
 .sekmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .sekmeler button { min-height: 44px; padding: 0 16px; background: var(--krem-acik); color: var(--lacivert); border: 1px solid var(--cizgi-acik); border-radius: 8px; font-size: 17px; }
 .sekmeler button:hover { border-color: var(--kahve); }
@@ -533,7 +533,7 @@ a, button, .dugme, input, select, textarea { transition: color 160ms var(--egri)
 .vitrin-metin p { margin: 16px 0; }
 .vitrin-metin a { color: var(--krem); text-decoration-color: var(--kahve-acik); }
 .pencere { position: relative; margin-bottom: -96px; background: var(--lacivert-koyu); border: 1px solid var(--cizgi-koyu); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgb(15 26 54 / 0.16); }
-.pencere img { width: 100%; aspect-ratio: 1.6; object-fit: contain; }
+.pencere img { width: 100%; aspect-ratio: 1610 / 1300; object-fit: contain; }
 .vitrin + .bolum { padding-top: 192px; }
 
 /* Siz de deneyin: bir büyük, iki küçük */
@@ -581,7 +581,8 @@ a, button, .dugme, input, select, textarea { transition: color 160ms var(--egri)
 }
 .dokunus text { paint-order: stroke; stroke: var(--lacivert); stroke-width: 0.8px; }
 .acilis-metin p { max-width: 23em; }
-.pencere, .cerceve { background: #111a2b; }
+.pencere, .cerceve { background: #fbf8f3; }
+.cerceve { border: 1px solid var(--cizgi-acik); }
 @media (max-width: 760px) {
   .sahne { width: 120%; margin: 0 0 0 -16%; }
   .dokunus .messi { transform: translateY(5.6px); }
@@ -592,3 +593,24 @@ a, button, .dugme, input, select, textarea { transition: color 160ms var(--egri)
 .yol li::before { top: 58px; } .yol li:not(:last-child)::after { top: 82px; bottom: -50px; }
 @media (max-width: 760px) { .yol li::before { top: 46px; } .yol li:not(:last-child)::after { top: 62px; bottom: -42px; } }
 @media (max-width: 760px) { .bolum-sec { gap: 0 14px; } .bolum-sec button { font-size: 16px; } .sahne { margin-top: 20px; } }
+
+.kosul { margin-top: 24px; }
+.kosul fieldset { margin: 0 0 12px; padding: 0; border: 0; }
+.kosul legend { margin-bottom: 8px; padding: 0; font-weight: 600; font-size: 17px; color: var(--lacivert); }
+.kosul-say { display: flex; border: 1px solid var(--kahve); border-radius: 8px; overflow: hidden; }
+.kosul-say label { position: relative; flex: 1; cursor: pointer; }
+.kosul-say label + label { border-left: 1px solid var(--cizgi-acik); }
+.kosul-say input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.kosul-say span { display: flex; align-items: center; justify-content: center; min-height: 44px; }
+.kosul-say input:checked + span { background: var(--lacivert); color: var(--krem); }
+.kosul-say input:focus-visible + span { outline: 2px solid var(--kahve); outline-offset: -4px; }
+.kosul-kutu { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.kosul-kutu input { width: 20px; height: 20px; margin: 0; accent-color: var(--lacivert); }
+.sinav { max-width: 760px; margin: 24px 0 16px; }
+.sinav div { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--cizgi-acik); }
+.sinav dd { display: flex; align-items: center; gap: 12px; margin: 0; font-variant-numeric: lining-nums tabular-nums; }
+.sinav i { height: 12px; background: var(--bej-koyu); border-radius: 0 4px 4px 0; }
+.sinav .one { font-weight: 600; color: var(--lacivert); }
+.sinav .one i { background: var(--lacivert); }
+#sinav .not { max-width: 760px; }
+@media (max-width: 640px) { .sinav div { grid-template-columns: 1fr; gap: 4px; } }

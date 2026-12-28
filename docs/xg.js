@@ -5,16 +5,36 @@ function sayiYaz(sayi, basamak) {
 }
 
 // xG modeli
-// Katsayılar xg_model.pkl dosyasındaki lojistik regresyondan alınmıştır.
-// Model yeniden eğitilirse bu üç sayı da güncellenmelidir.
-const MODEL = { sabit: -2.1287372986778452, mesafe: -0.049009179588919365, aci: 0.023031591925719835 };
+// Katsayılar uygulamadaki modeller/xg_model.json dosyasından alınmıştır.
+// Model yeniden eğitilirse buradaki sayılar da güncellenmelidir.
+const MODEL = {
+  sabit: -5.971029660017533,
+  uzaklik: -0.1377888562638591,
+  logUzaklik: 1.9639555079196307,
+  aci: 0.04823518398937247,
+  kafa: -0.6500022150369835,
+  baski: -0.2931882381505416,
+  karsiKarsiya: 0.43050685197999033,
+  yoldakiSavunmaci: -0.3521754792396672,
+  yakinSavunmaci: -0.26906177768482603,
+  kaleciKaleye: 0.08039419235107997,
+  kaleciSuta: -0.02738724875563764,
+  kaleciYolda: -0.28329071407251577
+};
+
+const durum = { savunmaci: 1, kafa: 0, baski: 0, karsiKarsiya: 0 };
 
 function xgHesapla(x, y) {
   const dx = 120 - x;
   const dy = Math.abs(40 - y);
   const mesafe = Math.sqrt(dx * dx + dy * dy);
   const aci = Math.atan2(8 * dx, dx * dx + dy * dy - 16) * 180 / Math.PI;
-  const z = MODEL.sabit + MODEL.mesafe * mesafe + MODEL.aci * aci;
+  // Kalecinin yeri sorulmaz: şut yolunda, kaleden en çok 3,2 birim önde kabul edilir
+  const kaleci = Math.min(3.2, mesafe / 2);
+  const z = MODEL.sabit + MODEL.uzaklik * mesafe + MODEL.logUzaklik * Math.log(mesafe + 1) + MODEL.aci * aci +
+    MODEL.kafa * durum.kafa + (MODEL.baski + MODEL.yakinSavunmaci) * durum.baski +
+    MODEL.karsiKarsiya * durum.karsiKarsiya + MODEL.yoldakiSavunmaci * durum.savunmaci +
+    MODEL.kaleciKaleye * kaleci + MODEL.kaleciSuta * (mesafe - kaleci) + MODEL.kaleciYolda;
   return { mesafe: mesafe, aci: aci, xg: 1 / (1 + Math.exp(-z)) };
 }
 
@@ -67,8 +87,8 @@ function sutuGoster(x, y) {
   document.getElementById('xgAci').textContent = sayiYaz(sonuc.aci, 1) + '°';
   const gol = Math.round(sonuc.xg * 100);
   document.getElementById('xgYorum').textContent = XG_EN
-    ? 'From here, the model expects about ' + gol + (gol === 1 ? ' goal' : ' goals') + ' from 100 shots.'
-    : 'Model, bu noktadan çekilen 100 şuttan yaklaşık ' + gol + ' gol bekliyor.';
+    ? 'Out of 100 shots like this, the model expects ' + (gol < 1 ? 'less than one goal.' : 'about ' + gol + (gol === 1 ? ' goal.' : ' goals.'))
+    : 'Model, böyle 100 şuttan ' + (gol < 1 ? 'birden az' : 'yaklaşık ' + gol) + ' gol bekliyor.';
 }
 
 function sahayaTikla(olay) {
@@ -96,6 +116,25 @@ xgSaha.addEventListener('pointermove', function (olay) {
 sutX.addEventListener('input', koordinatDegisti);
 sutY.addEventListener('input', koordinatDegisti);
 
+// Şutun koşulları: harita ve sonuç birlikte değişir
+function kosulDegisti(olay) {
+  const kutu = olay.target;
+  if (kutu.name === 'savunmaci') {
+    durum.savunmaci = Number(kutu.value);
+    // Yolda savunmacı varsa kaleciyle karşı karşıya değildir
+    if (durum.savunmaci > 0) document.getElementById('kosulKarsi').checked = false;
+  } else if (kutu.id === 'kosulKarsi' && kutu.checked) {
+    document.getElementById('sav0').checked = true;
+    durum.savunmaci = 0;
+  }
+  durum.kafa = Number(document.getElementById('kosulKafa').checked);
+  durum.baski = Number(document.getElementById('kosulBaski').checked);
+  durum.karsiKarsiya = Number(document.getElementById('kosulKarsi').checked);
+  xgAlaniniBoya();
+  koordinatDegisti();
+}
+document.getElementById('xgKosul').addEventListener('change', kosulDegisti);
+document.getElementById('xgKosul').reset();
 
 xgAlaniniBoya();
 sutuGoster(108, 40);

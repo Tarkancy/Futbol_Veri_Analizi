@@ -12,16 +12,16 @@
   <meta property="og:title" content="Nasıl çalışır? | FC StreamAnalytics Pro">
   <meta property="og:description" content="Bir maç kaydının ham veriden ekrandaki grafiğe uzanan yolu: veri, ölçütler, xG modeli ve kullanılan araçlar.">
   <meta property="og:url" content="https://ftblanaliz.com.tr/nasil-calisir.html">
-  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=7">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=8">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ftblanaliz.com.tr/nasil-calisir.html">
   <link rel="alternate" hreflang="tr" href="https://ftblanaliz.com.tr/nasil-calisir.html">
   <link rel="alternate" hreflang="en" href="https://ftblanaliz.com.tr/en/nasil-calisir.html">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=7">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
   <header class="ust-baslik">
@@ -50,26 +50,29 @@
 
     <ol class="kapsayici yol">
       <li>
-        <div><h2>Kayıt gelir</h2><p>StatsBomb’un açık verisinde golün tek satırlık bir kaydı vardır: kim, ne zaman, nereden, sonuç ne?</p></div>
+        <div><h2>Kayıt gelir</h2><p>StatsBomb’un açık verisinde golün tek satırlık bir kaydı vardır: kim, ne zaman, nereden, sonuç ne? Şut anında diğer oyuncuların nerede durduğu da bu kayıttadır.</p></div>
         <pre class="kod"><code>oyuncu   Lionel Messi
 dakika   108
 tür      Shot
 konum    [116.6, 43.0]
-sonuç    Goal</code></pre>
+sonuç    Goal
+vuruş    ilk dokunuş, vole</code></pre>
       </li>
       <li>
-        <div><h2>Konum ölçüye dönüşür</h2><p>Sahanın eni 80, boyu 120 birimdir. Konumdan kaleye uzaklık ve kaleyi gören açı hesaplanır. Paslar, presler ve bölgeler için de aynı koordinatlar kullanılır.</p></div>
+        <div><h2>Konum ölçüye dönüşür</h2><p>Sahanın eni 80, boyu 120 birimdir. Konumdan kaleye uzaklık ve kaleyi gören açı hesaplanır, şutun yolundaki oyuncular sayılır. Model bunlardan gol olasılığını çıkarır.</p></div>
         <pre class="kod"><code>uzaklık  4,5 birim
-açı      80,5°</code></pre>
+açı      80,5°
+yolda    1 savunmacı
+xG       0,58</code></pre>
       </li>
       <li>
-        <div><h2>Olaylar toplanır</h2><p>Tek tek kayıtlar oyuncu, takım ve maç düzeyinde birleştirilir. Radarlar, pas ağları, PPDA ve benzer oyuncu listesi bu toplamlardan çıkar.</p></div>
-        <pre class="kod"><code>oyuncu   gol, xA, kilit pas, pres …
+        <div><h2>Olaylar toplanır</h2><p>Tek tek kayıtlar oyuncu, takım ve maç düzeyinde birleştirilir. Radarlar, yüzdelikler, PPDA ve benzer oyuncu listesi bu toplamlardan çıkar.</p></div>
+        <pre class="kod"><code>oyuncu   gol, xG, xA, xT, pres …
 takım    şut, PPDA, top kazanma …
 maç      pas ağı, akış, diziliş …</code></pre>
       </li>
       <li>
-        <div><h2>Ekrana gelir</h2><p>Sonuçlar beş bölümde etkileşimli grafiklere dönüşür. Uygulama tarayıcıda ya da masaüstü penceresinde açılır.</p></div>
+        <div><h2>Ekrana gelir</h2><p>Sonuçlar altı bölümde etkileşimli grafiklere dönüşür. Uygulama tarayıcıda ya da masaüstü penceresinde açılır.</p></div>
         <p class="yol-bag"><a class="dugme" href="uygulama.html">Uygulamayı gezin</a></p>
       </li>
     </ol>
@@ -77,7 +80,7 @@ maç      pas ağı, akış, diziliş …</code></pre>
     <section class="kapsayici bolum" id="xg">
       <div class="bolum-bas">
         <h2>Modeli kendiniz deneyin</h2>
-        <p>Projedeki makine öğrenmesi modeli, bir şutun gol olma olasılığını (xG) tahmin eder. Sahada bir noktaya tıklayın.</p>
+        <p>Projedeki makine öğrenmesi modeli, bir şutun gol olma olasılığını (xG) tahmin eder. Sahada bir noktaya tıklayın, sonra şutun koşullarını değiştirin.</p>
       </div>
       <div class="xg-duzen">
         <div>
@@ -101,9 +104,27 @@ maç      pas ağı, akış, diziliş …</code></pre>
             <div class="form-alani"><label for="sutX">X (60-119,5)</label><input type="number" id="sutX" value="108" min="60" max="119.5" step="0.5"></div>
             <div class="form-alani"><label for="sutY">Y (0-80)</label><input type="number" id="sutY" value="40" min="0" max="80" step="0.5"></div>
           </div>
-          <p class="not">Model, 2022 Dünya Kupası maçlarındaki şutlarla eğitilmiş bir lojistik regresyondur. Yalnızca uzaklığa ve açıya bakar; kafa vuruşunu, penaltıyı ve savunmacıların yerini ayırt etmez.</p>
+          <form class="kosul" id="xgKosul">
+            <fieldset><legend>Şutun yolundaki savunmacı</legend><div class="kosul-say"><label><input type="radio" name="savunmaci" id="sav0" value="0"><span>0</span></label><label><input type="radio" name="savunmaci" id="sav1" value="1" checked><span>1</span></label><label><input type="radio" name="savunmaci" id="sav2" value="2"><span>2</span></label><label><input type="radio" name="savunmaci" id="sav3" value="3"><span>3</span></label><label><input type="radio" name="savunmaci" id="sav4" value="4"><span>4</span></label></div></fieldset>
+            <label class="kosul-kutu"><input type="checkbox" id="kosulKafa"><span>Kafa vuruşu</span></label>
+            <label class="kosul-kutu"><input type="checkbox" id="kosulBaski"><span>Baskı altında, rakip dibinde</span></label>
+            <label class="kosul-kutu"><input type="checkbox" id="kosulKarsi"><span>Kaleciyle karşı karşıya</span></label>
+          </form>
         </div>
       </div>
+    </section>
+
+    <section class="kapsayici bolum" id="sinav">
+      <div class="bolum-bas">
+        <h2>Model ne kadar tutuyor?</h2>
+        <p>Model, beş turnuvadaki 6.347 penaltı dışı şut ve 570 golle eğitilmiş bir lojistik regresyondur. Sınavda her turnuva, diğer dördüyle eğitilen bir modelle tahmin edildi.</p>
+      </div>
+      <dl class="sinav">
+        <div><dt>Yalnız uzaklık ve açı</dt><dd><i style="width:46%"></i>0,731</dd></div>
+        <div class="one"><dt>Projedeki model</dt><dd><i style="width:57%"></i>0,783</dd></div>
+        <div><dt>StatsBomb’un modeli</dt><dd><i style="width:60%"></i>0,798</dd></div>
+      </dl>
+      <p class="not">Ölçü AUC: rastgele seçilen bir gole, gol olmayan bir şuttan daha yüksek olasılık verme oranı. Çubuklar 0,5’ten (yazı tura) 1’e (kusursuz) uzanır. Sahadaki deneme kalecinin tipik bir yerde durduğunu varsayar. Uygulama ise kalecinin gerçek yerine, kontratağa ve vuruşun türüne de bakar. Penaltılara sabit 0,69 verilir.</p>
     </section>
 
     <section class="kapsayici bolum" id="turnuvalar">
@@ -125,9 +146,10 @@ maç      pas ağı, akış, diziliş …</code></pre>
       <table class="tablo">
         <thead><tr><th scope="col">Katman</th><th scope="col">Dosyalar</th><th scope="col">Araçlar</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Veri</th><td data-baslik="Dosyalar"><span><code>data_loader.py</code>, <code>feature_engineering.py</code></span></td><td data-baslik="Araçlar"><span>statsbombpy, Pandas, NumPy</span></td></tr>
-          <tr><th scope="row">Model</th><td data-baslik="Dosyalar"><span><code>train_xg_model.py</code>, <code>xg_model.pkl</code></span></td><td data-baslik="Araçlar"><span>Scikit-learn, Joblib</span></td></tr>
-          <tr><th scope="row">Arayüz</th><td data-baslik="Dosyalar"><span><code>app.py</code></span></td><td data-baslik="Araçlar"><span>Streamlit, Plotly</span></td></tr>
+          <tr><th scope="row">Veri</th><td data-baslik="Dosyalar"><span><code>data_loader.py</code>, <code>feature_engineering.py</code>, <code>veri_hazirla.py</code></span></td><td data-baslik="Araçlar"><span>statsbombpy, Pandas, NumPy</span></td></tr>
+          <tr><th scope="row">Model</th><td data-baslik="Dosyalar"><span><code>train_xg_model.py</code>, <code>futbol/xg.py</code>, <code>futbol/xt.py</code></span></td><td data-baslik="Araçlar"><span>Scikit-learn</span></td></tr>
+          <tr><th scope="row">Arayüz</th><td data-baslik="Dosyalar"><span><code>app.py</code>, <code>sayfalar/</code>, <code>futbol/grafik.py</code></span></td><td data-baslik="Araçlar"><span>Streamlit, Plotly</span></td></tr>
+          <tr><th scope="row">PDF rapor</th><td data-baslik="Dosyalar"><span><code>futbol/rapor.py</code></span></td><td data-baslik="Araçlar"><span>Matplotlib</span></td></tr>
           <tr><th scope="row">Masaüstü</th><td data-baslik="Dosyalar"><span><code>desktop_app.py</code>, <code>Baslat.bat</code></span></td><td data-baslik="Araçlar"><span>PyWebView</span></td></tr>
         </tbody>
       </table>
@@ -142,7 +164,7 @@ maç      pas ağı, akış, diziliş …</code></pre>
     </div>
   </footer>
 
-  <script src="site.js?v=7"></script>
-  <script src="xg.js?v=7"></script>
+  <script src="site.js?v=8"></script>
+  <script src="xg.js?v=8"></script>
 </body>
 </html>

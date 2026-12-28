@@ -1,9 +1,12 @@
 // Oyuncu karşılaştırma. Veri: oyuncular-2022.json
-// [ad, takım, mevki, dakika, gol, penaltı golü, asist, [90 dk değerleri], [yüzdelik sıralar]]
+// [ad, takım, mevki, dakika, gol, penaltı golü, asist, [90 dk değerleri], [mevki içindeki yüzdelikler], puan]
 const KARS_EN = document.documentElement.lang === 'en';
 const OLCUT = KARS_EN
-  ? ['xG', 'Shots', 'Key passes', 'Progressive passes', 'Dribbles', 'Pressures', 'Ball wins']
-  : ['xG', 'Şut', 'Kilit pas', 'İlerletici pas', 'Çalım', 'Pres', 'Top kazanma'];
+  ? ['Non-penalty xG', 'Shots', 'xA', 'Key passes', 'xT', 'Progressive passes', 'Dribbles', 'Pressures', 'Ball wins']
+  : ['Penaltısız xG', 'Şut', 'xA', 'Kilit pas', 'xT', 'İlerletici pas', 'Çalım', 'Pres', 'Top kazanma'];
+const MEVKI = KARS_EN
+  ? { CB: 'Centre-back', FB: 'Full-back', MID: 'Midfield', WG: 'Winger / no. 10', ST: 'Striker' }
+  : { CB: 'Stoper', FB: 'Bek', MID: 'Orta saha', WG: 'Kanat / 10 numara', ST: 'Santrafor' };
 const HAZIR = [['Lionel Messi', 'Kylian Mbappé'], ['Enzo Fernández', 'Aurélien Tchouaméni'], ['Achraf Hakimi', 'Theo Hernández'], ['Olivier Giroud', 'Julián Álvarez']];
 const NS = 'http://www.w3.org/2000/svg';
 const radar = document.getElementById('radar');
@@ -77,6 +80,8 @@ function karsilastir() {
   document.getElementById('baslikB').textContent = b[0];
   const govde = document.getElementById('karsGovde');
   govde.replaceChildren(
+    satir(KARS_EN ? 'Position' : 'Mevki', MEVKI[a[2]], MEVKI[b[2]]),
+    satir(KARS_EN ? 'Rating' : 'Puan', sayi(a[9], 2), sayi(b[9], 2)),
     satir(KARS_EN ? 'Minutes' : 'Dakika', a[3], b[3]),
     satir(KARS_EN ? 'Goals' : 'Gol', golYaz(a), golYaz(b)),
     satir(KARS_EN ? 'Assists' : 'Asist', a[6], b[6])
