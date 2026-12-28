@@ -43,13 +43,15 @@ def match_moves(match_id):
     return df.loc[df['type'].isin(['Pass', 'Carry', 'Shot']), MOVE_COLUMNS]
 
 
-def match_tables(match_id):
+def match_tables(job):
+    match_id, tournament = job
     events = get_match_events(match_id)
-    df = prepare_match(events, display_names(get_lineups(match_id)))
+    df = prepare_match(events, display_names(get_lineups(match_id)), tournament)
     shootout = df[(df['period'] == 5) & (df['type'] == 'Shot') & (df['outcome'] == 'Goal')]
     shots = in_play(df)
     shots = shots[shots['type'] == 'Shot'][
-        ['player_id', 'player', 'team', 'minute', 'x', 'y', 'outcome', 'subtype', 'body_part', 'xg']]
+        ['id', 'player_id', 'player', 'team', 'period', 'minute', 'x', 'y', 'outcome', 'subtype', 'body_part', 'xg',
+         'goal_y', 'goal_z', 'psxg', 'keeper_id']]
     tables = player_match_table(events, df), team_match_table(df), shots
     for table in tables:
         table.insert(0, 'match_id', match_id)
@@ -69,7 +71,7 @@ def main():
     print('xT ızgarası: en yüksek değer', grid.max().round(3))
 
     with ProcessPoolExecutor() as pool:
-        results = list(pool.map(match_tables, ids, chunksize=8))
+        results = list(pool.map(match_tables, matches[['match_id', 'turnuva']].itertuples(index=False, name=None), chunksize=8))
     players, teams, shots = (pd.concat([r[i] for r in results], ignore_index=True) for i in range(3))
     matches['ev_penalti'] = [r[3].get(t, 0) for r, t in zip(results, matches['ev'])]
     matches['deplasman_penalti'] = [r[3].get(t, 0) for r, t in zip(results, matches['deplasman'])]

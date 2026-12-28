@@ -3,8 +3,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from feature_engineering import clock, in_play, match_rating, ppda, shot_geometry
-from futbol import tablolar, xg, xt
+from feature_engineering import (
+    attack_before, clock, goal_mouth, in_play, match_rating, ppda, shot_geometry, stable_spells)
+from futbol import izleme, tablolar, xg, xt
+from futbol.olasilik import goal_distribution, result_probabilities
 from futbol.turnuvalar import COMPETITIONS, FLAG_CODES, position_group
 
 
@@ -110,3 +112,66 @@ def test_rating_is_bounded():
     assert match_rating(row) == 6
     row['gol'] = 9
     assert match_rating(row) == 10
+
+
+def shots_frame(*rows):
+    return frame(xg=[r[0] for r in rows], possession=[r[1] for r in rows])
+
+
+def test_result_probabilities():
+    win, draw, loss = result_probabilities(shots_frame((.5, 1)), shots_frame((.5, 2)))
+    assert (win, draw, loss) == pytest.approx((.25, .5, .25))
+    # Aynı hücumdaki iki şut en fazla bir gol eder
+    assert goal_distribution(shots_frame((.5, 1), (.5, 1))) == pytest.approx([.25, .75])
+    assert result_probabilities(shots_frame(), shots_frame()) == pytest.approx((0, 1, 0))
+
+
+def test_expected_points_are_close_to_points_won():
+    teams = tablolar.read('takim_mac')
+    assert teams['beklenen_puan'].sum() == pytest.approx(teams['alinan_puan'].sum(), rel=.05)
+    pair = teams.groupby('match_id')
+    assert (pair['kazanma'].sum() + pair['beraberlik'].first()).to_numpy() == pytest.approx(1, abs=1e-3)
+
+
+def test_saved_shot_is_extended_to_goal_line():
+    one = lambda v: pd.Series([float(v)])
+    y, z = goal_mouth(one(100), one(40), one(110), one(41), one(1))
+    assert (y[0], z[0]) == (42, 1)
+    y, _ = goal_mouth(one(100), one(40), one(110), one(41), one(1), at_goal_line=True)
+    assert y[0] == 41
+
+
+def test_post_shot_xg():
+    corner, center = xg.predict_post_shot([.2, .2], [36.3, 40], [.3, .3], np.array([False, False]))
+    assert corner > center
+    # Turnuva düzeltmesi: toplam PSxG, kaleciyi geçen gol sayısına eşit
+    shots = tablolar.read('sutlar')
+    shots = shots[shots['subtype'] != 'Penalty']
+    totals = shots.assign(gol=shots['outcome'] == 'Goal').groupby('turnuva')[['psxg', 'gol']].sum()
+    assert totals['psxg'].to_numpy(float) == pytest.approx(totals['gol'].to_numpy(float), abs=.1)
+    models = xg.load_model()['post_shot']['evaluation']['modeller']
+    assert models['xG ve kaledeki yer']['log_loss'] < models['Yalnız xG']['log_loss']
+
+
+def test_keepers_are_rated_on_the_same_scale():
+    rows = tablolar.read('oyuncu_mac').query('dakika > 60')
+    keeper = rows['mevki_grubu'] == 'GK'
+    assert rows.loc[keeper, 'puan'].mean() == pytest.approx(rows.loc[~keeper, 'puan'].mean(), abs=.15)
+
+
+def test_stable_spells():
+    events = frame(type=['Substitution', 'Substitution', 'Foul Committed'], card=[None, None, 'Red Card'], time=[20., 20., 70.])
+    assert stable_spells(events, 95.) == [(0, 20), (20, 70), (70, 95)]
+
+
+def test_attack_before_keeps_only_same_possession():
+    df = frame(id=list('abcde'), index=range(5), possession=[1, 2, 2, 2, 2], period=[1] * 5,
+               team=['A', 'A', 'A', 'B', 'A'], type=['Pass', 'Pass', 'Pass', 'Pass', 'Shot'],
+               outcome=[None, None, 'Incomplete', None, 'Goal'], length_moved=[10] * 5)
+    assert attack_before(df, 'e')['id'].tolist() == ['b']
+
+
+def test_watch_list_survives_restart():
+    izleme.save('dk2022', {np.int64(5503): 'sol ayak'})
+    izleme.save('euro2024', {1: ''})
+    assert izleme.load() == {'dk2022': {5503: 'sol ayak'}, 'euro2024': {1: ''}}

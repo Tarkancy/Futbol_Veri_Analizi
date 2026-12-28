@@ -2,31 +2,35 @@
 
 COMPETITIONS = {
     'dk2022': {
-        'ad': 'Dünya Kupası 2022', 'comp_id': 43, 'season_id': 106,
+        'ad': 'Dünya Kupası 2022', 'kisa': 'DK 2022', 'comp_id': 43, 'season_id': 106,
         'yer': 'Katar', 'tarih': '20 Kasım – 18 Aralık 2022',
         'ozet': 'Arjantin finalde Fransa’yı penaltılarla geçti.',
     },
     'dk2018': {
-        'ad': 'Dünya Kupası 2018', 'comp_id': 43, 'season_id': 3,
+        'ad': 'Dünya Kupası 2018', 'kisa': 'DK 2018', 'comp_id': 43, 'season_id': 3,
         'yer': 'Rusya', 'tarih': '14 Haziran – 15 Temmuz 2018',
         'ozet': 'Fransa finalde Hırvatistan’ı 4-2 yendi.',
+        # Bu turnuvada kurtarılan şutların bitiş yeri zaten kale düzlemine göre yazılmış
+        'bitis_kale_cizgisinde': True,
     },
     'euro2024': {
-        'ad': 'EURO 2024', 'comp_id': 55, 'season_id': 282,
+        'ad': 'EURO 2024', 'kisa': 'EURO 2024', 'comp_id': 55, 'season_id': 282,
         'yer': 'Almanya', 'tarih': '14 Haziran – 14 Temmuz 2024',
         'ozet': 'İspanya finalde İngiltere’yi 2-1 yendi.',
     },
     'euro2020': {
-        'ad': 'EURO 2020', 'comp_id': 55, 'season_id': 43,
+        'ad': 'EURO 2020', 'kisa': 'EURO 2020', 'comp_id': 55, 'season_id': 43,
         'yer': '11 Avrupa şehri', 'tarih': '11 Haziran – 11 Temmuz 2021',
         'ozet': 'İtalya finalde İngiltere’yi penaltılarla geçti.',
     },
     'copa2024': {
-        'ad': 'Copa América 2024', 'comp_id': 223, 'season_id': 282,
+        'ad': 'Copa América 2024', 'kisa': 'Copa 2024', 'comp_id': 223, 'season_id': 282,
         'yer': 'ABD', 'tarih': '20 Haziran – 14 Temmuz 2024',
         'ozet': 'Arjantin finalde Kolombiya’yı 1-0 yendi.',
     },
 }
+
+CHRONOLOGICAL = ['dk2018', 'euro2020', 'dk2022', 'euro2024', 'copa2024']
 
 # StatsBomb adı: (Türkçe ad, flagcdn kodu)
 TEAMS = {

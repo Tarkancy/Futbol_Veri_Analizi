@@ -44,7 +44,7 @@ def player_report(info, tournament, position, profile, history, shots, similar):
         fig.text(.07 + i * .148, .847, name, fontsize=8.5, color=MUTED)
         fig.text(.07 + i * .148, .823, value, fontsize=14, color=INK)
 
-    ax = fig.add_axes([.29, .5, .56, .27])
+    ax = fig.add_axes([.29, .5, .53, .27])
     _clean(ax)
     y = np.arange(len(profile))
     ax.barh(y, 100, height=.36, color=TRACK)

@@ -7,6 +7,7 @@ import streamlit as st
 
 from data_loader import get_lineups, get_match_events
 from feature_engineering import clock, display_names, per_90, player_match_table, prepare_match, team_match_table
+from futbol.turnuvalar import CHRONOLOGICAL
 
 DATA_DIR = Path(__file__).resolve().parent.parent / 'veri'
 
@@ -15,6 +16,7 @@ MIN_MINUTES = 180  # sıralama, yüzdelik ve benzerlik için en az süre (iki ma
 # Sütun: (etiket, ondalık basamak)
 METRICS = {
     'gol': ('Gol', 2), 'xg': ('xG', 2), 'penaltisiz_xg': ('Penaltısız xG', 2),
+    'psxg': ('Şut sonrası xG', 2),
     'sut': ('Şut', 1), 'isabetli_sut': ('İsabetli şut', 1),
     'asist': ('Asist', 2), 'xa': ('Beklenen asist (xA)', 2), 'kilit_pas': ('Kilit pas', 1),
     'xt': ('Beklenen tehdit (xT)', 2),
@@ -79,6 +81,11 @@ def player_matches(tournament):
 
 def shots(tournament):
     table = read('sutlar')
+    return table[table['turnuva'] == tournament]
+
+
+def team_matches(tournament):
+    table = read('takim_mac')
     return table[table['turnuva'] == tournament]
 
 
@@ -163,8 +170,7 @@ def similar_players(per90, player_id, min_minutes=MIN_MINUTES):
 @st.cache_data
 def teams(tournament):
     """Takımların maç başına ortalamaları."""
-    table = read('takim_mac')
-    table = table[table['turnuva'] == tournament]
+    table = team_matches(tournament)
     numeric = table.select_dtypes('number').columns.drop('match_id')
     total = table.groupby('takim')[numeric].sum()
     result = table.groupby('takim')[numeric].mean()
@@ -175,13 +181,41 @@ def teams(tournament):
     return result
 
 
+@st.cache_data
+def tournament_averages():
+    """Her turnuvada bir takımın maç başına ortalaması; oranlar toplamlardan hesaplanır."""
+    table = read('takim_mac')
+    groups = table.groupby('turnuva')
+    result = groups[table.select_dtypes('number').columns.drop('match_id').tolist()].mean()
+    result['ppda'] = result['ppda_pas'] / result['ppda_hareket']
+    result['pas_yuzdesi'] = 100 * result['basarili_pas'] / result['pas']
+    result['sut_kalitesi'] = result['xg'] / result['sut']
+    return result
+
+
+@st.cache_data
+def careers():
+    """En az iki turnuvada yeterince oynayanların turnuva satırları, tarih sırasıyla."""
+    rows = pd.concat([players_per_90(key).assign(turnuva=key) for key in CHRONOLOGICAL])
+    rows = rows[rows['dakika'] >= MIN_MINUTES]
+    return rows[rows.groupby(level=0)['turnuva'].transform('size') > 1]
+
+
+@st.cache_data
+def group_stage_points(tournament):
+    """Grup aşamasında alınan puan ve şutların xG'sine göre beklenen puan."""
+    group = matches(tournament).query("asama == 'Grup aşaması'")['match_id']
+    table = team_matches(tournament)
+    return table[table['match_id'].isin(group)].groupby('takim')[['alinan_puan', 'beklenen_puan']].sum()
+
+
 @st.cache_data(show_spinner='Maç yükleniyor', max_entries=12)
-def match(match_id):
+def match(match_id, tournament):
     """Tek maçın olayları, oyuncu ve takım tabloları, ham şutları ve ilk on birleri."""
     events = get_match_events(match_id)
     lineups = get_lineups(match_id)
     names = display_names(lineups)
-    df = prepare_match(events, names)
+    df = prepare_match(events, names, tournament)
     df['time'] = clock(df)
     numbers = {p['player_id']: p['jersey_number'] for t in lineups for p in t['lineup']}
     starters = [

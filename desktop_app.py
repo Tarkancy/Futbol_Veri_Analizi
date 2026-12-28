@@ -6,10 +6,9 @@ import sys
 import time
 import urllib.request
 
-import webview
-
 BASE_PATH = os.path.dirname(os.path.abspath(__file__))
 STARTUP_SECONDS = 60
+SERVER_FLAG = '--sunucu'
 
 
 def free_port():
@@ -22,9 +21,11 @@ def start_streamlit(port):
     options = {}
     if os.name == 'nt':
         options['creationflags'] = subprocess.CREATE_NO_WINDOW
+    # .exe içinde "python -m streamlit" yoktur; program kendini sunucu olarak yeniden başlatır
+    command = [sys.executable, SERVER_FLAG] if getattr(sys, 'frozen', False) else [sys.executable, '-m', 'streamlit']
     # Tema .streamlit/config.toml içinde; Streamlit onu çalışma klasöründe arar
     return subprocess.Popen(
-        [sys.executable, '-m', 'streamlit', 'run', 'app.py', '--server.headless=true',
+        [*command, 'run', 'app.py', '--server.headless=true', '--global.developmentMode=false',
          f'--server.port={port}', '--server.address=127.0.0.1'],
         cwd=BASE_PATH, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **options)
 
@@ -42,7 +43,19 @@ def wait_until_ready(process, port):
     return False
 
 
+def run_server():
+    """Paketlenmiş programın sunucu kopyası."""
+    # Penceresiz .exe'de bu akışlar yoktur, Streamlit ise onlara yazar
+    sys.stdout = sys.stdout or open(os.devnull, 'w', encoding='utf-8')
+    sys.stderr = sys.stderr or open(os.devnull, 'w', encoding='utf-8')
+    from streamlit.web import cli
+    sys.argv = ['streamlit', *sys.argv[2:]]
+    cli.main()
+
+
 def main():
+    import webview
+
     port = free_port()
     process = start_streamlit(port)
     try:
@@ -56,4 +69,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if SERVER_FLAG in sys.argv[1:2]:
+        run_server()
+    else:
+        main()

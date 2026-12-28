@@ -30,6 +30,16 @@ STYLE = '''
 .karsi .iki { grid-column: 1 / -1; display: flex; gap: 2px; height: 6px; }
 .karsi .iki i { background: #2F5597; border-radius: 3px 0 0 3px; }
 .karsi .iki i + i { background: #B5622A; border-radius: 0 3px 3px 0; }
+.karsi .iyi { font-weight: 700; }
+.iz { height: 4px; border-radius: 2px; background: #EBE2D3; margin: 4px 0 26px; }
+[class*="st-key-oyuncu_listesi"] button { min-height: 0; padding: 0; }
+[class*="st-key-oyuncu_listesi"] p { font-size: .9375rem; }
+.iz i { display: block; height: 4px; border-radius: 2px; background: #2F5597; }
+.sonuc { margin: 8px 0 16px; font-variant-numeric: tabular-nums; }
+.sonuc .cubuk { display: flex; gap: 2px; height: 10px; }
+.sonuc .cubuk i:first-child { background: #2F5597; border-radius: 4px 0 0 4px; }
+.sonuc .cubuk i { background: #B9AE9C; } .sonuc .cubuk i:last-child { background: #B5622A; border-radius: 0 4px 4px 0; }
+.sonuc .yazi { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
 .akis { display: grid; grid-template-columns: 1fr 3.5rem 1fr; gap: 8px 12px; align-items: baseline; }
 .akis .ev { text-align: right; } .akis .dk { text-align: center; color: #6B6152; font-variant-numeric: tabular-nums; }
 .akis .gol { font-weight: 600; } .akis small { color: #6B6152; }
@@ -69,6 +79,14 @@ def flag(team):
     return f'<img src="{url}" alt="">' if url else ''
 
 
+def result_bar(home, away, win, draw, loss):
+    """İki takımın kazanma ve beraberlik olasılığı."""
+    part = lambda p: f'%{number(100 * p)}'
+    html(f'<div class="sonuc"><div class="yazi"><span>{escape(home)} {part(win)}</span><span>Beraberlik {part(draw)}</span>'
+         f'<span>{escape(away)} {part(loss)}</span></div><div class="cubuk">'
+         + ''.join(f'<i style="width:{100 * p:.1f}%"></i>' for p in (win, draw, loss)) + '</div></div>')
+
+
 def ranked_list(rows, top=None):
     """[(ad, takım, değer, gösterilen metin)] listesini ince çubuklarla yazar."""
     top = top or max((r[2] for r in rows), default=0) or 1
@@ -80,10 +98,14 @@ def ranked_list(rows, top=None):
     html(f'<div class="liste">{items}</div>')
 
 
-def versus(title, home, away, digits=0, suffix=''):
-    """İki takımın aynı sayısını karşılıklı gösterir."""
+def versus(title, home, away, digits=0, lower_is_better=False):
+    """İki takımın aynı sayısını karşılıklı gösterir.
+
+    Az olanın iyi olduğu ölçülerde çubuk ters çevrilir (uzun çubuk hep iyi taraf) ve iyi değer kalın yazılır.
+    """
     total = home + away
-    share = 100 * home / total if total else 50
-    html(f'<div class="karsi"><b>{number(home, digits)}{suffix}</b><span>{escape(title)}</span>'
-         f'<b>{number(away, digits)}{suffix}</b>'
+    share = 100 * (away if lower_is_better else home) / total if total else 50
+    mark = lambda better: ' class="iyi"' if lower_is_better and better else ''
+    html(f'<div class="karsi"><b{mark(home < away)}>{number(home, digits)}</b><span>{escape(title)}</span>'
+         f'<b{mark(away < home)}>{number(away, digits)}</b>'
          f'<div class="iki"><i style="width:{share:.1f}%"></i><i style="width:{100 - share:.1f}%"></i></div></div>')

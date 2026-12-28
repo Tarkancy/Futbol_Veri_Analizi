@@ -127,8 +127,58 @@ def shot_moment(shot, players):
                 text=[p['ad'] for p in part], hovertemplate='%{text}<extra></extra>'))
     fig.add_trace(go.Scatter(
         x=[shot['x']], y=[shot['y']], mode='markers+text', name='Şutu atan', text=[shot['player']],
-        textposition='bottom center', marker=dict(size=18, color='#162447', line=dict(color=SURFACE, width=2)),
+        textposition='bottom left' if shot['x'] > 108 else 'bottom center', marker=dict(size=18, color='#162447', line=dict(color=SURFACE, width=2)),
         hovertemplate='%{text}<extra></extra>'))
+    return fig
+
+
+def goal_mouth(shots, color=BLUE):
+    """Kaleyi bulan şutların kalede gittiği yer, şutu atanın gözünden. Büyüklük PSxG."""
+    fig = base(250, margin=dict(l=0, r=0, t=32, b=0))
+    post = dict(color=INK, width=4)
+    fig.update_layout(shapes=[
+        dict(type='line', x0=33, x1=47, y0=0, y1=0, line=dict(color=PITCH_LINE, width=1.5)),
+        dict(type='path', path='M 36,0 L 36,2.67 L 44,2.67 L 44,0', line=post, layer='below')])
+    for goal, name in ((False, 'Kurtarış'), (True, 'Gol')):
+        part = shots[(shots['outcome'] == 'Goal') == goal]
+        if part.empty:
+            continue
+        fig.add_trace(go.Scatter(
+            x=part['goal_y'], y=part['goal_z'], mode='markers', name=name, cliponaxis=False,
+            marker=dict(size=9 + 16 * part['psxg'], color=color if goal else 'rgba(255,255,255,.55)',
+                        line=dict(color=SURFACE if goal else color, width=1.5), opacity=1),
+            text=[f"<b>{r.player}</b>, {minute_label(r)}<br>xG {number(r.xg, 2)}, şut sonrası {number(r.psxg, 2)}"
+                  for r in part.itertuples()],
+            hovertemplate='%{text}<extra></extra>'))
+    fig.update_xaxes(range=[34.5, 45.5], visible=False, constrain='domain')
+    fig.update_yaxes(range=[-.25, 3.1], visible=False, scaleanchor='x', constrain='domain')
+    return fig
+
+
+def attack(moves, shot, color=BLUE):
+    """Gole giden hücum: pas düz, top sürme noktalı çizgi; numaralar hareket sırası."""
+    fig = pitch(500)
+    for kind, name, dash in (('Pass', 'Pas', 'solid'), ('Carry', 'Top sürme', 'dot')):
+        part = moves[moves['type'] == kind]
+        if part.empty:
+            continue
+        gaps = np.full(len(part), np.nan)
+        fig.add_trace(go.Scatter(
+            x=np.column_stack([part['x'], part['end_x'], gaps]).ravel(),
+            y=np.column_stack([part['y'], part['end_y'], gaps]).ravel(),
+            mode='lines', name=name, line=dict(color=color, width=2, dash=dash), hoverinfo='skip'))
+    fig.add_trace(go.Scatter(x=[shot['x'], shot['end_x']], y=[shot['y'], shot['end_y']], mode='lines', name='Şut',
+                             line=dict(color=INK, width=3), hoverinfo='skip'))
+    if len(moves):
+        fig.add_trace(go.Scatter(
+            x=moves['x'], y=moves['y'], mode='markers+text', showlegend=False, text=moves['no'].astype(str),
+            textfont=dict(color='white', size=11), marker=dict(size=20, color=color, line=dict(color=SURFACE, width=1.5)),
+            customdata=moves['player'], hovertemplate='%{customdata}<extra></extra>'))
+    fig.add_trace(go.Scatter(
+        x=[shot['x']], y=[shot['y']], mode='markers', showlegend=False, customdata=[shot['player']],
+        marker=dict(size=20, color=INK, symbol='star', line=dict(color=SURFACE, width=1.5)),
+        hovertemplate='Gol: %{customdata}<extra></extra>'))
+    fig.update_layout(margin=dict(t=32))
     return fig
 
 
@@ -217,6 +267,7 @@ def percentile_bars(labels, values, texts):
 def radar(labels, series):
     """series: [(ad, yüzdelikler)] en fazla iki oyuncu ya da takım."""
     fig = base(460, margin=dict(l=120, r=120, t=56, b=40))
+    labels = ['<br>'.join(t.rsplit(' ', 1)) if len(t) > 22 else t for t in labels]
     for (name, values), color, fill in zip(series, (BLUE, BROWN), ('rgba(47,85,151,.12)', 'rgba(181,98,42,.12)')):
         fig.add_trace(go.Scatterpolar(
             r=[*values, values[0]], theta=[*labels, labels[0]], name=name, fill='toself', fillcolor=fill,
@@ -245,14 +296,15 @@ def _place_labels(xs, ys, texts, order, width=900, height=420):
     return shown, positions
 
 
-def scatter(table, x, y, x_label, y_label, names, highlight=(), digits=2, height=480, name_extremes=5, width=900):
+def scatter(table, x, y, x_label, y_label, names, highlight=(), digits=2, height=480, name_extremes=5, width=900,
+            reverse_y=False):
     """Ortalama çizgili dağılım; seçilenler ve uçtakiler adıyla yazılır."""
     table = table.dropna(subset=[x, y])
     fig = base(height)
     selected = table.index.isin(list(highlight))
     z = ((table[[x, y]] - table[[x, y]].mean()) / table[[x, y]].std().replace(0, 1)).abs().max(axis=1).to_numpy()
     order = [*np.flatnonzero(selected), *[i for i in np.argsort(-z)[:name_extremes] if not selected[i]]]
-    labels, positions = _place_labels(table[x], table[y], table[names].tolist(), order, width, height - 60)
+    labels, positions = _place_labels(table[x], -table[y] if reverse_y else table[y], table[names].tolist(), order, width, height - 60)
     fig.add_trace(go.Scatter(
         x=table[x], y=table[y], mode='markers+text', text=labels, textposition=positions, cliponaxis=False,
         textfont=dict(size=12, color=INK), customdata=table[names],
@@ -265,7 +317,7 @@ def scatter(table, x, y, x_label, y_label, names, highlight=(), digits=2, height
     fig.add_vline(x=table[x].mean(), line=average, layer='below', **note(x))
     fig.add_hline(y=table[y].mean(), line=average, layer='below', **note(y))
     fig.update_xaxes(title=x_label)
-    fig.update_yaxes(title=y_label)
+    fig.update_yaxes(title=y_label, autorange='reversed' if reverse_y else True)
     return fig
 
 
@@ -298,7 +350,7 @@ def calibration(rows):
 
 
 def bars(labels, values, title, digits=2, height=None):
-    fig = base(height or 32 * len(labels) + 60, bargap=.4)
+    fig = base(height or max(32 * len(labels) + 60, 140), bargap=.4)
     fig.add_trace(go.Bar(x=values, y=labels, orientation='h', marker=dict(color=BLUE, cornerradius=4),
                          hovertemplate=f'%{{y}}: %{{x:.{digits}f}}<extra></extra>'))
     fig.update_yaxes(autorange='reversed', showgrid=False, color=INK)
@@ -313,3 +365,32 @@ def threat_grid(values):
                              zmax=.15, zmin=0, opacity=.85, showscale=False,
                              hovertemplate='xT %{z:.3f}<extra></extra>'))
     return fig
+
+
+def small_bars(panels, labels, key, columns=3):
+    """Her ölçü için küçük bir çubuk grafik; dar ekranda alt alta dizilir.
+
+    panels: [(başlık, değerler, basamak, ortalamalar ya da None)]; labels: çubukların adları.
+    Değer çubuğun altında, adın yanında yazılır; kahverengi çizgi ortalamadır.
+    """
+    for start in range(0, len(panels), columns):
+        for i, column in enumerate(st.columns(columns, gap='medium')):
+            if start + i >= len(panels):
+                break
+            title, values, digits, averages = panels[start + i]
+            texts = [number(v, digits) for v in values]
+            hover = texts if averages is None else [
+                f'{t}<br>ortalama {number(a, digits)}' for t, a in zip(texts, averages)]
+            places = list(range(len(labels)))
+            fig = base(170, margin=dict(l=0, r=0, t=8, b=8), showlegend=False)
+            fig.add_trace(go.Bar(x=places, y=values, width=.55, marker=dict(color=BLUE, cornerradius=4),
+                                 text=labels, textposition='none', customdata=hover,
+                                 hovertemplate='<b>%{text}</b><br>%{customdata}<extra></extra>'))
+            for x, average in zip(places, averages or []):
+                fig.add_shape(type='line', x0=x - .36, x1=x + .36, y0=average, y1=average, line=dict(color=BROWN, width=2.5))
+            fig.update_xaxes(showgrid=False, range=[-.6, len(labels) - .4], tickvals=places, tickangle=0,
+                             ticktext=[f'<b>{t}</b><br>{name}' for t, name in zip(texts, labels)], tickfont=dict(size=11, color=INK))
+            fig.update_yaxes(visible=False, range=[0, 1.08 * max([*values, *(averages or [])]) or 1])
+            with column:
+                st.markdown(f'**{title}**')
+                show(fig, key=f'{key}_{start + i}')

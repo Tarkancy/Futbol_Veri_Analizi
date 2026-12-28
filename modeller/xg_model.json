@@ -36,9 +36,113 @@
   },
   "penalty_rate": 0.6923,
   "penalty_count": 91,
-  "on_target": {
-    "intercept": 0.7795583012638324,
-    "slope": 0.7709623317193586
+  "post_shot": {
+    "intercept": -0.11644683648101117,
+    "coefficients": [
+      1.0011578744837368,
+      0.2099601165293364,
+      0.19333635827883822,
+      -0.8045579227743362,
+      0.4860592779578685
+    ],
+    "shifts": {
+      "dk2022": 0.09381446616799431,
+      "dk2018": -0.6480877858064832,
+      "euro2024": -0.19189161151847836,
+      "euro2020": 0.02948561151941038,
+      "copa2024": -0.04419989703122096
+    },
+    "evaluation": {
+      "sut": 1990,
+      "gol": 570,
+      "modeller": {
+        "Yalnız xG": {
+          "auc": 0.736,
+          "log_loss": 0.5232,
+          "brier": 0.1735,
+          "toplam_xg": 568.2
+        },
+        "xG ve kaledeki yer": {
+          "auc": 0.831,
+          "log_loss": 0.457,
+          "brier": 0.1479,
+          "toplam_xg": 612.5
+        }
+      },
+      "turnuvalar": {
+        "dk2022": {
+          "Yalnız xG": {
+            "auc": 0.75,
+            "log_loss": 0.5396,
+            "brier": 0.1819,
+            "toplam_xg": 140.5
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.839,
+            "log_loss": 0.4695,
+            "brier": 0.1529,
+            "toplam_xg": 137.4
+          }
+        },
+        "dk2018": {
+          "Yalnız xG": {
+            "auc": 0.732,
+            "log_loss": 0.5225,
+            "brier": 0.1716,
+            "toplam_xg": 134.7
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.803,
+            "log_loss": 0.5142,
+            "brier": 0.1697,
+            "toplam_xg": 179.1
+          }
+        },
+        "euro2024": {
+          "Yalnız xG": {
+            "auc": 0.721,
+            "log_loss": 0.4973,
+            "brier": 0.1629,
+            "toplam_xg": 115.0
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.835,
+            "log_loss": 0.4192,
+            "brier": 0.133,
+            "toplam_xg": 113.5
+          }
+        },
+        "euro2020": {
+          "Yalnız xG": {
+            "auc": 0.75,
+            "log_loss": 0.5283,
+            "brier": 0.1745,
+            "toplam_xg": 112.7
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.861,
+            "log_loss": 0.442,
+            "brier": 0.141,
+            "toplam_xg": 118.2
+          }
+        },
+        "copa2024": {
+          "Yalnız xG": {
+            "auc": 0.718,
+            "log_loss": 0.5274,
+            "brier": 0.1772,
+            "toplam_xg": 65.2
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.862,
+            "log_loss": 0.4106,
+            "brier": 0.1326,
+            "toplam_xg": 64.3
+          }
+        }
+      }
+    },
+    "penalty_rate": 0.7683
   },
   "evaluation": {
     "sut": 6347,

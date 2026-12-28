@@ -9,10 +9,11 @@ The interface is in Turkish.
 | Page | What it shows |
 |---|---|
 | Genel bakış | Tournament totals, xG created against xG conceded per team, leaders, finishing against xG |
-| Maç | xG flow, match events, shot map with player positions at the moment of the shot, pass network, pitch maps, line-ups |
-| Oyuncular | Filterable list, percentile profile by position, PDF report, comparison, similar players, watch list |
+| Maç | xG flow, result probabilities from the shots, shot map with player positions, goal-mouth map, the attack behind each goal, pass network for any part of the match, pitch maps, line-ups |
+| Oyuncular | Filterable list, percentile profile by position, PDF report, comparison within or across tournaments, similar players, watch list with notes (kept in `~/.futbol_analiz`) |
 | Taktik | Scatter plots per position, or any two measures you pick |
-| Takımlar | Two-team comparison, pressing intensity (PPDA) and possession |
+| Takımlar | Two-team comparison, expected points, pressing intensity (PPDA) and possession |
+| Turnuvalar | Tournaments side by side, and one team or player across tournaments |
 | Yöntem | How every number is calculated and how well the xG model performs |
 
 ## Running
@@ -43,6 +44,20 @@ Besides distance and angle, the model uses the body part, pressure, the type of 
 goalkeeper and defenders. Penalties receive the conversion rate measured in the same tournaments (0.69).
 Shoot-out penalties are not counted in any statistic.
 
+### Post-shot xG
+
+A second logistic regression uses the shot's xG and where the ball crossed the goal line. On 1,990 on-target
+non-penalty shots, evaluated the same way:
+
+| Model | AUC | Log loss | Brier |
+|---|---|---|---|
+| xG only | 0.736 | 0.5232 | 0.1735 |
+| xG and placement | 0.831 | 0.4570 | 0.1479 |
+
+For saved shots the data gives the point where the ball was stopped, so the path is extended to the goal line. That is an
+estimate and may flatter the result. World Cup 2018 appears to record these points differently; it is excluded from
+training and only used for testing. In the application, values are shifted so that each tournament's total equals its goals.
+
 ## Project structure
 
 | Path | Purpose |
@@ -51,11 +66,12 @@ Shoot-out penalties are not counted in any statistic.
 | `futbol/` | Tables, charts, xG and xT models, PDF report, tournament definitions |
 | `data_loader.py` | Downloads and caches StatsBomb data |
 | `feature_engineering.py` | Shot features, player and team statistics |
-| `train_xg_model.py` | Trains and evaluates the xG model |
+| `train_xg_model.py` | Trains and evaluates the xG and post-shot xG models |
+| `desktop_app.spec` | PyInstaller recipe: `python -m PyInstaller desktop_app.spec` |
 | `veri_hazirla.py` | Rebuilds everything in `veri/` and `modeller/` |
 | `tests/` | `python -m pytest` |
 | `docs/` | Project website |
-| `xg_model.pkl` | Previous distance and angle model, still the source of the website's calculator |
+| `xg_model.pkl` | Previous distance and angle model, no longer used |
 
 ## Data source
 

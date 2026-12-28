@@ -1,6 +1,7 @@
 import streamlit as st
 
 from futbol import grafik, tablolar
+from futbol.gezinme import clicked_point, go
 from futbol.tablolar import METRICS, MIN_MINUTES, PERCENTAGES, label
 from futbol.turnuvalar import POSITION_NAMES
 
@@ -25,7 +26,7 @@ QUESTIONS = {
 
 st.title('Taktik')
 st.write(f'Her nokta en az {MIN_MINUTES} dakika oynamış bir oyuncu, değerler 90 dakika başına. '
-         'Kesikli çizgiler bu oyuncuların ortalaması.')
+         'Kesikli çizgiler bu oyuncuların ortalaması. Profili açmak için bir noktaya tıkla.')
 
 c1, c2 = st.columns([1.6, 1])
 group = c1.segmented_control('Mevki', [*QUESTIONS, 'Kendi grafiğin'], default='Orta sahalar') or 'Orta sahalar'
@@ -35,13 +36,24 @@ pool = per90[per90['mevki_grubu'].isin(groups) & (per90['dakika'] >= MIN_MINUTES
 labels = {i: f'{r.oyuncu} ({r.takim})' for i, r in zip(pool.index, pool.itertuples())}
 highlight = c2.multiselect('Vurgula', list(labels), format_func=labels.get, placeholder='Oyuncu seç')
 
+
+def player_scatter(x, y, key, **size):
+    """Dağılımı çizer; tıklanan oyuncunun profiline gider."""
+    shown = pool.dropna(subset=[x, y])
+    clicked = clicked_point(grafik.show(
+        grafik.scatter(shown, x, y, label(x), label(y), 'oyuncu', highlight, name_extremes=8, **size),
+        key=key, on_select='rerun', selection_mode='points'))
+    if clicked is not None:
+        go('oyuncular', oyuncu=int(shown.index[clicked]))
+
+
 if pool.empty:
     st.caption('En az bir mevki seç.')
 elif group in QUESTIONS:
     for title, x, y, note in QUESTIONS[group][1]:
         st.subheader(title)
         st.caption(note)
-        grafik.show(grafik.scatter(pool, x, y, label(x), label(y), 'oyuncu', highlight, name_extremes=8), key=title)
+        player_scatter(x, y, title)
 else:
     options = [*METRICS, *PERCENTAGES]
     x = c1.selectbox('Yatay eksen', options, index=options.index('xt'), format_func=label)
@@ -49,4 +61,4 @@ else:
     if x == y:
         st.caption('İki eksen için farklı ölçüler seç.')
     else:
-        grafik.show(grafik.scatter(pool, x, y, label(x), label(y), 'oyuncu', highlight, name_extremes=8, height=560))
+        player_scatter(x, y, 'kendi_grafigin', height=560)

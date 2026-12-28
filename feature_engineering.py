@@ -9,7 +9,8 @@ import numpy as np
 import pandas as pd
 
 from futbol import xg, xt
-from futbol.turnuvalar import position_group, team_tr
+from futbol.olasilik import expected_points, result_probabilities
+from futbol.turnuvalar import COMPETITIONS, position_group, team_tr
 
 PERIOD_START = {1: 0, 2: 45, 3: 90, 4: 105}
 ON_TARGET = ('Goal', 'Saved', 'Saved to Post')
@@ -78,6 +79,17 @@ def shot_features(event):
     }
 
 
+def goal_mouth(x, y, end_x, end_y, end_z, at_goal_line=False):
+    """Kaleyi bulan şutun kale çizgisini geçtiği yer: (y, z).
+
+    Kurtarılan şutta veri, topun kalecide durduğu yeri verir. Goller ise çizgide biter. İkisi
+    karşılaştırılabilsin diye şutun yönü kale çizgisine kadar uzatılır. Yükseklik uzatılmaz:
+    top düz bir çizgide yükselmez.
+    """
+    stretch = 1 if at_goal_line else ((120 - x) / np.maximum(end_x - x, .5)).clip(1, 4)
+    return (y + (end_y - y) * stretch).clip(36, 44), end_z.clip(0, 2.67)
+
+
 # --- Olay tablosu ----------------------------------------------------------
 
 def events_to_frame(events, names=None):
@@ -95,13 +107,14 @@ def events_to_frame(events, names=None):
         recipient = detail.get('recipient') or {}
         replacement = detail.get('replacement') or {}
         rows.append({
-            'id': e['id'], 'index': e['index'], 'period': e['period'],
+            'id': e['id'], 'index': e['index'], 'period': e['period'], 'possession': e.get('possession'),
             'minute': e['minute'], 'second': e['second'],
             'type': kind, 'team': team_tr(_name(e['team'])),
             'player_id': player.get('id'),
             'player': names.get(player.get('id'), player.get('name')),
             'position': _name(e.get('position')),
             'x': start[0], 'y': start[1], 'end_x': end[0], 'end_y': end[1],
+            'end_z': end[2] if len(end) > 2 else np.nan,
             'outcome': _name(detail.get('outcome')),
             'subtype': _name(detail.get('type')),
             'body_part': _name(detail.get('body_part')),
@@ -125,25 +138,41 @@ def events_to_frame(events, names=None):
     return df
 
 
-def prepare_match(events, names=None):
+def prepare_match(events, names=None, tournament=None):
     """Maçın olay tablosu, xG ve xT değerleriyle birlikte."""
     df = events_to_frame(events, names)
     add_shot_values(df)
+    add_post_shot_values(df, tournament)
     df['xt'] = xt.move_values(df)
     return df
 
 
 def add_shot_values(df):
-    """xG ve isabetli şutlar için kaleciye düşen gol beklentisini ekler."""
+    """Şutlara xG ekler."""
     df['xg'] = 0.0
-    df['xg_on_target'] = 0.0
     shots = df['type'] == 'Shot'
     if shots.any():
         features = pd.DataFrame(df.loc[shots, 'features'].tolist(), index=df.index[shots])
         penalty = df.loc[shots, 'subtype'] == 'Penalty'
         df.loc[shots, 'xg'] = xg.predict(features, penalty)
-        on_target = shots & df['outcome'].isin(ON_TARGET)
-        df.loc[on_target, 'xg_on_target'] = xg.on_target_probability(df.loc[on_target, 'xg'])
+
+
+def add_post_shot_values(df, tournament=None):
+    """Kaleyi bulan şutlara kaledeki yerini, şut sonrası xG'yi (PSxG) ve karşılayan kaleciyi ekler."""
+    df['goal_y'] = df['goal_z'] = np.nan
+    df['psxg'] = 0.0
+    df['keeper_id'] = pd.array([pd.NA] * len(df), dtype='Int64')
+    part = df[(df['type'] == 'Shot') & df['outcome'].isin(ON_TARGET)]
+    if part.empty:
+        return
+    at_line = COMPETITIONS.get(tournament, {}).get('bitis_kale_cizgisinde', False)
+    goal_y, goal_z = goal_mouth(part['x'], part['y'], part['end_x'], part['end_y'], part['end_z'], at_line)
+    df.loc[part.index, 'goal_y'], df.loc[part.index, 'goal_z'] = goal_y, goal_z
+    df.loc[part.index, 'psxg'] = xg.predict_post_shot(
+        part['xg'], goal_y, goal_z, part['subtype'] == 'Penalty', tournament)
+    keepers = df[(df['type'] == 'Goal Keeper') & df['subtype'].isin(SAVE_TYPES + CONCEDED_TYPES)]
+    facing = {shot: player for player, ids in zip(keepers['player_id'], keepers['related']) for shot in ids}
+    df.loc[part.index, 'keeper_id'] = part['id'].map(facing).astype('Int64')
 
 
 def in_play(df):
@@ -205,7 +234,7 @@ def event_flags(df):
     conceded = keeper & subtype.isin(CONCEDED_TYPES)
 
     shot_xg = df.loc[is_shot].set_index('id')['xg']
-    faced = df.loc[is_shot].set_index('id')['xg_on_target']
+    faced = df.loc[is_shot].set_index('id')['psxg']
     related_shot = df['related'].where(save | conceded).map(
         lambda ids: next((i for i in ids if i in faced.index), None) if isinstance(ids, list) else None)
 
@@ -216,6 +245,7 @@ def event_flags(df):
         'isabetli_sut': is_shot & outcome.isin(ON_TARGET),
         'xg': df['xg'],
         'penaltisiz_xg': df['xg'].where(subtype != 'Penalty', 0),
+        'psxg': df['psxg'],
         'asist': df['goal_assist'],
         'xa': df['assisted_shot_id'].map(shot_xg).fillna(0),
         'kilit_pas': df['shot_assist'] | df['goal_assist'],
@@ -252,11 +282,29 @@ def event_flags(df):
     return pd.DataFrame({k: v.astype(float) for k, v in flags.items()}, index=df.index)
 
 
+def stable_spells(team_events, end):
+    """Takımın sahadaki kadrosunun değişmediği aralıklar: [(başlangıç, bitiş)], 'time' sütununa göre."""
+    changes = team_events[(team_events['type'] == 'Substitution') | team_events['card'].isin(RED_CARDS)]['time']
+    edges = [0.0, *sorted(changes.unique()), end]
+    return [(a, b) for a, b in zip(edges, edges[1:]) if b > a]
+
+
+def attack_before(df, shot_id):
+    """Şuta giden hücum: aynı top sahipliğinde takımın başarılı pasları, top sürmeleri ve çalımları."""
+    shot = df[df['id'] == shot_id].iloc[0]
+    own = df[(df['possession'] == shot['possession']) & (df['team'] == shot['team'])
+             & (df['period'] == shot['period']) & (df['index'] < shot['index'])]
+    is_pass = (own['type'] == 'Pass') & own['outcome'].isna()
+    is_carry = (own['type'] == 'Carry') & (own['length_moved'] >= 3)
+    return own[is_pass | is_carry]
+
+
 def match_rating(row):
     """Maç puanı: 6'dan başlar, katkıyla artar, top kaybıyla düşer; 1-10 arasında kalır."""
     if row['mevki_grubu'] == 'GK':
         prevented = row['beklenen_yenen_gol'] - row['yenen_gol']
-        rating = 6 + 0.2 * row['kurtaris'] + 0.8 * prevented
+        # Ağırlıklar, kaleci puanları saha oyuncularıyla aynı ortalama ve yayılımda olsun diye seçildi
+        rating = 6 + 0.1 * row['kurtaris'] + 0.5 * prevented
     else:
         rating = (
             6 + 0.9 * row['gol'] + 0.7 * row['asist']
@@ -303,6 +351,9 @@ def team_match_table(df):
     teams = list(dict.fromkeys(played['team']))
     counts = event_flags(played).groupby(played['team']).sum()
     own_goals = played[played['type'] == 'Own Goal For'].groupby('team').size()
+    shots = [played[(played['type'] == 'Shot') & (played['team'] == t)] for t in teams]
+    first, draw, second = result_probabilities(*shots)
+    win = dict(zip(teams, (first, second)))
     rows = []
     for team, opponent in (teams, teams[::-1]):
         row = counts.loc[team].to_dict()
@@ -313,6 +364,9 @@ def team_match_table(df):
         row['rakip_xg'] = counts.loc[opponent, 'xg']
         row['pas_payi'] = 100 * row['pas'] / counts['pas'].sum()
         row['ppda_pas'], row['ppda_hareket'] = ppda(played, team)
+        row['kazanma'], row['beraberlik'] = win[team], draw
+        row['beklenen_puan'] = expected_points(win[team], draw)
+        row['alinan_puan'] = 3 * (row['gol'] > row['yenen_gol']) + (row['gol'] == row['yenen_gol'])
         rows.append(row)
     return pd.DataFrame(rows)
 

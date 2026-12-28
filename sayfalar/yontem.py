@@ -48,6 +48,27 @@ st.dataframe(by_tournament.rename(columns={'sut': 'Şut', 'gol': 'Gol', 'auc': '
 st.write(f"Penaltılara sabit {number(model['penalty_rate'], 2)} xG verilir; bu, aynı turnuvalardaki {model['penalty_count']} "
          'penaltının gol olma oranıdır.')
 
+post_shot = model['post_shot']
+st.subheader('Şut sonrası xG (PSxG)')
+st.write(
+    'xG, şut atılmadan önceki duruma bakar. Şut sonrası xG ise kaleyi bulan şutta topun kalenin neresine gittiğini de hesaba '
+    f"katar: köşeye giden şut, ortaya gidenden zordur. Kaleyi bulan {number(post_shot['evaluation']['sut'])} penaltı dışı şutla "
+    '(' + number(post_shot['evaluation']['gol']) + ' gol) aynı yöntemle ölçüldü.')
+st.dataframe(pd.DataFrame(post_shot['evaluation']['modeller']).T.rename(columns={
+    'auc': 'AUC', 'log_loss': 'Log kaybı', 'brier': 'Brier', 'toplam_xg': 'Toplam xG'}),
+    column_config={'AUC': st.column_config.NumberColumn(format='%.3f')})
+st.markdown('''
+- **Kurtarılan şutların yeri tahmindir.** Veri, topun kalecide durduğu yeri verir; uygulama şutun yönünü kale çizgisine kadar uzatır. Goller ise çizgide ölçülmüştür. Bu fark modelin başarısını bir miktar olduğundan iyi gösterebilir.
+- **Dünya Kupası 2018 farklı kaydedilmiş.** Orada kurtarılan şutların bitiş yeri kalecinin yerini değil, topun kalede gideceği yeri gösteriyor gibi duruyor. Bu yüzden eğitime alınmadı, yalnız denendi; toplamı gerçek golün epey üstünde çıktı.
+- **Turnuva düzeltmesi.** Uygulamadaki değerler, her turnuvanın toplamı attığı gole eşit olacak biçimde kaydırılır. Önlenen gol bu nedenle o turnuvanın ortalama kalecisine göre okunur. Yukarıdaki ölçüm düzeltmesiz yapıldı.
+- **Penaltılar.** Kaleyi bulan penaltıya sabit ''' + number(post_shot['penalty_rate'], 2) + ''' verilir.
+''')
+
+st.subheader('Sonuç ihtimali ve beklenen puan')
+st.write('Maçtaki her şut, xG’si kadar olasılıkla gol sayılır; buradan bütün skorların olasılığı çıkar. Aynı hücumdaki şutlardan en '
+         'fazla biri gol olabilir. Beklenen puan, galibiyet olasılığının üç katı artı beraberlik olasılığıdır. Hesap skorun oyunu nasıl '
+         'değiştirdiğini bilmez: öne geçen takım genelde daha az şut atar.')
+
 st.subheader('Beklenen tehdit (xT)')
 st.write('Sahanın her bölgesine, topa orada sahip olmanın birkaç hareket içinde gole dönüşme olasılığı verilir. Oyuncunun xT’si, '
          'başarılı pas ve top sürmelerle topu daha değerli bölgeye taşıyarak kattığı toplamdır.')
@@ -55,10 +76,10 @@ grafik.show(grafik.threat_grid(xt.load_grid()))
 
 st.subheader('Diğer tanımlar')
 st.markdown('''
-- **Maç puanı:** 6’dan başlar. Gol +0,9; asist +0,7; diğer kilit pas +0,25; kazanılan müdahale ve pas arası +0,15; top kaybı −0,1. Kalecide kurtarış +0,2 ve önlenen her gol +0,8. Ağırlıklar uygulamanın kendi seçimidir, bir veriye göre ayarlanmadı.
+- **Maç puanı:** 6’dan başlar. Gol +0,9; asist +0,7; diğer kilit pas +0,25; kazanılan müdahale ve pas arası +0,15; top kaybı −0,1. Kalecide kurtarış +0,1 ve önlenen her gol +0,5. Ağırlıklar uygulamanın kendi seçimidir; kalecininkiler, kaleci puanları saha oyuncularınınkiyle benzer ortalama ve yayılımda olsun diye ayarlandı.
 - **Turnuva puanı:** Maç puanlarının, oynanan dakikayla ağırlıklı ortalaması.
 - **xA:** Oyuncunun pasıyla atılan şutların xG toplamı.
-- **Önlenen gol:** Kaleyi bulan şutlardan beklenen gol eksi yenen gol. Açık veride şutun kalenin neresine gittiğini kullanan bir değer olmadığı için şutun xG’sinden hesaplanır.
+- **Önlenen gol:** Kaleye gelen şutların şut sonrası xG toplamı eksi yenen gol. Kendi kalesine goller sayılmaz.
 - **İlerletici pas ve top sürme:** Topu, kaleye kalan uzaklığın en az dörtte biri kadar yaklaştıran başarılı hareket.
 - **PPDA:** Rakibin kendi yarı sahası ve çevresinde (kendi %60’ı) yaptığı pasın, aynı alandaki müdahale, pas arası ve faullere oranı. Düşük değer daha yoğun pres demektir.
 - **Yüzdelik:** Aynı mevkide en az 180 dakika oynayanlar içindeki sıra. 100 en iyi.
