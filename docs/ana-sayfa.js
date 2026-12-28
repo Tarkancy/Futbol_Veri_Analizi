@@ -1,5 +1,5 @@
-// Taktik tahtası: seçilen bölümün önizlemesini gösterir
-const tahtaDugmeleri = document.querySelectorAll('.tahta button');
+// Vitrin: seçilen bölümün önizlemesini gösterir
+const tahtaDugmeleri = document.querySelectorAll('.bolum-sec button');
 
 function bolumSec(dugme) {
   tahtaDugmeleri.forEach(function (d) {
@@ -19,4 +19,4 @@ function bolumSec(dugme) {
 tahtaDugmeleri.forEach(function (dugme) {
   dugme.addEventListener('click', function () { bolumSec(dugme); });
 });
-bolumSec(document.querySelector('.tahta button[data-hedef="mac"]'));
+bolumSec(document.querySelector('.bolum-sec button[data-hedef="mac"]'));
