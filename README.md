@@ -1,120 +1,67 @@
-\# FC StreamAnalytics Pro ⚽
+# FC StreamAnalytics Pro ⚽
 
+A football analytics application built with Python and Streamlit on StatsBomb open event data.
+It covers 262 matches from five tournaments: World Cup 2018 and 2022, EURO 2020 and 2024, and Copa América 2024.
+The interface is in Turkish.
 
+## Pages
 
-A football analytics application built with Python and Streamlit to explore match statistics, player performance, shot locations, and expected goals (xG).
-
-
-
-\## Overview
-
-
-
-FC StreamAnalytics Pro is a football data analytics project that transforms match event data into interactive visualizations and performance insights. It is designed to help users explore football matches and evaluate player and team performance.
-
-
-
-\## Features
-
-
-
-\- \*\*Match Analysis:\*\* Explore match data from supported international tournaments.
-
-\- \*\*Shot Maps:\*\* Visualize shot locations and examine shooting patterns.
-
-\- \*\*Expected Goals (xG):\*\* Analyze shot quality and goal probability using geometric features and machine learning.
-
-\- \*\*Player Analysis:\*\* Explore player performance and scouting-related insights.
-
-\- \*\*Data Visualization:\*\* Present football statistics through an interactive dashboard.
-
-\- \*\*Desktop Interface:\*\* Launch the Streamlit application in a dedicated desktop window using the desktop launcher.
-
-
-
-\## Technologies
-
-
-
-\- Python
-
-\- Streamlit
-
-\- Pandas and NumPy
-
-\- StatsBomb open event data
-
-\- Scikit-learn
-
-\- Plotly and Matplotlib
-
-\- PyWebView for the desktop interface
-
-
-
-\## Project Structure
-
-
-
-| File | Purpose |
-
+| Page | What it shows |
 |---|---|
+| Genel bakış | Tournament totals, xG created against xG conceded per team, leaders, finishing against xG |
+| Maç | xG flow, match events, shot map with player positions at the moment of the shot, pass network, pitch maps, line-ups |
+| Oyuncular | Filterable list, percentile profile by position, PDF report, comparison, similar players, watch list |
+| Taktik | Scatter plots per position, or any two measures you pick |
+| Takımlar | Two-team comparison, pressing intensity (PPDA) and possession |
+| Yöntem | How every number is calculated and how well the xG model performs |
 
-| `app.py` | Main Streamlit application |
+## Running
 
-| `data\_loader.py` | Retrieves match and event data |
+Python 3.12 or newer is required.
 
-| `feature\_engineering.py` | Extracts shot features for xG analysis |
+```
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-| `train\_xg\_model.py` | Trains the xG prediction model |
+`python desktop_app.py` (or `Baslat.bat` on Windows) opens the same application in its own window.
+Tournament tables are included in the repository. A match is downloaded the first time it is opened and
+kept in `.onbellek/`, so it opens without internet afterwards.
 
-| `desktop\_app.py` | Launches the desktop interface |
+## xG model
 
-| `desktop\_app.spec` | Desktop packaging configuration |
+Logistic regression on 6,347 non-penalty shots (570 goals). Each tournament was predicted by a model
+trained only on the other four:
 
-| `Baslat.bat` | Windows launcher, if included |
+| Model | AUC | Log loss | Brier |
+|---|---|---|---|
+| Distance and angle only | 0.731 | 0.2725 | 0.0758 |
+| This model | 0.783 | 0.2533 | 0.0708 |
+| StatsBomb xG (reference) | 0.798 | 0.2444 | 0.0678 |
 
+Besides distance and angle, the model uses the body part, pressure, the type of attempt, and the positions of the
+goalkeeper and defenders. Penalties receive the conversion rate measured in the same tournaments (0.69).
+Shoot-out penalties are not counted in any statistic.
 
+## Project structure
 
-\## Data Source
+| Path | Purpose |
+|---|---|
+| `app.py`, `sayfalar/` | Navigation and pages |
+| `futbol/` | Tables, charts, xG and xT models, PDF report, tournament definitions |
+| `data_loader.py` | Downloads and caches StatsBomb data |
+| `feature_engineering.py` | Shot features, player and team statistics |
+| `train_xg_model.py` | Trains and evaluates the xG model |
+| `veri_hazirla.py` | Rebuilds everything in `veri/` and `modeller/` |
+| `tests/` | `python -m pytest` |
+| `docs/` | Project website |
+| `xg_model.pkl` | Previous distance and angle model, still the source of the website's calculator |
 
+## Data source
 
+StatsBomb open data, through `statsbombpy`. Results from a single tournament rest on few matches and should be
+read as estimates.
 
-The project uses StatsBomb open football event data through the `statsbombpy` Python package. Data availability depends on the competitions and seasons supported by the source.
-
-
-
-\## Running the Project
-
-
-
-The application is developed in Python and uses Streamlit. Setup instructions and the complete dependency list will be documented after the project environment is verified.
-
-
-
-\## Machine Learning
-
-
-
-The xG component uses shot-related features such as distance to goal and shooting angle to estimate the probability of a shot resulting in a goal.
-
-
-
-Model results depend on the training data, feature selection, and evaluation methodology. Predictions should be interpreted as estimates rather than guarantees.
-
-
-
-\## Project Status
-
-
-
-This is a personal software and machine learning project developed for learning and experimentation in football analytics.
-
-
-
-\## License
-
-
+## License
 
 No open-source license has been selected yet.
-
