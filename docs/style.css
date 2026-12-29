@@ -432,26 +432,50 @@ figure { margin: 0; }
   .komut button { position: static; transform: none; margin-top: 8px; }
 }
 
-/* Tarihçe */
-.tarihce { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 56px; margin: 0 0 40px; padding: 0; list-style: none; }
-.tarihce li { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; align-items: start; }
-.tarihce .yil { display: block; margin-bottom: 8px; font-weight: 600; font-size: 40px; line-height: 1; color: var(--mavi); }
-.tarihce p { margin-top: 8px; }
-.tarih-saha { width: 100%; background: var(--lacivert-koyu); border-radius: var(--kose); }
-.tarih-saha .cizgi { stroke-width: 0.5; }
-.tarih-saha .oy { fill: var(--kagit); }
-.tarih-saha .oy.v, .tarih-saha .sutlar circle { fill: var(--turuncu); }
-.tarih-saha .kosu, .tarih-saha .pas { fill: none; stroke: var(--turuncu); stroke-width: 0.9; }
-.tarih-saha .kosu { stroke-dasharray: 2.4 1.6; }
-#tok path { fill: var(--turuncu); }
-.tarih-saha .top { fill: none; stroke: var(--kagit); stroke-width: 0.8; }
-.tarih-saha .blok { fill: var(--turuncu); fill-opacity: 0.2; stroke: var(--turuncu); stroke-width: 0.5; }
-.tarih-saha .sutlar circle { fill-opacity: 0.75; }
-@media (max-width: 1040px) { .tarihce { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) {
-  .tarihce li { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; }
-  .tarihce .yil { font-size: 32px; }
+/* Dönemler: tek sahada yer değiştiren on bir */
+.tarih { padding: 0 0 40px; background: var(--lacivert-koyu); }
+.tarih-duzen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 16px 56px; align-items: center; padding-top: 24px; scroll-margin-top: 0; }
+.tarih h2 { font-size: 36px; }
+.tarih .yan-metin { margin-top: 8px; font-size: 16px; }
+.tarih-metin { min-height: 276px; margin: 16px 0 0; padding: 0; list-style: none; }
+.tarih-metin strong { display: block; font-family: var(--yazi-baslik); font-size: 64px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--turuncu); }
+.tarih-metin h3 { margin: 8px 0; font-size: 26px; }
+.tarih-saha { width: 100%; max-height: calc(100vh - 210px); min-height: 300px; background: var(--lacivert); border-radius: var(--kose); }
+.tarih-saha .oy { fill: var(--kagit); transition: transform 900ms var(--egri), fill 400ms var(--egri), opacity 400ms var(--egri); }
+.tarih-saha .oy.v { fill: var(--turuncu); }
+.tarih-saha .oy.yok { opacity: 0; }
+.tarih-saha .top { fill: #fff; stroke: var(--lacivert-koyu); stroke-width: 0.5; opacity: 0; transition: transform 700ms var(--egri), opacity 200ms var(--egri); }
+.tarih-saha .top.var { opacity: 1; }
+.tarih-saha .kosu, .tarih-saha .pas { stroke: var(--turuncu); stroke-width: 0.7; stroke-linecap: round; }
+.tarih-saha .kosu { stroke-dasharray: 0.1 1.8; }
+.tarih-saha .pas { stroke: var(--kagit); }
+.tarih-saha .eski-yer { fill: none; stroke: var(--turuncu); stroke-width: 0.5; }
+.tarih-saha .blok { fill: var(--turuncu); fill-opacity: 0.16; stroke: var(--turuncu); stroke-width: 0.5; }
+.tarih-saha .sut-iz { fill: var(--turuncu); fill-opacity: 0.8; animation: sut-iz 420ms var(--egri) backwards; }
+.tarih-iz > * { animation: sut-iz 420ms var(--egri) backwards; }
+@keyframes sut-iz { from { opacity: 0; } }
+.tarih-yil { grid-column: 1 / -1; display: flex; }
+.tarih-yil button { flex: 1 0 72px; min-height: 52px; padding: 0; background: none; border: 0; border-top: 4px solid var(--cizgi-koyu); color: var(--orta); font-size: 18px; text-align: left; font-variant-numeric: tabular-nums; }
+.tarih-yil button:hover { color: var(--kagit); }
+.tarih-yil button[aria-pressed="true"] { border-color: var(--turuncu); color: var(--kagit); font-weight: 600; }
+.tarih { scroll-margin-top: -24px; }
+.tarih .dugme { margin-top: 8px; background: var(--turuncu); border-color: var(--turuncu); color: var(--lacivert-koyu); }
+.tarih .dugme:hover { background: var(--turuncu-koyu); }
+.tarih .not { grid-column: 1 / -1; max-width: none; font-size: 14px; }
+.tarih .not a { color: inherit; }
+@media (max-width: 900px) {
+  .tarih { padding: 0 0 48px; }
+  .tarih-duzen { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 24px; }
+  .tarih-yan { display: contents; }
+  .tarih-yan h2, .tarih-yan .yan-metin { margin: 0; }
+  .tarih-saha { order: 1; min-height: 0; }
+  .tarih-yil { order: 2; overflow-x: auto; scrollbar-width: none; margin-right: -20px; }
+  .tarih-metin { order: 4; min-height: 296px; margin: 0; }
+  .tarih-metin strong { font-size: 56px; }
+  .tarih .dugme { order: 3; justify-self: start; margin: 0; }
+  .tarih .not { order: 5; }
 }
+@media (prefers-reduced-motion: reduce) { .tarih-saha * { transition: none !important; animation: none !important; } }
 .yan-bag { display: inline-block; margin: 12px 0 0 20px; }
 @media (max-width: 760px) { .yan-bag { margin-left: 0; } }
 
