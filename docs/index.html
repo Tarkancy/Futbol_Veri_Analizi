@@ -6,22 +6,22 @@
   <title>FC StreamAnalytics Pro | Futbol veri analizi</title>
   <meta name="description" content="Maçları, oyuncuları, takımları ve taktikleri StatsBomb verileriyle inceleyen futbol analiz uygulaması. Tarkan Çay’ın projesi.">
   <meta name="author" content="Tarkan Çay">
-  <meta name="theme-color" content="#162447">
+  <meta name="theme-color" content="#0F4A33">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:title" content="FC StreamAnalytics Pro | Futbol veri analizi">
   <meta property="og:description" content="Maçları, oyuncuları, takımları ve taktikleri StatsBomb verileriyle inceleyen futbol analiz uygulaması. Tarkan Çay’ın projesi.">
   <meta property="og:url" content="https://ftblanaliz.com.tr/">
-  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=10">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=11">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ftblanaliz.com.tr/">
   <link rel="alternate" hreflang="tr" href="https://ftblanaliz.com.tr/">
   <link rel="alternate" hreflang="en" href="https://ftblanaliz.com.tr/en/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=10">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=11">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <header class="ust-baslik">
@@ -30,7 +30,7 @@
       <button type="button" class="menu-dugmesi" id="menuDugmesi" aria-expanded="false" aria-controls="ustMenu">Menü</button>
       <nav class="ust-menu" id="ustMenu" aria-label="Ana menü">
         <a href="uygulama.html">Uygulama</a>
-        <a href="final-2022.html">Final analizi</a>
+        <a href="uygulama.html#turnuvalar">Turnuvalar</a>
         <a href="karsilastir.html">Karşılaştır</a>
         <a href="modern-futbol.html">Modern futbol</a>
         <a href="nasil-calisir.html">Nasıl çalışır</a>
@@ -41,43 +41,57 @@
   </header>
 
   <main>
-    <section class="giris">
-      <div class="kapsayici">
-        <h1>Futbolu veriyle okuyun</h1>
-        <div class="giris-duzen">
-          <div class="giris-metin">
-            <p>FC StreamAnalytics Pro; maçları, oyuncuları, takımları ve taktikleri tek yerde inceleyen bir futbol analiz uygulaması</p>
-            <div class="eylem"><a class="dugme" href="kurulum.html">Uygulamayı kurun</a><a class="dugme ikincil" href="uygulama.html">Uygulama turu</a></div>
-          </div>
-          <figure class="figur final-figur">
-            <div id="finalFigur" data-hairline role="img" aria-label="2022 finalinin bütün şutları sahanın üstünde sütun olarak duruyor. Sütun uzadıkça gol beklentisi artar." data-sutlar='[[92.4,30.0,0.033,"A",0,"Mac Allister",5],[99.7,47.7,0.058,"A",0,"De Paul",8],[102.2,35.1,0.106,"A",0,"Di María",17],[107.5,39.7,0.692,"A",1,"Messi",23],[94.1,23.5,0.011,"A",0,"Mac Allister",32],[111.8,32.1,0.36,"A",1,"Di María",36],[103.3,51.9,0.045,"A",0,"De Paul",49],[110.5,24.9,0.101,"A",0,"Julián Álvarez",59],[110.9,47.0,0.114,"A",0,"Messi",60],[6.6,45.4,0.066,"F",0,"Kolo Muani",68],[17.5,51.5,0.051,"F",0,"Mbappé",71],[98.9,32.2,0.026,"A",0,"Enzo Fernández",72],[10.5,41.5,0.692,"F",1,"Mbappé",80],[14.2,48.7,0.089,"F",1,"Mbappé",81],[92.2,35.9,0.025,"A",0,"Enzo Fernández",84],[24.1,47.8,0.028,"F",0,"Mbappé",93],[10.9,51.6,0.114,"F",0,"Rabiot",94],[96.2,40.9,0.049,"A",0,"Messi",97],[98.4,23.8,0.021,"A",0,"Mac Allister",93],[30.2,40.1,0.015,"F",0,"Fofana",100],[107.6,44.3,0.19,"A",0,"Lautaro Martínez",105],[95.8,49.6,0.011,"A",0,"Montiel",105],[106.0,33.0,0.2,"A",0,"Lautaro Martínez",106],[103.6,56.2,0.036,"A",0,"Messi",107],[114.4,52.0,0.134,"A",0,"Lautaro Martínez",108],[116.6,43.0,0.585,"A",1,"Messi",108],[19.8,55.1,0.033,"F",0,"Mbappé",116],[13.5,38.5,0.692,"F",1,"Mbappé",118],[16.3,34.9,0.227,"F",0,"Kolo Muani",123],[111.3,41.9,0.097,"A",0,"Lautaro Martínez",123]]'></div>
-            <figcaption id="finalFigurNot">2022 finalinin 30 şutu, sütun uzadıkça xG artar. Köşeliler Arjantin, yuvarlaklar Fransa. Üzerinde gezinin.</figcaption>
-          </figure>
+    <section class="koyu giris">
+      <div class="kapsayici giris-duzen">
+        <div class="giris-metin">
+          <h1>Futbolu veriyle okuyun</h1>
+          <p>FC StreamAnalytics Pro; maçları, oyuncuları, takımları ve taktikleri tek yerde inceleyen bir futbol analiz uygulaması</p>
+          <div class="eylem"><a class="dugme" href="kurulum.html">Uygulamayı kurun</a><a class="dugme ikincil" href="uygulama.html">Uygulama turu</a></div>
         </div>
+        <figure class="figur gol-figur">
+          <div id="golFigur" data-hairline role="img" aria-label="Rakip yarı sahada sütunlar. Her sütunun boyu o bölgeden atılan gol sayısıdır; en uzunları kalenin önünde." data-goller='{"hepsi":[[0,0,1,0,13,13,18,4,1,0,0],[0,1,3,13,24,57,40,12,6,0,0],[1,1,11,17,29,30,36,16,10,1,0],[2,4,8,14,14,19,17,11,10,0,1],[0,4,6,4,9,11,6,4,2,3,1],[2,2,2,3,3,3,2,4,4,2,1],[0,1,1,2,5,4,4,6,1,1,1],[0,0,0,0,0,2,0,0,1,0,0]],"copa2024":[[0,0,0,0,3,0,4,1,0,0,0],[0,0,0,3,2,4,2,1,2,0,0],[0,0,0,4,3,1,3,2,0,0,0],[0,0,1,1,0,2,5,2,2,0,0],[0,1,3,0,2,1,1,0,1,0,0],[0,0,0,0,0,1,0,0,0,0,0],[0,0,1,0,0,0,0,1,0,1,0],[0,0,0,0,0,0,0,0,1,0,0]],"dk2018":[[0,0,0,0,1,4,3,1,0,0,0],[0,1,0,4,6,17,10,4,2,0,0],[1,0,2,4,6,6,9,4,1,1,0],[0,0,2,2,4,3,3,2,2,0,1],[0,1,1,1,2,2,1,1,1,1,1],[2,0,0,0,1,0,0,0,2,2,1],[0,1,0,1,1,1,3,0,0,0,1],[0,0,0,0,0,1,0,0,0,0,0]],"dk2022":[[0,0,0,0,4,4,3,1,1,0,0],[0,0,1,2,8,16,11,4,0,0,0],[0,0,3,6,5,10,11,5,3,0,0],[2,2,3,7,2,6,4,5,4,0,0],[0,1,0,1,2,3,1,1,0,1,0],[0,0,1,0,0,0,0,1,0,0,0],[0,0,0,0,2,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0]],"euro2020":[[0,0,0,0,2,3,5,1,0,0,0],[0,0,1,2,3,13,11,1,2,0,0],[0,1,1,3,7,9,10,3,3,0,0],[0,1,2,1,4,4,4,2,1,0,0],[0,0,1,1,0,3,0,1,0,0,0],[0,1,1,2,1,1,1,1,0,0,0],[0,0,0,1,1,2,0,3,0,0,0],[0,0,0,0,0,0,0,0,0,0,0]],"euro2024":[[0,0,1,0,3,2,3,0,0,0,0],[0,0,1,2,5,7,6,2,0,0,0],[0,0,5,0,8,4,3,2,3,0,0],[0,1,0,3,4,4,1,0,1,0,0],[0,1,1,1,3,2,3,1,0,1,0],[0,1,0,1,1,1,1,2,2,0,0],[0,0,0,0,1,0,0,2,1,0,0],[0,0,0,0,0,1,0,0,0,0,0]]}'></div>
+          <figcaption id="golNot" aria-live="polite">Beş turnuvada 570 gol, penaltılar hariç. Sütun uzadıkça o bölgeden daha çok gol gelmiş.</figcaption>
+        </figure>
+      </div>
+      <div class="kapsayici turnuva-sec" role="group" aria-label="Gol haritasının turnuvası">
+        <button type="button" aria-pressed="true" data-turnuva="hepsi">Hepsi</button>
+        <button type="button" aria-pressed="false" data-turnuva="dk2022">Dünya Kupası 2022</button>
+        <button type="button" aria-pressed="false" data-turnuva="dk2018">Dünya Kupası 2018</button>
+        <button type="button" aria-pressed="false" data-turnuva="euro2024">EURO 2024</button>
+        <button type="button" aria-pressed="false" data-turnuva="euro2020">EURO 2020</button>
+        <button type="button" aria-pressed="false" data-turnuva="copa2024">Copa América 2024</button>
       </div>
     </section>
 
-    <section class="koyu bolumler">
-      <div class="kapsayici">
-        <h2>Altı bölüm, altı soru</h2>
-        <div class="bolumler-duzen">
-          <div class="bolum-sec" role="group" aria-label="Uygulamanın bölümleri">
-          <button type="button" aria-pressed="true" data-hedef="mac" data-soru="Bu maç neden böyle bitti?" data-metin="Şutlar, pas ağı, dizilişler ve her şut anında sahadaki oyuncuların yeri" data-gorsel="gorseller/mac.webp?v=10" data-alt="2022 finalinde Arjantin’in şutları ve Di María’nın gol anındaki oyuncu dizilişi">Maç</button>
-          <button type="button" aria-pressed="false" data-hedef="oyuncular" data-soru="Mevkisinin neresinde?" data-metin="Oyuncunun değerlerini aynı mevkide oynayanlarla kıyaslayan profil, benzer oyuncu arama ve PDF rapor" data-gorsel="gorseller/oyuncular.webp?v=10" data-alt="Messi’nin profili: mevkisine göre yüzdelikler ve şut haritası">Oyuncular</button>
-          <button type="button" aria-pressed="false" data-hedef="takimlar" data-soru="Bu takım nasıl oynuyor?" data-metin="İki takım aynı radarda ve maç başına değerleriyle yan yana" data-gorsel="gorseller/takimlar.webp?v=10" data-alt="Arjantin ve Fransa radar grafiğinde karşılaştırılıyor">Takımlar</button>
-          <button type="button" aria-pressed="false" data-hedef="taktik" data-soru="Kim, mevkisinde öne çıkıyor?" data-metin="Dört oyuncu grubu için hazır grafikler. Eksenlerini sizin seçtiğiniz bir grafik de var." data-gorsel="gorseller/taktik.webp?v=10" data-alt="Hücumcular için gol ve xG dağılım grafiği">Taktik</button>
-          <button type="button" aria-pressed="false" data-hedef="genel-bakis" data-soru="Turnuvada neler oldu?" data-metin="Takımların ürettiği ve izin verdiği pozisyonlar, öne çıkan oyuncular tek ekranda" data-gorsel="gorseller/genel-bakis.webp?v=10" data-alt="2022 Dünya Kupası özet ekranı">Genel bakış</button>
-          <button type="button" aria-pressed="false" data-hedef="yontem" data-soru="Bu sayılara güvenebilir miyim?" data-metin="Modelin ne kadar tuttuğu ve her sayının nasıl hesaplandığı açıkça yazar" data-gorsel="gorseller/yontem.webp?v=10" data-alt="xG modelinin doğruluk tablosu ve ayar grafiği">Yöntem</button>
-          </div>
-          <div class="figur"><div id="katmanFigur" data-hairline aria-hidden="true"></div></div>
-          <div class="vitrin-metin" aria-live="polite">
-            <h3 id="tahtaSoru">Bu maç neden böyle bitti?</h3>
-            <p id="tahtaMetin">Şutlar, pas ağı, dizilişler ve her şut anında sahadaki oyuncuların yeri</p>
-            <a id="tahtaBag" href="uygulama.html#mac">Maç bölümünü gezin</a>
-          </div>
-        </div>
-        <div class="pencere"><img id="tahtaGorsel" src="gorseller/mac.webp?v=10" width="1610" height="1300" alt="2022 finalinde Arjantin’in şutları ve Di María’nın gol anındaki oyuncu dizilişi"></div>
+
+    <section class="kapsayici satir">
+      <div>
+        <h2>Bu maç neden böyle bitti?</h2>
+        <p>Şutlar, pas ağı, dizilişler ve her şut anında sahadaki oyuncuların yeri.</p>
+        <a href="uygulama.html#mac">Maç bölümünü gezin</a>
       </div>
+      <a class="ekran" href="uygulama.html#mac" tabindex="-1" aria-hidden="true"><img src="gorseller/mac.webp?v=11" width="1610" height="1300" alt=""></a>
+    </section>
+    <section class="kapsayici satir">
+      <div>
+        <h2>Mevkisinin neresinde?</h2>
+        <p>Oyuncunun değerlerini aynı mevkide oynayanlarla kıyaslayan profil, benzer oyuncu arama ve PDF rapor.</p>
+        <a href="uygulama.html#oyuncular">Oyuncular bölümünü gezin</a>
+      </div>
+      <a class="ekran" href="uygulama.html#oyuncular" tabindex="-1" aria-hidden="true"><img src="gorseller/oyuncular.webp?v=11" width="1610" height="1300" alt="" loading="lazy"></a>
+    </section>
+    <section class="kapsayici satir">
+      <div>
+        <h2>Turnuvadan turnuvaya ne değişti?</h2>
+        <p>Bir oyuncunun, takımın ya da bütün turnuvanın beş turnuva boyunca nasıl değiştiği.</p>
+        <a href="uygulama.html#turnuvalar">Turnuvalar bölümünü gezin</a>
+      </div>
+      <a class="ekran" href="uygulama.html#turnuvalar" tabindex="-1" aria-hidden="true"><img src="gorseller/turnuvalar.webp?v=11" width="1060" height="1020" alt="" loading="lazy"></a>
+    </section>
+    <section class="kapsayici uc-bolum">
+      <a href="uygulama.html#takimlar"><span class="ekran"><img src="gorseller/takimlar.webp?v=11" width="1610" height="1300" loading="lazy" alt=""></span><h3>Bu takım nasıl oynuyor?</h3><p>İki takım aynı radarda ve maç başına değerleriyle yan yana</p></a>
+      <a href="uygulama.html#taktik"><span class="ekran"><img src="gorseller/taktik.webp?v=11" width="1610" height="1300" loading="lazy" alt=""></span><h3>Kim, mevkisinde öne çıkıyor?</h3><p>Dört oyuncu grubu için hazır grafikler. Eksenlerini sizin seçtiğiniz bir grafik de var.</p></a>
+      <a href="uygulama.html#yontem"><span class="ekran"><img src="gorseller/yontem.webp?v=11" width="1610" height="1300" loading="lazy" alt=""></span><h3>Bu sayılara güvenebilir miyim?</h3><p>Modelin ne kadar tuttuğu ve her sayının nasıl hesaplandığı açıkça yazar</p></a>
     </section>
 
     <section class="kapsayici video-genis">
@@ -85,13 +99,13 @@
         <h2>45 saniyede uygulama</h2>
         <p>Turnuva özetinden takım karşılaştırmasına kadar, uygulamanın kendi ekranlarıyla kısa bir tur. Video sessizdir.</p>
       </div>
-      <video controls muted playsinline preload="none" width="1920" height="1080" poster="gorseller/tanitim-tr.webp?v=10" src="tanitim-tr.mp4?v=10" aria-label="Uygulamanın tanıtım videosu"></video>
+      <video controls muted playsinline preload="none" width="1920" height="1080" poster="gorseller/tanitim-tr.webp?v=11" src="tanitim-tr.mp4?v=11" aria-label="Uygulamanın tanıtım videosu"></video>
     </section>
 
     <section class="koyu duello">
       <div class="kapsayici duello-duzen">
         <div>
-          <h2>Messi mi, Mbappé mi?</h2>
+          <h2>İki oyuncuyu yan yana koyun</h2>
           <p>319 oyuncudan ikisini seçin, dokuz ölçütte yan yana görün.</p>
           <a class="dugme" href="karsilastir.html">Oyuncuları karşılaştırın</a>
         </div>
@@ -102,30 +116,17 @@
       </div>
     </section>
 
-    <section class="koyu gol">
-      <div class="kapsayici gol-metin">
-        <h2>Bir final nasıl döndü?</h2>
-        <p>2022 finalini şutlar, gol beklentisi ve pas ağlarıyla baştan sona okuyun.</p>
-        <a class="dugme" href="final-2022.html">Finali okuyun</a>
-      </div>
-      <svg class="sahne" viewBox="0 13 124 68" role="img" aria-label="Arjantin’in 2022 finalindeki ikinci golü: Molina, Mac Allister, Messi, Álvarez ve yine Mac Allister’den geçen top Di María’da gole dönüşüyor">
-          <defs><linearGradient id="solma"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff"/></linearGradient><mask id="sahneMaske" maskUnits="userSpaceOnUse" x="0" y="0" width="124" height="82"><rect width="124" height="82" fill="url(#solma)"/></mask></defs>
-          <g class="cizgi" mask="url(#sahneMaske)"><path d="M0 0H120V80H0ZM60 0V80M120 18H102V62H120M120 30H114V50H120M120 36H122V44H120M102 32.7A10 10 0 0 0 102 47.3"/><circle cx="60" cy="40" r="10"/></g><path class="gol-pas" pathLength="1" d="M25.9 71.8L41.7 59.1L53 61.8L62.9 68.2L99.3 54.9L111.8 32.1"/><path class="gol-sut" pathLength="1" d="M111.8 32.1L120 41.7"/><g class="dokunus" style="--i:0"><circle cx="25.9" cy="71.8" r="1.1"/><text x="25.9" y="71.8" class="alt">Molina</text></g><g class="dokunus" style="--i:1"><circle cx="41.7" cy="59.1" r="1.1"/><text x="41.7" y="59.1" class="ust">Mac Allister</text></g><g class="dokunus" style="--i:2"><circle cx="53" cy="61.8" r="1.1"/><text x="53" y="61.8" class="ust messi">Messi</text></g><g class="dokunus" style="--i:3"><circle cx="62.9" cy="68.2" r="1.1"/><text x="62.9" y="68.2" class="alt">Álvarez</text></g><g class="dokunus" style="--i:4"><circle cx="99.3" cy="54.9" r="1.1"/><text x="99.3" y="54.9" class="alt">Mac Allister</text></g><g class="dokunus son" style="--i:5"><circle cx="111.8" cy="32.1" r="1.1"/><text x="111.8" y="32.1" class="ust">Di María</text></g>
-        </svg>
-      <p class="kapsayici sahne-not">Di María’nın 2022 finalindeki golü: on saniyede beş pas, çizgi gerçek maç verisinden</p>
-    </section>
-
     <section class="kapsayici tuyo-sayi">
       <div class="iki-uc">
         <h2>Modern futboldan küçük tüyolar</h2>
-        <p>Bir sonraki maçı izlerken işinize yarayacak altı fikir. Sayılar 2022 Dünya Kupası’nın 64 maçından.</p>
+        <p>Bir sonraki maçı izlerken işinize yarayacak fikirler. Sayılar beş turnuvanın 262 maçından.</p>
       </div>
       <ul>
-        <li><a href="modern-futbol.html#ceza-sahasi"><strong>140</strong><h3>Ceza sahasına girmeden gol zor</h3><p>152 golün 140’ı ceza sahasının içinden geldi</p></a></li>
-        <li><a href="modern-futbol.html#yari-koridor"><strong>282</strong><h3>Yarı koridor savunmayı ikilemde bırakır</h3><p>Son paslar en çok merkezle kanadın arasından çıktı: 282 pas</p></a></li>
-        <li><a href="modern-futbol.html#duran-top"><strong>46</strong><h3>Duran toplar maç kazandırır</h3><p>152 golün 46’sı korner ya da serbest vuruşla başladı</p></a></li>
+        <li><a href="modern-futbol.html#ceza-sahasi"><strong>492</strong><h3>Ceza sahasına girmeden gol zor</h3><p>Penaltılar dışındaki 570 golün 492’si ceza sahasının içinden geldi</p></a></li>
+        <li><a href="uygulama.html#turnuvalar"><strong>118</strong><h3>Kafa golü hâlâ büyük silah</h3><p>Aynı 570 golün 118’i kafayla atıldı, yaklaşık her beş golden biri</p></a></li>
+        <li><a href="modern-futbol.html#ppda"><strong>9,9</strong><h3>Presin yoğunluğu ölçülebilir</h3><p>En yoğun pres EURO 2020’deki İspanya’nındı. Rakip, müdahale başına ortalama 9,9 pas yapabildi.</p></a></li>
       </ul>
-      <p class="alt-dugme"><a class="dugme" href="modern-futbol.html">Altı tüyoyu da okuyun</a> <a class="yan-bag" href="modern-futbol.html#tarihce">Modern futbolun kısa tarihi</a></p>
+      <p class="alt-dugme"><a class="dugme" href="modern-futbol.html">Bütün tüyoları okuyun</a> <a class="yan-bag" href="modern-futbol.html#tarihce">Modern futbolun kısa tarihi</a></p>
     </section>
 
     <section class="mevki-bant">
@@ -139,19 +140,23 @@
       </div>
     </section>
 
-    <section class="kapsayici kaynak">
-      <div>
-        <h2>Veri nereden geliyor?</h2>
-        <p>Uygulama, StatsBomb’un herkese açık maç kayıtlarını kullanır. Her pas, şut, pres ve ikili mücadele, saha üzerindeki yeriyle birlikte tek tek kayıtlıdır.</p>
-        <p><a href="nasil-calisir.html">Ham veriden ekrana giden yolu görün</a></p>
+    <section class="sari-alan">
+      <div class="kapsayici">
+        <div class="iki-uc">
+          <h2>5 turnuva, 262 maç</h2>
+          <div>
+            <p>Uygulama, StatsBomb’un herkese açık maç kayıtlarını kullanır. Her pas, şut, pres ve ikili mücadele, saha üzerindeki yeriyle birlikte tek tek kayıtlıdır.</p>
+            <p><a href="nasil-calisir.html">Ham veriden ekrana giden yolu görün</a></p>
+          </div>
+        </div>
+        <ul class="turnuva-liste">
+          <li>Dünya Kupası 2022 <span>64 maç</span></li>
+          <li>Dünya Kupası 2018 <span>64 maç</span></li>
+          <li>EURO 2024 <span>51 maç</span></li>
+          <li>EURO 2020 <span>51 maç</span></li>
+          <li>Copa América 2024 <span>32 maç</span></li>
+        </ul>
       </div>
-      <ul class="turnuva-liste">
-        <li>Dünya Kupası 2022 <span>64 maç</span></li>
-        <li>Dünya Kupası 2018 <span>64 maç</span></li>
-        <li>EURO 2024 <span>51 maç</span></li>
-        <li>EURO 2020 <span>51 maç</span></li>
-        <li>Copa América 2024 <span>32 maç</span></li>
-      </ul>
     </section>
   </main>
 
@@ -160,9 +165,10 @@
       <a class="alt-ad" href="./">FC StreamAnalytics Pro</a>
       <nav class="alt-menu" aria-label="Alt menü">
         <a href="uygulama.html">Uygulama</a>
-        <a href="final-2022.html">Final analizi</a>
+        <a href="uygulama.html#turnuvalar">Turnuvalar</a>
         <a href="karsilastir.html">Karşılaştır</a>
         <a href="modern-futbol.html">Modern futbol</a>
+        <a href="final-2022.html">Örnek maç analizi</a>
         <a href="test.html">Hangi mevkisin?</a>
         <a href="nasil-calisir.html">Nasıl çalışır</a>
         <a href="kurulum.html">Kurulum</a>
@@ -176,8 +182,7 @@
     </div>
   </footer>
 
-  <script src="site.js?v=10"></script>
-  <script src="ana-figurler.js?v=10"></script>
-  <script src="ana-sayfa.js?v=10"></script>
+  <script src="site.js?v=11"></script>
+  <script src="ana-figurler.js?v=11"></script>
 </body>
 </html>

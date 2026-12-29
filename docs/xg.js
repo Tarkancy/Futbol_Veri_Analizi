@@ -40,11 +40,11 @@ function xgHesapla(x, y) {
 
 // Tıklanabilir saha. Kale yukarıda: ekranda yatay eksen Y, dikey eksen 120 - X.
 const BANTLAR = [
-  { ust: 0.05, renk: [232, 222, 200] },
-  { ust: 0.10, renk: [219, 193, 157] },
-  { ust: 0.20, renk: [194, 151, 107] },
-  { ust: 0.40, renk: [156, 104, 60] },
-  { ust: 1.01, renk: [110, 66, 35] }
+  { ust: 0.05, renk: [238, 241, 216] },
+  { ust: 0.10, renk: [244, 222, 132] },
+  { ust: 0.20, renk: [201, 190, 60] },
+  { ust: 0.40, renk: [95, 148, 71] },
+  { ust: 1.01, renk: [28, 106, 73] }
 ];
 
 function xgAlaniniBoya() {
@@ -57,7 +57,7 @@ function xgAlaniniBoya() {
     const x = 120 - ((satir + 0.5) / tuval.height * 63 - 3);
     for (let sutun = 0; sutun < tuval.width; sutun++) {
       const y = (sutun + 0.5) / tuval.width * 80;
-      let renk = [245, 239, 230];
+      let renk = [250, 251, 247];
       if (x < 120) {
         const xg = xgHesapla(x, y).xg;
         renk = BANTLAR.find(function (b) { return xg < b.ust; }).renk;
