@@ -101,6 +101,73 @@
       </section>
       <div class="ekran-sekme" role="tablist" aria-label="Home page sections"><button type="button" role="tab" id="sekme-giris" aria-controls="giris" aria-selected="true">Start</button><button type="button" role="tab" id="sekme-sut" aria-controls="sut" aria-selected="false" tabindex="-1">Shoot</button><button type="button" role="tab" id="sekme-golIzle" aria-controls="golIzle" aria-selected="false" tabindex="-1">Goals</button><button type="button" role="tab" id="sekme-ikili" aria-controls="ikili" aria-selected="false" tabindex="-1">Compare</button><button type="button" role="tab" id="sekme-ekran" aria-controls="ekran" aria-selected="false" tabindex="-1">The app</button></div>
     </div>
+    <a class="devam" href="#video">Intro video and details <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M6 1V11M2 7L6 11L10 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+    <section class="kapsayici bilgi video-bilgi" id="video">
+      <div class="iki-uc">
+        <h2>The app in 45 seconds</h2>
+        <p>A short tour on the app’s own screens, from the tournament summary to the team comparison. The video has no sound.</p>
+      </div>
+      <video id="tanitim" controls muted playsinline preload="none" width="1920" height="1080" poster="../gorseller/tanitim-en.webp?v=12" src="../tanitim-en.mp4?v=12" aria-label="App introduction video"></video>
+    </section>
+
+    <section class="kapsayici bilgi" id="bilgi">
+      <div class="iki-uc">
+        <h2>The app has seven sections</h2>
+        <p>FC StreamAnalytics Pro is a computer engineering graduation project. Each section answers one question.</p>
+      </div>
+      <ul class="bolum-liste">
+        <li><a href="uygulama.html#mac"><strong>Match</strong><span>Why did this match end this way?</span><span>Shots, pass network, line-ups and where every player stood at the moment of each shot</span></a></li>
+        <li><a href="uygulama.html#oyuncular"><strong>Players</strong><span>How do they rank in their position?</span><span>Comparison with players in the same position, similar player search and a PDF report</span></a></li>
+        <li><a href="uygulama.html#turnuvalar"><strong>Tournaments</strong><span>What changed from one tournament to the next?</span><span>How a player or a team changed over five tournaments</span></a></li>
+        <li><a href="uygulama.html#takimlar"><strong>Teams</strong><span>How does this team play?</span><span>Two teams on one radar, side by side with their per-match values</span></a></li>
+        <li><a href="uygulama.html#taktik"><strong>Tactics</strong><span>Who stands out in their position?</span><span>Ready-made charts for four player groups, and one chart whose axes you choose</span></a></li>
+        <li><a href="uygulama.html#genel-bakis"><strong>Overview</strong><span>What happened in the tournament?</span><span>The chances teams created and allowed, and the standout players</span></a></li>
+        <li><a href="uygulama.html#yontem"><strong>Method</strong><span>Can I trust these numbers?</span><span>How accurate the model is and how each number is calculated</span></a></li>
+      </ul>
+    </section>
+
+    <section class="kapsayici bilgi veri-bilgi">
+      <div>
+        <h2>Where do the numbers come from?</h2>
+        <h3>Match records</h3>
+        <p>From the data StatsBomb shares for free. It records where and when each pass and shot happened, and how it ended.</p>
+        <h3>Chance of a goal (xG)</h3>
+        <p>The project’s own model works it out. It was trained on 6,347 shots and 570 goals, and looks at distance, angle, the defenders in the way and where the goalkeeper stands.</p>
+        <h3>How reliable is it?</h3>
+        <p>Given one goal and one missed shot, the model rates the goal higher 78 times out of 100. For StatsBomb’s own model the figure is 80.</p>
+        <p class="bilgi-bag"><a href="nasil-calisir.html">See the steps of the calculation</a></p>
+      </div>
+      <div class="turnuva-kutu">
+        <table class="turnuva-tablo">
+          <caption>5 tournaments, 262 matches</caption>
+          <thead><tr><th scope="col">Tournament</th><th scope="col">Matches</th><th scope="col">Teams</th><th scope="col">Champion</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">World Cup 2022</th><td>64</td><td>32</td><td>Argentina</td></tr>
+            <tr><th scope="row">World Cup 2018</th><td>64</td><td>32</td><td>France</td></tr>
+            <tr><th scope="row">EURO 2024</th><td>51</td><td>24</td><td>Spain</td></tr>
+            <tr><th scope="row">EURO 2020</th><td>51</td><td>24</td><td>Italy</td></tr>
+            <tr><th scope="row">Copa América 2024</th><td>32</td><td>16</td><td>Argentina</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="koyu bilgi kur-bilgi">
+      <div class="kapsayici">
+        <div class="iki-uc">
+          <h2>Installed in four steps</h2>
+          <p>It is free and needs no account. The tournament tables come with the project, and the details of a match download the first time you open it.</p>
+        </div>
+        <ol class="kur-adim">
+          <li><h3>Install Python</h3><p>Python 3.12 or later is enough</p></li>
+          <li><h3>Download the project</h3><p>Download the zip file and extract it to a folder</p></li>
+          <li><h3>Install the packages</h3><p>Run one command in the folder</p></li>
+          <li><h3>Start it</h3><p>The app opens in your browser</p></li>
+        </ol>
+        <div class="eylem"><a class="dugme" href="kurulum.html">Install the app</a><a class="dugme ikincil" href="iletisim.html">Ask a question</a></div>
+      </div>
+    </section>
   </main>
 
   <footer class="alt-bilgi">

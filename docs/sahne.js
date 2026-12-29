@@ -50,4 +50,15 @@
       });
     });
   });
+
+  // Sessiz tanıtım videosu ilk kez görününce başlar, sonrası ziyaretçinin elinde
+  const video = document.getElementById('tanitim');
+  if (video && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const g = new IntersectionObserver(function (o) {
+      if (!o[0].isIntersecting) return;
+      g.disconnect();
+      if (video.paused && !video.currentTime) video.play().catch(function () { /* tarayıcı izin vermezse düğme durur */ });
+    }, { threshold: 0.6 });
+    g.observe(video);
+  }
 }());

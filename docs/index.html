@@ -101,6 +101,73 @@
       </section>
       <div class="ekran-sekme" role="tablist" aria-label="Ana sayfa bölümleri"><button type="button" role="tab" id="sekme-giris" aria-controls="giris" aria-selected="true">Giriş</button><button type="button" role="tab" id="sekme-sut" aria-controls="sut" aria-selected="false" tabindex="-1">Şut çek</button><button type="button" role="tab" id="sekme-golIzle" aria-controls="golIzle" aria-selected="false" tabindex="-1">Golü izle</button><button type="button" role="tab" id="sekme-ikili" aria-controls="ikili" aria-selected="false" tabindex="-1">Karşılaştır</button><button type="button" role="tab" id="sekme-ekran" aria-controls="ekran" aria-selected="false" tabindex="-1">Uygulama</button></div>
     </div>
+    <a class="devam" href="#video">Tanıtım videosu ve bilgiler <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M6 1V11M2 7L6 11L10 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+
+    <section class="kapsayici bilgi video-bilgi" id="video">
+      <div class="iki-uc">
+        <h2>45 saniyede uygulama</h2>
+        <p>Turnuva özetinden takım karşılaştırmasına kadar, uygulamanın kendi ekranlarıyla kısa bir tur. Video sessizdir.</p>
+      </div>
+      <video id="tanitim" controls muted playsinline preload="none" width="1920" height="1080" poster="gorseller/tanitim-tr.webp?v=12" src="tanitim-tr.mp4?v=12" aria-label="Uygulamanın tanıtım videosu"></video>
+    </section>
+
+    <section class="kapsayici bilgi" id="bilgi">
+      <div class="iki-uc">
+        <h2>Uygulamada yedi bölüm var</h2>
+        <p>FC StreamAnalytics Pro, bir bilgisayar mühendisliği bitirme projesi. Her bölümü tek bir soruyu yanıtlar.</p>
+      </div>
+      <ul class="bolum-liste">
+        <li><a href="uygulama.html#mac"><strong>Maç</strong><span>Bu maç neden böyle bitti?</span><span>Şutlar, pas ağı, dizilişler ve her şut anında sahadaki oyuncuların yeri</span></a></li>
+        <li><a href="uygulama.html#oyuncular"><strong>Oyuncular</strong><span>Mevkisinin neresinde?</span><span>Aynı mevkide oynayanlarla kıyaslama, benzer oyuncu arama ve PDF rapor</span></a></li>
+        <li><a href="uygulama.html#turnuvalar"><strong>Turnuvalar</strong><span>Turnuvadan turnuvaya ne değişti?</span><span>Bir oyuncunun ya da takımın beş turnuva boyunca nasıl değiştiği</span></a></li>
+        <li><a href="uygulama.html#takimlar"><strong>Takımlar</strong><span>Bu takım nasıl oynuyor?</span><span>İki takım aynı radarda ve maç başına değerleriyle yan yana</span></a></li>
+        <li><a href="uygulama.html#taktik"><strong>Taktik</strong><span>Kim, mevkisinde öne çıkıyor?</span><span>Dört oyuncu grubu için hazır grafikler, eksenlerini sizin seçtiğiniz bir grafik</span></a></li>
+        <li><a href="uygulama.html#genel-bakis"><strong>Genel bakış</strong><span>Turnuvada neler oldu?</span><span>Takımların ürettiği ve izin verdiği pozisyonlar, öne çıkan oyuncular</span></a></li>
+        <li><a href="uygulama.html#yontem"><strong>Yöntem</strong><span>Bu sayılara güvenebilir miyim?</span><span>Modelin ne kadar tuttuğu ve her sayının nasıl hesaplandığı</span></a></li>
+      </ul>
+    </section>
+
+    <section class="kapsayici bilgi veri-bilgi">
+      <div>
+        <h2>Sayılar nereden geliyor?</h2>
+        <h3>Maç kayıtları</h3>
+        <p>StatsBomb’un ücretsiz paylaştığı veriden. Her pasın ve şutun yeri, zamanı ve sonucu bu kayıtlarda yazar.</p>
+        <h3>Gol olasılığı (xG)</h3>
+        <p>Projenin kendi modeli hesaplar. Model 6.347 şut ve 570 golle eğitildi; kaleye uzaklığa, açıya, araya giren savunmacılara ve kalecinin yerine bakar.</p>
+        <h3>Ne kadar güvenilir?</h3>
+        <p>Modele bir gol ve bir kaçan şut verildiğinde, 100 seferin 78’inde gole daha yüksek olasılık verir. StatsBomb’un kendi modelinde bu sayı 80.</p>
+        <p class="bilgi-bag"><a href="nasil-calisir.html">Hesabın adımlarını görün</a></p>
+      </div>
+      <div class="turnuva-kutu">
+        <table class="turnuva-tablo">
+          <caption>5 turnuva, 262 maç</caption>
+          <thead><tr><th scope="col">Turnuva</th><th scope="col">Maç sayısı</th><th scope="col">Takım</th><th scope="col">Şampiyon</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Dünya Kupası 2022</th><td>64</td><td>32</td><td>Arjantin</td></tr>
+            <tr><th scope="row">Dünya Kupası 2018</th><td>64</td><td>32</td><td>Fransa</td></tr>
+            <tr><th scope="row">EURO 2024</th><td>51</td><td>24</td><td>İspanya</td></tr>
+            <tr><th scope="row">EURO 2020</th><td>51</td><td>24</td><td>İtalya</td></tr>
+            <tr><th scope="row">Copa América 2024</th><td>32</td><td>16</td><td>Arjantin</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="koyu bilgi kur-bilgi">
+      <div class="kapsayici">
+        <div class="iki-uc">
+          <h2>Dört adımda kurulur</h2>
+          <p>Ücretsizdir, hesap açmanız gerekmez. Turnuva tabloları projeyle birlikte gelir, bir maçın ayrıntısı ilk açılışta internetten iner.</p>
+        </div>
+        <ol class="kur-adim">
+          <li><h3>Python’u kurun</h3><p>Python 3.12 veya üstü yeterli</p></li>
+          <li><h3>Projeyi indirin</h3><p>Zip dosyasını indirip bir klasöre çıkarın</p></li>
+          <li><h3>Paketleri yükleyin</h3><p>Klasörde tek bir komut çalıştırın</p></li>
+          <li><h3>Başlatın</h3><p>Uygulama tarayıcınızda açılır</p></li>
+        </ol>
+        <div class="eylem"><a class="dugme" href="kurulum.html">Uygulamayı kurun</a><a class="dugme ikincil" href="iletisim.html">Soru sorun</a></div>
+      </div>
+    </section>
   </main>
 
   <footer class="alt-bilgi">
