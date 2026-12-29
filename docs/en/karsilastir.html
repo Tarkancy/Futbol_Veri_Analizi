@@ -20,7 +20,7 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=11">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css?v=11">
 </head>
 <body>
@@ -44,27 +44,27 @@
     <section class="koyu sayfa-bas">
       <div class="kapsayici">
         <h1>Put two players side by side</h1>
-        <p>Pick two of the 319 outfield players who played at least 180 minutes at the 2022 World Cup.</p>
+        <p>Pick two of the 319 outfield players with at least 180 minutes at the 2022 World Cup. You can search by name, country or position.</p>
         <div class="sayfa-ici" id="hazir" role="group" aria-label="Ready-made pairs"></div>
       </div>
     </section>
     <section class="kapsayici bolum kars" id="kars" data-veri="../oyuncular-2022.json?v=11">
       <div class="kars-secim">
-        <div class="form-alani a"><label for="oyuncuA">Player 1</label><select id="oyuncuA"></select></div>
-        <div class="form-alani b"><label for="oyuncuB">Player 2</label><select id="oyuncuB"></select></div>
+        <div class="form-alani a"><label for="oyuncuA">Player 1</label><div class="secici"><input id="oyuncuA" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="listeA" aria-describedby="bilgiA" autocomplete="off" spellcheck="false"><ul id="listeA" role="listbox" aria-label="Player 1" hidden></ul></div><p class="secici-bilgi" id="bilgiA"></p></div>
+        <div class="form-alani b"><label for="oyuncuB">Player 2</label><div class="secici"><input id="oyuncuB" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="listeB" aria-describedby="bilgiB" autocomplete="off" spellcheck="false"><ul id="listeB" role="listbox" aria-label="Player 2" hidden></ul></div><p class="secici-bilgi" id="bilgiB"></p></div>
       </div>
       <div class="kars-duzen">
         <svg id="radar" viewBox="-75 -62 150 124" role="img" aria-label="Radar chart of the two players. The values are in the table."></svg>
         <div>
           <table class="tablo kars-tablo">
-            <thead><tr><th scope="col">Measure</th><th scope="col" class="sayi" id="baslikA"></th><th scope="col" class="sayi" id="baslikB"></th></tr></thead>
+            <thead><tr><th scope="col" id="baslikA"></th><th scope="col">Measure</th><th scope="col" id="baslikB"></th></tr></thead>
             <tbody id="karsGovde"></tbody>
           </table>
           <button type="button" class="dugme" id="karsPaylas">Copy link</button>
           <span class="not" id="karsDurum" role="status"></span>
         </div>
       </div>
-      <p class="not">The radar shows each player’s rank within their own position: a value of 90 means higher than 90 per cent of the players in the same position. All measures except the rating are per 90 minutes. The rating is the minute-weighted average of the marks the app gives for each match. xG leaves out penalties. Goals do not include shoot-outs. Pressures and ball wins also depend on how much of the ball the team has. Data: StatsBomb.</p>
+      <p class="not">The radar and the bars show each player’s rank within their own position: a value of 90 means higher than 90 per cent of the players in the same position. All measures except the rating are per 90 minutes. The rating is the minute-weighted average of the marks the app gives for each match. xG leaves out penalties. Goals do not include shoot-outs. Pressures and ball wins also depend on how much of the ball the team has. Data: StatsBomb.</p>
     </section>
   </main>
 

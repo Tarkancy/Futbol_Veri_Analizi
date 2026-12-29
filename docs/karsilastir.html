@@ -20,7 +20,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=11">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
@@ -44,27 +44,27 @@
     <section class="koyu sayfa-bas">
       <div class="kapsayici">
         <h1>İki oyuncuyu yan yana koyun</h1>
-        <p>2022 Dünya Kupası’nda en az 180 dakika oynayan 319 saha oyuncusundan ikisini seçin.</p>
+        <p>2022 Dünya Kupası’nda en az 180 dakika oynayan 319 saha oyuncusundan ikisini seçin. Ada, ülkeye ya da mevkiye göre arayabilirsiniz.</p>
         <div class="sayfa-ici" id="hazir" role="group" aria-label="Hazır eşleşmeler"></div>
       </div>
     </section>
     <section class="kapsayici bolum kars" id="kars" data-veri="oyuncular-2022.json?v=11">
       <div class="kars-secim">
-        <div class="form-alani a"><label for="oyuncuA">1. oyuncu</label><select id="oyuncuA"></select></div>
-        <div class="form-alani b"><label for="oyuncuB">2. oyuncu</label><select id="oyuncuB"></select></div>
+        <div class="form-alani a"><label for="oyuncuA">1. oyuncu</label><div class="secici"><input id="oyuncuA" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="listeA" aria-describedby="bilgiA" autocomplete="off" spellcheck="false"><ul id="listeA" role="listbox" aria-label="1. oyuncu" hidden></ul></div><p class="secici-bilgi" id="bilgiA"></p></div>
+        <div class="form-alani b"><label for="oyuncuB">2. oyuncu</label><div class="secici"><input id="oyuncuB" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="listeB" aria-describedby="bilgiB" autocomplete="off" spellcheck="false"><ul id="listeB" role="listbox" aria-label="2. oyuncu" hidden></ul></div><p class="secici-bilgi" id="bilgiB"></p></div>
       </div>
       <div class="kars-duzen">
         <svg id="radar" viewBox="-75 -62 150 124" role="img" aria-label="İki oyuncunun radar grafiği. Değerler yandaki tabloda."></svg>
         <div>
           <table class="tablo kars-tablo">
-            <thead><tr><th scope="col">Ölçüt</th><th scope="col" class="sayi" id="baslikA"></th><th scope="col" class="sayi" id="baslikB"></th></tr></thead>
+            <thead><tr><th scope="col" id="baslikA"></th><th scope="col">Ölçüt</th><th scope="col" id="baslikB"></th></tr></thead>
             <tbody id="karsGovde"></tbody>
           </table>
           <button type="button" class="dugme" id="karsPaylas">Bağlantıyı kopyala</button>
           <span class="not" id="karsDurum" role="status"></span>
         </div>
       </div>
-      <p class="not">Radar, her oyuncunun kendi mevkisindeki sırasını gösterir: 90 değeri, aynı mevkideki oyuncuların yüzde 90’ından daha yüksek demektir. Puan dışındaki ölçütler 90 dakika başınadır. Puan, uygulamanın her maç için verdiği notun dakikaya göre ortalamasıdır. xG’ye penaltılar girmez. Goller seri penaltıları içermez. Pres ve top kazanma, takımın topa ne kadar sahip olduğuna da bağlıdır. Veri: StatsBomb.</p>
+      <p class="not">Radar ve çubuklar, her oyuncunun kendi mevkisindeki sırasını gösterir: 90 değeri, aynı mevkideki oyuncuların yüzde 90’ından daha yüksek demektir. Puan dışındaki ölçütler 90 dakika başınadır. Puan, uygulamanın her maç için verdiği notun dakikaya göre ortalamasıdır. xG’ye penaltılar girmez. Goller seri penaltıları içermez. Pres ve top kazanma, takımın topa ne kadar sahip olduğuna da bağlıdır. Veri: StatsBomb.</p>
     </section>
   </main>
 
