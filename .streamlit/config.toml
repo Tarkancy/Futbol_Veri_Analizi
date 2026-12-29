@@ -1,0 +1,26 @@
+[theme]
+base = "light"
+primaryColor = "#7A4E2D"
+backgroundColor = "#FBF8F3"
+secondaryBackgroundColor = "#F1EADF"
+textColor = "#242938"
+linkColor = "#7A4E2D"
+borderColor = "#DDD2C0"
+baseRadius = "8px"
+showWidgetBorder = true
+headingFont = "Newsreader:https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&display=swap, Georgia, serif"
+headingFontWeights = [500, 500, 500, 500, 500, 500]
+dataframeHeaderBackgroundColor = "#F1EADF"
+
+[theme.sidebar]
+backgroundColor = "#162447"
+secondaryBackgroundColor = "#22335E"
+textColor = "#F5EFE6"
+primaryColor = "#D9975F"
+borderColor = "#34456F"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

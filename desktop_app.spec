@@ -1,16 +1,32 @@
 # -*- mode: python ; coding: utf-8 -*-
+# Kullanım: python -m pip install pyinstaller, sonra python -m PyInstaller desktop_app.spec
+# Sonuç dist/desktop_app klasöründedir; klasörün tamamı taşınmalıdır.
+from PyInstaller.utils.hooks import collect_all, copy_metadata
 
+# Sayfaları Streamlit dosya olarak okur, PyInstaller içe aktardıklarını göremez
+datas = [('app.py', '.'), ('sayfalar', 'sayfalar'), ('veri', 'veri'), ('modeller', 'modeller'),
+         ('.streamlit/config.toml', '.streamlit')]
+binaries = []
+hiddenimports = ['data_loader', 'feature_engineering', 'matplotlib.backends.backend_pdf',
+                 *(f'futbol.{name}' for name in ('bicim', 'gezinme', 'grafik', 'izleme', 'olasilik', 'rapor',
+                                                 'tablolar', 'turnuvalar', 'xg', 'xt'))]
+for package in ('streamlit', 'plotly', 'statsbombpy'):
+    found = collect_all(package)
+    datas += found[0]
+    binaries += found[1]
+    hiddenimports += found[2]
+datas += copy_metadata('streamlit')
 
 a = Analysis(
     ['desktop_app.py'],
-    pathex=[],
-    binaries=[],
-    datas=[('app.py', '.'), ('xg_model.pkl', '.')],
-    hiddenimports=[],
+    pathex=['.'],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=[],
+    excludes=['sklearn', 'tkinter', 'pytest'],
     noarchive=False,
     optimize=0,
 )

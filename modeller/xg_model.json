@@ -1,0 +1,255 @@
+{
+  "intercept": -5.971029660017533,
+  "coefficients": {
+    "distance": -0.1377888562638591,
+    "log_distance": 1.9639555079196307,
+    "angle": 0.04823518398937247,
+    "header": -0.6500022150369835,
+    "under_pressure": -0.2931882381505416,
+    "first_time": 0.23082193600987175,
+    "volley": -0.46074049921259913,
+    "one_on_one": 0.43050685197999033,
+    "free_kick": 1.155662817763967,
+    "counter": 0.15390654253847758,
+    "defenders_in_line": -0.3521754792396672,
+    "defenders_near": -0.26906177768482603,
+    "keeper_to_goal": 0.08039419235107997,
+    "keeper_to_shot": -0.02738724875563764,
+    "keeper_in_line": -0.28329071407251577
+  },
+  "standardized": {
+    "distance": -1.1976386925485718,
+    "log_distance": 0.9296775765331629,
+    "angle": 0.7815681420695132,
+    "header": -0.25053323934576927,
+    "under_pressure": -0.12435344903391518,
+    "first_time": 0.10407655733691075,
+    "volley": -0.17947948055318594,
+    "one_on_one": 0.08672974263842188,
+    "free_kick": 0.22219242065557593,
+    "counter": 0.030561510216168,
+    "defenders_in_line": -0.34252890332635205,
+    "defenders_near": -0.24441782158785857,
+    "keeper_to_goal": 0.20736932621575319,
+    "keeper_to_shot": -0.23891086698431552,
+    "keeper_in_line": -0.05113369890390639
+  },
+  "penalty_rate": 0.6923,
+  "penalty_count": 91,
+  "post_shot": {
+    "intercept": -0.11644683648101117,
+    "coefficients": [
+      1.0011578744837368,
+      0.2099601165293364,
+      0.19333635827883822,
+      -0.8045579227743362,
+      0.4860592779578685
+    ],
+    "shifts": {
+      "dk2022": 0.09381446616799431,
+      "dk2018": -0.6480877858064832,
+      "euro2024": -0.19189161151847836,
+      "euro2020": 0.02948561151941038,
+      "copa2024": -0.04419989703122096
+    },
+    "evaluation": {
+      "sut": 1990,
+      "gol": 570,
+      "modeller": {
+        "Yalnız xG": {
+          "auc": 0.736,
+          "log_loss": 0.5232,
+          "brier": 0.1735,
+          "toplam_xg": 568.2
+        },
+        "xG ve kaledeki yer": {
+          "auc": 0.831,
+          "log_loss": 0.457,
+          "brier": 0.1479,
+          "toplam_xg": 612.5
+        }
+      },
+      "turnuvalar": {
+        "dk2022": {
+          "Yalnız xG": {
+            "auc": 0.75,
+            "log_loss": 0.5396,
+            "brier": 0.1819,
+            "toplam_xg": 140.5
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.839,
+            "log_loss": 0.4695,
+            "brier": 0.1529,
+            "toplam_xg": 137.4
+          }
+        },
+        "dk2018": {
+          "Yalnız xG": {
+            "auc": 0.732,
+            "log_loss": 0.5225,
+            "brier": 0.1716,
+            "toplam_xg": 134.7
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.803,
+            "log_loss": 0.5142,
+            "brier": 0.1697,
+            "toplam_xg": 179.1
+          }
+        },
+        "euro2024": {
+          "Yalnız xG": {
+            "auc": 0.721,
+            "log_loss": 0.4973,
+            "brier": 0.1629,
+            "toplam_xg": 115.0
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.835,
+            "log_loss": 0.4192,
+            "brier": 0.133,
+            "toplam_xg": 113.5
+          }
+        },
+        "euro2020": {
+          "Yalnız xG": {
+            "auc": 0.75,
+            "log_loss": 0.5283,
+            "brier": 0.1745,
+            "toplam_xg": 112.7
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.861,
+            "log_loss": 0.442,
+            "brier": 0.141,
+            "toplam_xg": 118.2
+          }
+        },
+        "copa2024": {
+          "Yalnız xG": {
+            "auc": 0.718,
+            "log_loss": 0.5274,
+            "brier": 0.1772,
+            "toplam_xg": 65.2
+          },
+          "xG ve kaledeki yer": {
+            "auc": 0.862,
+            "log_loss": 0.4106,
+            "brier": 0.1326,
+            "toplam_xg": 64.3
+          }
+        }
+      }
+    },
+    "penalty_rate": 0.7683
+  },
+  "evaluation": {
+    "sut": 6347,
+    "gol": 570,
+    "modeller": {
+      "Yalnız mesafe ve açı": {
+        "auc": 0.731,
+        "log_loss": 0.2725,
+        "brier": 0.0758,
+        "toplam_xg": 569.5
+      },
+      "Yeni model": {
+        "auc": 0.783,
+        "log_loss": 0.2533,
+        "brier": 0.0708,
+        "toplam_xg": 570.8
+      },
+      "StatsBomb xG": {
+        "auc": 0.798,
+        "log_loss": 0.2444,
+        "brier": 0.0678,
+        "toplam_xg": 585.4
+      }
+    },
+    "turnuvalar": {
+      "dk2022": {
+        "sut": 1430,
+        "gol": 152,
+        "auc": 0.807,
+        "log_loss": 0.2771,
+        "brier": 0.0804,
+        "toplam_xg": 131.8
+      },
+      "dk2018": {
+        "sut": 1638,
+        "gol": 135,
+        "auc": 0.77,
+        "log_loss": 0.2404,
+        "brier": 0.0653,
+        "toplam_xg": 152.7
+      },
+      "euro2024": {
+        "sut": 1304,
+        "gol": 98,
+        "auc": 0.767,
+        "log_loss": 0.2316,
+        "brier": 0.0631,
+        "toplam_xg": 109.3
+      },
+      "euro2020": {
+        "sut": 1234,
+        "gol": 122,
+        "auc": 0.789,
+        "log_loss": 0.2655,
+        "brier": 0.0747,
+        "toplam_xg": 114.1
+      },
+      "copa2024": {
+        "sut": 741,
+        "gol": 63,
+        "auc": 0.777,
+        "log_loss": 0.2534,
+        "brier": 0.0719,
+        "toplam_xg": 62.8
+      }
+    },
+    "kalibrasyon": [
+      {
+        "tahmin": 0.0128,
+        "gercek": 0.0189,
+        "sut": 794
+      },
+      {
+        "tahmin": 0.0244,
+        "gercek": 0.0328,
+        "sut": 793
+      },
+      {
+        "tahmin": 0.0345,
+        "gercek": 0.029,
+        "sut": 793
+      },
+      {
+        "tahmin": 0.0465,
+        "gercek": 0.0327,
+        "sut": 794
+      },
+      {
+        "tahmin": 0.0623,
+        "gercek": 0.058,
+        "sut": 793
+      },
+      {
+        "tahmin": 0.0865,
+        "gercek": 0.0832,
+        "sut": 793
+      },
+      {
+        "tahmin": 0.1337,
+        "gercek": 0.1425,
+        "sut": 793
+      },
+      {
+        "tahmin": 0.3187,
+        "gercek": 0.3212,
+        "sut": 794
+      }
+    ]
+  }
+}
