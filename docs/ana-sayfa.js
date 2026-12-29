@@ -14,6 +14,7 @@ function bolumSec(dugme) {
   bag.href = 'uygulama.html#' + dugme.dataset.hedef;
   const ad = dugme.textContent.trim();
   bag.textContent = document.documentElement.lang === 'en' ? 'Explore ' + ad : ad + ' bölümünü gezin';
+  document.dispatchEvent(new CustomEvent('bolumsecildi', { detail: dugme }));
 }
 
 tahtaDugmeleri.forEach(function (dugme) {
