@@ -28,5 +28,6 @@ const dilBag = document.getElementById('dilBag');
 if (dilBag) {
   dilBag.addEventListener('click', function () {
     dilBag.search = location.search;
+    dilBag.hash = location.hash;
   });
 }

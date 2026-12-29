@@ -41,85 +41,66 @@
   </header>
 
   <main>
-    <section class="acilis">
-      <picture class="acilis-foto"><source media="(max-width: 760px)" srcset="../gorseller/acilis-kucuk.webp?v=12"><img src="../gorseller/acilis.webp?v=12" width="1800" height="1201" alt="The legs of two footballers chasing an orange ball in the rain" fetchpriority="high"></picture>
-      <div class="kapsayici acilis-metin">
-        <h1>Read football through data</h1>
-        <p>A football analysis app that brings matches, players, teams and tactics together</p>
-        <div class="eylem"><a class="dugme" href="kurulum.html">Install the app</a><a class="dugme ikincil" href="#sut">Take a shot</a></div>
-        <p class="kapsam">5 tournaments and 262 matches, from StatsBomb open data</p>
-      </div>
-      <div class="kapsayici acilis-ekran"><a href="uygulama.html" aria-label="Go to the app tour"><img src="../gorseller/acilis-ekran.webp?v=12" width="1610" height="860" alt="Spain’s shots in the EURO 2024 final and the player positions at the moment of Oyarzabal’s goal"></a></div>
-    </section>
-
-    <section class="koyu sut" id="sut">
-      <div class="kapsayici sut-ust">
-        <h2>Take the shot yourself</h2>
-        <p>Tap a spot on the pitch, then shoot. A model trained on 6,347 real shots works out the chance of a goal.</p>
-      </div>
-      <canvas id="sutTuval" tabindex="0" role="img" aria-label="A pitch facing the goal. Arrow keys move the ball, Enter shoots." aria-describedby="sutBaslik sutMetin"></canvas>
-      <div class="kapsayici sut-alt">
-        <div class="sut-kumanda">
+    <div class="tek-ekran">
+      <noscript><style>.panel[hidden] { display: grid !important; } .ekran-sekme { display: none; }</style></noscript>
+      <section class="panel koyu giris" id="giris" role="tabpanel" aria-labelledby="sekme-giris">
+        <picture class="giris-foto"><source media="(max-width: 760px)" srcset="../gorseller/acilis-kucuk.webp?v=12"><img src="../gorseller/acilis.webp?v=12" width="1800" height="1201" alt="The legs of two footballers chasing an orange ball in the rain" fetchpriority="high"></picture>
+        <div class="kapsayici giris-metin">
+          <h1>Read football through data</h1>
+          <p>A football analysis app that brings matches, players, teams and tactics together</p>
+          <div class="eylem"><a class="dugme" href="#sut" data-ac="sut">Take a shot</a><a class="dugme ikincil" href="kurulum.html">Install the app</a></div>
+          <p class="kapsam">5 tournaments and 262 matches, from StatsBomb open data</p>
+        </div>
+      </section>
+      <section class="panel koyu ikiye sut" id="sut" role="tabpanel" aria-labelledby="sekme-sut" hidden>
+        <div class="yan">
+          <h2>Take the shot yourself</h2>
+          <p class="yan-metin">Tap a spot on the pitch, then shoot. A model trained on 6,347 real shots works out the chance of a goal.</p>
+          <div class="sut-sonuc" id="sutSonuc" aria-live="polite"><strong id="sutOran"></strong><div><h3 id="sutBaslik">Ready</h3><p id="sutMetin">Guess first, then shoot</p></div></div>
           <div class="sut-savunma" role="group" aria-label="Defenders in front of the ball"><span>Defenders in front of the ball</span><button type="button" aria-pressed="false" data-savunmaci="0">0</button><button type="button" aria-pressed="true" data-savunmaci="1">1</button><button type="button" aria-pressed="false" data-savunmaci="2">2</button><button type="button" aria-pressed="false" data-savunmaci="3">3</button></div>
           <div class="eylem"><button type="button" class="dugme" id="sutCek">Shoot</button><button type="button" class="dugme ikincil" id="sutYuz">Try it 100 times</button></div>
+          <p class="sut-skor" id="sutSkor">Your goals are counted here</p>
         </div>
-        <div class="sut-sonuc" id="sutSonuc" aria-live="polite"><strong id="sutOran"></strong><div><h3 id="sutBaslik">Ready</h3><p id="sutMetin">Guess first, then shoot</p></div></div>
-        <p class="sut-skor" id="sutSkor">Your goals are counted here</p>
-      </div>
-    </section>
-
-    <section class="kapsayici gol-izle" id="golIzle">
-      <div class="iki-uc">
-        <h2>Watch the goal, pass by pass</h2>
-        <p>Five goals from five tournaments. The place and time of each pass come from real match records.</p>
-      </div>
-      <div class="gol-sec" role="group" aria-label="Goals"><button type="button" aria-pressed="true" data-gol="dk2018"><strong>Chadli</strong> <span>World Cup 2018</span></button><button type="button" aria-pressed="false" data-gol="dk2022"><strong>Richarlison</strong> <span>World Cup 2022</span></button><button type="button" aria-pressed="false" data-gol="euro2024"><strong>Oyarzabal</strong> <span>EURO 2024</span></button><button type="button" aria-pressed="false" data-gol="euro2020"><strong>Locatelli</strong> <span>EURO 2020</span></button><button type="button" aria-pressed="false" data-gol="copa2024"><strong>Lautaro</strong> <span>Copa América 2024</span></button></div>
-      <div class="gol-duzen">
-        <div class="gol-saha"><svg viewBox="-2 -4 127 88" role="img" aria-label="The passes before the goal on the pitch. The list alongside gives the order."></svg></div>
-        <div class="gol-yan">
+        <div class="alan-kutu tam"><canvas id="sutTuval" tabindex="0" role="img" aria-label="A pitch facing the goal. Arrow keys move the ball, Enter shoots." aria-describedby="sutBaslik sutMetin"></canvas></div>
+      </section>
+      <section class="panel ikiye gol-izle" id="golIzle" role="tabpanel" aria-labelledby="sekme-golIzle" hidden>
+        <div class="yan">
+          <h2>Watch the goal, pass by pass</h2>
+          <div class="gol-sec" role="group" aria-label="Goals"><button type="button" aria-pressed="true" data-gol="dk2018"><strong>Chadli</strong> <span>World Cup 2018</span></button><button type="button" aria-pressed="false" data-gol="dk2022"><strong>Richarlison</strong> <span>World Cup 2022</span></button><button type="button" aria-pressed="false" data-gol="euro2024"><strong>Oyarzabal</strong> <span>EURO 2024</span></button><button type="button" aria-pressed="false" data-gol="euro2020"><strong>Locatelli</strong> <span>EURO 2020</span></button><button type="button" aria-pressed="false" data-gol="copa2024"><strong>Lautaro</strong> <span>Copa América 2024</span></button></div>
           <h3 id="golMac"></h3>
           <p id="golDk"></p>
-          <ol class="gol-pas"></ol>
           <p class="gol-sonuc" id="golSonuc"></p>
           <button type="button" class="dugme" id="golOynat">Play</button>
         </div>
-      </div>
-      <script type="application/json" id="golVeri">[{"k":"dk2018","tur":"World Cup 2018","mac":"Belgium 3-2 Japan","dk":"90+4","atan":"Chadli","xg":0.26,"pas":[["Courtois",5.0,41.0,0.0,19.0,40.0,2.36],["De Bruyne",34.0,53.0,4.04,71.0,41.0,7.48],["Meunier",100.0,58.0,10.01,101.0,58.0,10.12],["Chadli",111.0,36.0,11.8,111.0,37.0,11.8]],"son":[120.0,37.4],"kare":[[117.0,41.0,0,1],[109.0,44.0,0,0],[111.0,60.0,1,0],[104.0,27.0,1,0],[111.0,39.0,0,0],[113.0,46.0,0,0],[113.0,44.0,1,0],[114.0,49.0,0,0]],"sure":11.8},{"k":"dk2022","tur":"World Cup 2022","mac":"Brazil 2-0 Serbia","dk":"73","atan":"Richarlison","xg":0.08,"pas":[["Alex Sandro",45.8,25.8,0.0,58.9,18.6,1.4],["Vinícius Jr.",83.2,7.9,3.47,82.4,7.7,3.73],["Neymar",77.6,13.8,5.04,86.8,15.9,7.37],["Vinícius Jr.",100.4,10.7,8.72,109.4,24.8,11.01],["Richarlison",108.6,42.5,12.06,107.1,39.6,12.84]],"son":[120.0,37.0],"kare":[[94.6,53.1,0,0],[105.6,37.9,0,0],[97.4,24.1,0,0],[109.7,41.4,0,0],[110.3,38.9,0,0],[108.3,27.7,0,0],[111.9,29.6,0,0],[109.8,25.6,0,0],[118.4,39.5,0,1],[94.7,31.8,1,0],[90.5,16.2,1,0],[107.3,47.1,1,0],[107.4,25.3,1,0]],"sure":12.8},{"k":"euro2024","tur":"EURO 2024","mac":"Spain 2-1 England","dk":"86","atan":"Oyarzabal","xg":0.35,"pas":[["Carvajal",34.3,80.0,0.0,34.3,80.0,0.09],["Laporte",25.1,50.6,2.72,27.0,43.8,4.06],["Fabián Ruiz",49.3,47.0,5.06,52.6,46.6,5.89],["Olmo",63.4,34.9,6.95,70.7,33.6,8.54],["Oyarzabal",88.2,39.9,9.91,88.9,37.8,9.91],["Cucurella",99.7,12.7,12.3,100.0,12.7,12.42],["Oyarzabal",111.2,36.3,13.4,111.2,36.3,13.4]],"son":[120.0,38.4],"kare":[[93.2,38.4,0,0],[98.5,48.6,1,0],[104.3,17.5,1,0],[111.0,37.6,0,0],[104.2,48.3,0,0],[107.3,33.3,0,0],[100.5,31.0,0,0],[105.1,16.5,0,0],[89.8,54.9,0,0],[115.4,37.9,0,1],[96.6,60.9,1,0]],"sure":13.4},{"k":"euro2020","tur":"EURO 2020","mac":"Italy 3-0 Switzerland","dk":"26","atan":"Locatelli","xg":0.69,"pas":[["Immobile",53.4,38.5,0.0,53.4,38.5,0.04],["Locatelli",47.5,41.6,1.12,46.1,40.2,1.13],["Berardi",74.3,79.6,3.84,117.4,55.5,10.44],["Locatelli",116.2,39.2,11.06,115.6,41.3,11.06]],"son":[120.0,40.4],"kare":[[109.1,47.7,0,0],[111.1,42.2,0,0],[114.9,46.7,0,0],[117.8,50.5,0,0],[118.3,48.5,0,0],[114.6,35.6,0,0],[118.4,42.3,0,1],[120.0,55.4,1,0],[114.4,49.2,1,0],[108.9,26.2,1,0]],"sure":11.1},{"k":"copa2024","tur":"Copa América 2024","mac":"Argentina 1-0 Colombia","dk":"112","atan":"Lautaro","xg":0.15,"pas":[["Paredes",56.8,58.3,0.0,56.8,62.8,1.69],["Lautaro",72.2,55.6,3.04,69.4,56.7,4.28],["Paredes",63.0,70.7,5.84,63.4,67.0,6.81],["Lo Celso",75.3,42.7,7.77,75.3,42.7,7.77],["Lautaro",99.2,55.0,9.91,105.5,52.1,10.85]],"son":[120.0,37.1],"kare":[[112.1,46.5,0,1],[95.2,65.8,1,0],[102.7,34.6,1,0],[86.6,42.8,0,0],[93.6,65.0,0,0],[88.9,43.6,0,0],[98.0,50.2,0,0],[103.9,50.6,0,0],[105.8,42.0,0,0]],"sure":10.8}]</script>
-    </section>
-
-    <section class="kapsayici uc-ozellik">
-      <div class="iki-uc">
-        <h2>What is in the app?</h2>
-        <p><a href="uygulama.html">Explore all seven sections</a></p>
-      </div>
-      <div class="uc-bolum">
-      <a href="uygulama.html#mac"><span class="ekran"><img src="../gorseller/mac-pas-agi.webp?v=12" width="1610" height="1300" loading="lazy" alt=""></span><h3>Why did this match end this way?</h3><p>Shots, the pass network, line-ups and where every player stood at the moment of each shot</p></a>
-      <a href="uygulama.html#oyuncular"><span class="ekran"><img src="../gorseller/oyuncular.webp?v=12" width="1610" height="1300" loading="lazy" alt=""></span><h3>How do they rank in their position?</h3><p>A profile that compares a player with others in the same position, a similar-player search and a PDF report</p></a>
-      <a href="uygulama.html#turnuvalar"><span class="ekran"><img src="../gorseller/turnuvalar.webp?v=12" width="1060" height="1020" loading="lazy" alt=""></span><h3>What changed from one tournament to the next?</h3><p>How a player, a team or a whole tournament changed across five tournaments</p></a>
-      </div>
-    </section>
-
-    <section class="kapsayici ikili-bolum">
-      <div>
-        <h2>Put two players side by side</h2>
-        <p>Nine measures, each player ranked within their own position.</p>
-        <div class="ikili-sec" role="group" aria-label="Ready-made pairs"><button type="button" aria-pressed="true" data-cift="0">Messi - Mbappé</button><button type="button" aria-pressed="false" data-cift="1">Modrić - De Bruyne</button><button type="button" aria-pressed="false" data-cift="2">Hakimi - Hernández</button></div>
-        <a class="dugme" id="ikiliBag" href="karsilastir.html">Choose from 319 players</a>
-      </div>
-      <figure class="figur">
-        <svg id="ikiliRadar" class="radar" viewBox="-75 -56 150 112" role="img" aria-label="Radar chart of the two players"></svg>
-        <figcaption><span id="ikiliA"></span><span id="ikiliB"></span></figcaption>
-      </figure>
-      <script type="application/json" id="ikiliVeri">{"olcut":["Non-penalty xG","Shots","xA","Key passes","xT","Progressive passes","Dribbles","Pressures","Ball wins"],"cift":[{"a":["Lionel Messi",[57,91,97,97,100,100,100,29,89]],"b":["Kylian Mbappé",[98,97,53,61,83,77,95,0,61]]},{"a":["Luka Modrić",[51,60,77,66,92,90,68,63,71]],"b":["Kevin De Bruyne",[30,74,79,94,98,100,65,6,76]]},{"a":["Achraf Hakimi",[48,66,44,67,47,19,50,91,81]],"b":["Theo Hernández",[75,83,95,97,78,28,80,59,70]]}]}</script>
-    </section>
-
-    <section class="koyu kur-bant">
-      <div class="kapsayici">
-        <h2>Open it on your own computer</h2>
-        <p>Free, set up in four steps</p>
-        <a class="dugme" href="kurulum.html">Installation steps</a>
-      </div>
-    </section>
+        <div class="alan-kutu gol-alan">
+          <div class="gol-saha"><svg viewBox="-2 -4 127 88" role="img" aria-label="The passes before the goal on a pitch. The order is in the list below."></svg></div>
+          <ol class="gol-pas"></ol>
+        </div>
+        <script type="application/json" id="golVeri">[{"k":"dk2018","tur":"World Cup 2018","mac":"Belgium 3-2 Japan","dk":"90+4","atan":"Chadli","xg":0.26,"pas":[["Courtois",5.0,41.0,0.0,19.0,40.0,2.36],["De Bruyne",34.0,53.0,4.04,71.0,41.0,7.48],["Meunier",100.0,58.0,10.01,101.0,58.0,10.12],["Chadli",111.0,36.0,11.8,111.0,37.0,11.8]],"son":[120.0,37.4],"kare":[[117.0,41.0,0,1],[109.0,44.0,0,0],[111.0,60.0,1,0],[104.0,27.0,1,0],[111.0,39.0,0,0],[113.0,46.0,0,0],[113.0,44.0,1,0],[114.0,49.0,0,0]],"sure":11.8},{"k":"dk2022","tur":"World Cup 2022","mac":"Brazil 2-0 Serbia","dk":"73","atan":"Richarlison","xg":0.08,"pas":[["Alex Sandro",45.8,25.8,0.0,58.9,18.6,1.4],["Vinícius Jr.",83.2,7.9,3.47,82.4,7.7,3.73],["Neymar",77.6,13.8,5.04,86.8,15.9,7.37],["Vinícius Jr.",100.4,10.7,8.72,109.4,24.8,11.01],["Richarlison",108.6,42.5,12.06,107.1,39.6,12.84]],"son":[120.0,37.0],"kare":[[94.6,53.1,0,0],[105.6,37.9,0,0],[97.4,24.1,0,0],[109.7,41.4,0,0],[110.3,38.9,0,0],[108.3,27.7,0,0],[111.9,29.6,0,0],[109.8,25.6,0,0],[118.4,39.5,0,1],[94.7,31.8,1,0],[90.5,16.2,1,0],[107.3,47.1,1,0],[107.4,25.3,1,0]],"sure":12.8},{"k":"euro2024","tur":"EURO 2024","mac":"Spain 2-1 England","dk":"86","atan":"Oyarzabal","xg":0.35,"pas":[["Carvajal",34.3,80.0,0.0,34.3,80.0,0.09],["Laporte",25.1,50.6,2.72,27.0,43.8,4.06],["Fabián Ruiz",49.3,47.0,5.06,52.6,46.6,5.89],["Olmo",63.4,34.9,6.95,70.7,33.6,8.54],["Oyarzabal",88.2,39.9,9.91,88.9,37.8,9.91],["Cucurella",99.7,12.7,12.3,100.0,12.7,12.42],["Oyarzabal",111.2,36.3,13.4,111.2,36.3,13.4]],"son":[120.0,38.4],"kare":[[93.2,38.4,0,0],[98.5,48.6,1,0],[104.3,17.5,1,0],[111.0,37.6,0,0],[104.2,48.3,0,0],[107.3,33.3,0,0],[100.5,31.0,0,0],[105.1,16.5,0,0],[89.8,54.9,0,0],[115.4,37.9,0,1],[96.6,60.9,1,0]],"sure":13.4},{"k":"euro2020","tur":"EURO 2020","mac":"Italy 3-0 Switzerland","dk":"26","atan":"Locatelli","xg":0.69,"pas":[["Immobile",53.4,38.5,0.0,53.4,38.5,0.04],["Locatelli",47.5,41.6,1.12,46.1,40.2,1.13],["Berardi",74.3,79.6,3.84,117.4,55.5,10.44],["Locatelli",116.2,39.2,11.06,115.6,41.3,11.06]],"son":[120.0,40.4],"kare":[[109.1,47.7,0,0],[111.1,42.2,0,0],[114.9,46.7,0,0],[117.8,50.5,0,0],[118.3,48.5,0,0],[114.6,35.6,0,0],[118.4,42.3,0,1],[120.0,55.4,1,0],[114.4,49.2,1,0],[108.9,26.2,1,0]],"sure":11.1},{"k":"copa2024","tur":"Copa América 2024","mac":"Argentina 1-0 Colombia","dk":"112","atan":"Lautaro","xg":0.15,"pas":[["Paredes",56.8,58.3,0.0,56.8,62.8,1.69],["Lautaro",72.2,55.6,3.04,69.4,56.7,4.28],["Paredes",63.0,70.7,5.84,63.4,67.0,6.81],["Lo Celso",75.3,42.7,7.77,75.3,42.7,7.77],["Lautaro",99.2,55.0,9.91,105.5,52.1,10.85]],"son":[120.0,37.1],"kare":[[112.1,46.5,0,1],[95.2,65.8,1,0],[102.7,34.6,1,0],[86.6,42.8,0,0],[93.6,65.0,0,0],[88.9,43.6,0,0],[98.0,50.2,0,0],[103.9,50.6,0,0],[105.8,42.0,0,0]],"sure":10.8}]</script>
+      </section>
+      <section class="panel ikiye ikili-bolum" id="ikili" role="tabpanel" aria-labelledby="sekme-ikili" hidden>
+        <div class="yan">
+          <h2>Put two players side by side</h2>
+          <p class="yan-metin">Nine measures, each player ranked within their own position.</p>
+          <div class="secim" role="group" aria-label="Ready-made pairs"><button type="button" aria-pressed="true" data-cift="0">Messi - Mbappé</button><button type="button" aria-pressed="false" data-cift="1">Modrić - De Bruyne</button><button type="button" aria-pressed="false" data-cift="2">Hakimi - Hernández</button></div>
+          <a class="dugme" id="ikiliBag" href="karsilastir.html">Choose from 319 players</a>
+        </div>
+        <figure class="alan-kutu radar-alan">
+          <figcaption><span id="ikiliA"></span><span id="ikiliB"></span></figcaption>
+          <svg id="ikiliRadar" class="radar" viewBox="-75 -52 150 104" role="img" aria-label="Radar chart of the two players"></svg>
+        </figure>
+        <script type="application/json" id="ikiliVeri">{"olcut":["Non-penalty xG","Shots","xA","Key passes","xT","Progressive passes","Dribbles","Pressures","Ball wins"],"cift":[{"a":["Lionel Messi",[57,91,97,97,100,100,100,29,89]],"b":["Kylian Mbappé",[98,97,53,61,83,77,95,0,61]]},{"a":["Luka Modrić",[51,60,77,66,92,90,68,63,71]],"b":["Kevin De Bruyne",[30,74,79,94,98,100,65,6,76]]},{"a":["Achraf Hakimi",[48,66,44,67,47,19,50,91,81]],"b":["Theo Hernández",[75,83,95,97,78,28,80,59,70]]}]}</script>
+      </section>
+      <section class="panel ikiye ekran-bolum" id="ekran" role="tabpanel" aria-labelledby="sekme-ekran" hidden>
+        <div class="yan">
+          <h2>What is in the app?</h2>
+          <div class="secim" role="group" aria-label="App screens"><button type="button" aria-pressed="true" data-ekran="ekran-mac">Why did this match end this way?</button><button type="button" aria-pressed="false" data-ekran="ekran-oyuncular">How do they rank in their position?</button><button type="button" aria-pressed="false" data-ekran="ekran-turnuvalar">What changed from one tournament to the next?</button></div>
+          <div class="eylem"><a class="dugme" href="kurulum.html">Install the app</a><a class="dugme ikincil" href="uygulama.html">Tour all seven sections</a></div>
+        </div>
+        <div class="alan-kutu ekran-alan"><a id="ekran-mac" href="uygulama.html#mac"><img src="../gorseller/acilis-ekran.webp?v=12" width="1610" height="860" loading="lazy" alt="Spain’s shots in the EURO 2024 final and the player positions at the moment of Oyarzabal’s goal"></a><a id="ekran-oyuncular" href="uygulama.html#oyuncular" hidden><img src="../gorseller/oyuncular.webp?v=12" width="1610" height="1300" loading="lazy" alt="A player profile in the app"></a><a id="ekran-turnuvalar" href="uygulama.html#turnuvalar" hidden><img src="../gorseller/turnuvalar.webp?v=12" width="1060" height="1020" loading="lazy" alt="Charts of five tournaments side by side in the app"></a></div>
+      </section>
+      <div class="ekran-sekme" role="tablist" aria-label="Home page sections"><button type="button" role="tab" id="sekme-giris" aria-controls="giris" aria-selected="true">Start</button><button type="button" role="tab" id="sekme-sut" aria-controls="sut" aria-selected="false" tabindex="-1">Shoot</button><button type="button" role="tab" id="sekme-golIzle" aria-controls="golIzle" aria-selected="false" tabindex="-1">Goals</button><button type="button" role="tab" id="sekme-ikili" aria-controls="ikili" aria-selected="false" tabindex="-1">Compare</button><button type="button" role="tab" id="sekme-ekran" aria-controls="ekran" aria-selected="false" tabindex="-1">The app</button></div>
+    </div>
   </main>
 
   <footer class="alt-bilgi">
@@ -146,6 +127,7 @@
   </footer>
 
   <script src="../site.js?v=12"></script>
+  <script src="../sahne.js?v=12"></script>
   <script src="../xg-model.js?v=12"></script>
   <script src="../sut-oyunu.js?v=12"></script>
   <script src="../gol-izle.js?v=12"></script>
