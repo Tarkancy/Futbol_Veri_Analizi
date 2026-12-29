@@ -12,16 +12,16 @@
   <meta property="og:title" content="Nasıl çalışır? | FC StreamAnalytics Pro">
   <meta property="og:description" content="Bir maç kaydının ham veriden ekrandaki grafiğe uzanan yolu: veri, ölçütler, xG modeli ve kullanılan araçlar.">
   <meta property="og:url" content="https://ftblanaliz.com.tr/nasil-calisir.html">
-  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=8">
+  <meta property="og:image" content="https://ftblanaliz.com.tr/gorseller/paylasim.png?v=9">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://ftblanaliz.com.tr/nasil-calisir.html">
   <link rel="alternate" hreflang="tr" href="https://ftblanaliz.com.tr/nasil-calisir.html">
   <link rel="alternate" hreflang="en" href="https://ftblanaliz.com.tr/en/nasil-calisir.html">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <header class="ust-baslik">
@@ -41,10 +41,16 @@
   </header>
 
   <main>
-    <section class="koyu sayfa-bas">
+    <section class="koyu sayfa-bas figurlu">
       <div class="kapsayici">
-        <h1>Ham veriden ekrana</h1>
-        <p>Messi’nin 2022 finalinde, 108. dakikada attığı golü takip edin. Uygulama her pası ve şutu aynı yoldan geçirir.</p>
+        <div>
+          <h1>Ham veriden ekrana</h1>
+          <p>Messi’nin 2022 finalinde, 108. dakikada attığı golü takip edin. Uygulama her pası ve şutu aynı yoldan geçirir.</p>
+        </div>
+        <figure class="xg-figur">
+          <div id="xgFigur" data-hairline role="img" aria-label="Ceza sahasının üstünde sütunlar. Her sütunun boyu o bölgeden gol olma olasılığıdır; kaleye yaklaştıkça sütunlar uzar."></div>
+          <figcaption class="not" id="xgFigurNot">Parlak sütun, golün atıldığı bölge. Sütun uzadıkça gol olasılığı artar, üzerinde gezinin.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -85,14 +91,14 @@ maç      pas ağı, akış, diziliş …</code></pre>
       <div class="xg-duzen">
         <div>
           <div class="xg-saha" id="xgSaha">
-            <canvas id="xgAlani" width="640" height="504"></canvas>
+            <canvas id="xgAlani" width="640" height="504" aria-hidden="true"></canvas>
             <svg viewBox="0 -3 80 63" role="img" aria-label="Hücum yarı sahası, kale yukarıda. Klavyeyle seçim için koordinat alanlarını kullanın.">
               <g class="cizgi"><path d="M0 0H80V60H0ZM18 0V18H62V0M30 0V6H50V0M36 0V-2.4H44V0M32.7 18A10 10 0 0 0 47.3 18M30 60A10 10 0 0 1 50 60"/></g>
               <path id="gorusUcgeni"/>
               <circle id="sutNoktasi" r="1.5"/>
             </svg>
           </div>
-          <ul class="anahtar" aria-label="Renklerin xG karşılığı"><li><i style="background:#E8DEC8"></i>0,05 altı</li><li><i style="background:#DBC19D"></i>0,05-0,10</li><li><i style="background:#C2976B"></i>0,10-0,20</li><li><i style="background:#9C683C"></i>0,20-0,40</li><li><i style="background:#6E4223"></i>0,40 üstü</li></ul>
+          <ul class="anahtar" aria-label="Renklerin xG karşılığı"><li><i class="xg1"></i>0,05 altı</li><li><i class="xg2"></i>0,05-0,10</li><li><i class="xg3"></i>0,10-0,20</li><li><i class="xg4"></i>0,20-0,40</li><li><i class="xg5"></i>0,40 üstü</li></ul>
         </div>
         <div>
           <div aria-live="polite">
@@ -160,11 +166,12 @@ maç      pas ağı, akış, diziliş …</code></pre>
   <footer class="alt-bilgi">
     <div class="kapsayici">
       <p>Tarkan Çay, Bilecik Şeyh Edebali Üniversitesi Bilgisayar Mühendisliği</p>
-      <p>Maç verileri: StatsBomb · <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
+      <p>Maç verileri: StatsBomb <a href="https://github.com/Tarkancy/Futbol_Veri_Analizi" target="_blank" rel="noopener">GitHub</a></p>
     </div>
   </footer>
 
-  <script src="site.js?v=8"></script>
-  <script src="xg.js?v=8"></script>
+  <script src="site.js?v=9"></script>
+  <script src="xg.js?v=9"></script>
+  <script src="xg-saha.js?v=9"></script>
 </body>
 </html>
